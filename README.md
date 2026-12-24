@@ -1,4 +1,4 @@
-# Night Facet
+# Night Facet: a browser heist game
 
 A playable jewellery heist and getaway drive that runs in the browser. Two thieves, Wren and Moth, take the Tidal Star from Maison Oriel, then drive a stolen car down a stormy coast. Built with three.js and Rapier. The whole game is one HTML file.
 
@@ -48,6 +48,8 @@ The launch film and a full gameplay video are attached to the [latest release](.
 You need Node 24. The tests and capture tools also need macOS with Microsoft Edge, because the browser path is fixed in the scripts.
 
 ```sh
+git clone https://github.com/amitturare/browser-heist-game.git
+cd browser-heist-game
 npm ci
 npm run build     # packs src/ and packed/slim/ into night-facet.html
 npm test          # 32 checks, five browsers at a time
