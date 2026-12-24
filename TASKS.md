@@ -6,16 +6,8 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 
 What a player sees most comes first.
 
-- [ ] Jumps last five to seven seconds with the car level and a camera bolted behind it. It hovers. Real cars fall nose first, for one or two seconds
-- [ ] Porter stands on the boot like a statue, back to the camera, for most of the drive, and hides the car
-- [ ] Forest is close to black in play. The reference has pale mist between the trunks, light at the end of the road and readable ferns and leaves
-- [ ] Side blur turns trees, shops and people into smears
-- [ ] Roadster from behind, the view on screen for the whole drive, is a plain red slab with a light bar. The reference has haunches, humps, a dark diffuser and separate lamps
 - [ ] Road looks straight for most of the run. The reference winds, and shows the next bend
-- [ ] Cape has no view: a rock wall on one side, flat sand on the other. The reference looks down over sea, headlands, rock stacks and layered hills
-- [ ] Sun side of the picture washes out to beige in town and on the cape
 - [ ] Beach beside the second town is a flat empty sheet from the air
-- [ ] Speed number covers a large part of the picture. The reference keeps it small
 - [ ] Cockpit is a dark block with broken, jagged screen marks
 - [ ] Heist opens on a door filling half the picture, and the shop is very dark in play
 
@@ -23,23 +15,14 @@ What a player sees most comes first.
 
 Seen in the launch film at about 77 to 83 s. Judged very bad and unrealistic. [Screenshot](docs/issues/bridge-jump.png)
 
-- [ ] Porter floats above the car in a stiff kneeling pose, touching nothing, arms hanging. Needs a grip, flailing and a sense of wind
-- [ ] Bonnet is crumpled open over an empty black hole. Needs an engine bay or inner structure
 - [ ] Front splitter looks detached and smeared below the bumper
-- [ ] Car hangs almost level, with little sense of weight or arc
-- [ ] Driver and passenger sit calm and stiff, with no reaction to the jump
 - [ ] Palm passes right under the car, so scale and height look wrong
 - [ ] Edges are jagged and the image is soft around the car, porter and palm
 
 ## Open: drive
 
-- [ ] Forest is darker than the [preferred look](docs/issues/preferred-look.jpg). Trees near the car are drawn now, and they hide the sea and the sun glow
-- [ ] Forest shade is too dark in places since the last contrast change
-- [ ] Valley view is not grand enough
 - [ ] Closed Teslas share much of their front
-- [ ] Porter does too little for a street story: he should chase, climb and shout more
 - [ ] Leaf edges are grainy, with small bright specks against the sky
-- [ ] Trees at the sides blur too much at speed
 - [ ] Passing cars have jagged edges, worst on wheels
 - [ ] Number plate smears at speed
 - [ ] Front tyre looks flat where it meets the road
@@ -58,7 +41,6 @@ Seen in the launch film at about 77 to 83 s. Judged very bad and unrealistic. [S
 - [ ] Bullet trail hangs across the right awning during the escape
 - [ ] Blurred window lights show a dotted pattern
 - [ ] Characters have hard edges against a blurred background
-- [ ] Baked light (`packed/slim/gi.bin`) is older than the staff room, vault and corridor furniture. Run `export-scene.mjs`, then `bake-gi.mjs`
 
 ## Open: whole game
 
@@ -69,6 +51,20 @@ Seen in the launch film at about 77 to 83 s. Judged very bad and unrealistic. [S
 - [ ] `cullcheck.mjs` has a 1% limit, but the same view drawn twice can differ by 3.6%. Compare with a repeat of the same view
 
 ## Done
+
+### Round 5
+
+- [x] Jumps follow a real arc: 82 m instead of 123 m, nose drops, springs hang and compress, camera falls behind and catches up
+- [x] Porter lies on the boot and holds on, kicks in the air, is thrown off at the first landing, hitches a lift on a saloon roof and leaps back on
+- [x] Driver and passenger brace and shout in the air
+- [x] Forest: pale mist between trunks, light at the end of the road, lighter shade
+- [x] Much less side blur
+- [x] Roadster: twin fairings, wide haunches, ducktail, separate tail lamps
+- [x] Cape: road drops toward a bay with rock stacks, surf, a headland and an island
+- [x] Contrast kept when driving toward the sun
+- [x] Speed readout about half the size
+- [x] Parts under the bonnet: strut brace, power unit, reservoirs, cables
+- [x] Heist: lighter shadows indoors, room light baked with the furniture in place
 
 ### Round 4
 
