@@ -6,9 +6,8 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 
 - [ ] Leaves still read as clumps close up; lexnlin's show single leaves
 - [ ] Forest floor has less relief than lexnlin's leaf bed
-- [ ] Far hills behind the towns have pointed peaks; Adidotdev's fold softly
 - [ ] Road winds less than Adidotdev's
-- [ ] Fewer walkers in view than jessexai_'s street
+- [ ] Bystanders stand still more than jessexai_'s do
 - [ ] Cockpit is dark, and the driver's hands are not visible on the wheel
 - [ ] Car, porter and trees still have slightly jagged edges in motion
 
@@ -30,7 +29,7 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 
 ## Open: whole game
 
-- [ ] Speed: Ultra runs at about 50 fps in the drive, High at 45 to 60 in the heist (Apple M4, 1512×860 window)
+- [ ] Speed: about one frame in twenty takes over 30 ms in the drive with the frame cap off (Apple M4, 1512×860 window)
 - [ ] Ultra draws at 58% size and rebuilds the rest over several frames, so fast scenes look soft
 - [ ] Sound has not been compared with the reference clips
 - [ ] `cullcheck.mjs` has a 1% limit, but the same view drawn twice can differ by 3.6%. Compare with a repeat of the same view

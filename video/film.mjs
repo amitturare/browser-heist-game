@@ -1,7 +1,7 @@
 // Records the launch film's shots from the running game: node video/film.mjs <heist|drive> <outdir> [draft step seconds | shot names]
 // One virtual clock drives motion, timers, CSS and sound, so every frame is exactly 1/60 s however long it takes to draw.
 import p from 'puppeteer-core'; import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs'; import { spawn } from 'child_process'; import { pathToFileURL } from 'url';
-const [, , part, out, arg = ''] = process.argv, SEED = 4, LEN = 110, draft = +arg || 0, only = !draft && arg ? arg.split(',') : null; mkdirSync(out, { recursive: true });
+const [, , part, out, arg = ''] = process.argv, SEED = 4, LEN = 240, draft = +arg || 0, only = !draft && arg ? arg.split(',') : null; mkdirSync(out, { recursive: true });
 const { shots } = await import('./shots-' + part + '.mjs');
 const b = await p.launch({ executablePath: '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', headless: true, protocolTimeout: 1e7, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'], defaultViewport: { width: 1280, height: 720, deviceScaleFactor: 1.5 } }), g = await b.newPage(); g.on('pageerror', e => console.log('ERR', e.message, e.stack?.slice(0, 300))); g.on('console', m => ['error', 'warn'].includes(m.type()) && console.log('CON', m.text().slice(0, 200)));
 await g.evaluateOnNewDocument((seed, LEN) => {

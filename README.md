@@ -2,11 +2,12 @@
 
 A playable jewellery heist and getaway drive that runs in the browser. Two thieves, Wren and Moth, take the Tidal Star from Maison Oriel, then drive a stolen car down a stormy coast. Built with three.js and Rapier. The whole game is one HTML file.
 
-![Beachfront town](docs/img/town.jpg)
+![Road down to the bay](docs/img/cape.jpg)
 
 | | |
 | --- | --- |
-| ![Three-quarter view of the roadster](docs/img/drive.jpg) | ![Wren leaving the jeweller](docs/img/heist.jpg) |
+| ![Beachfront town](docs/img/town.jpg) | ![The porter holding on in the forest](docs/img/forest.jpg) |
+| ![Wren leaving the jeweller](docs/img/heist.jpg) | |
 
 These are staged stills from the game engine.
 
@@ -79,7 +80,7 @@ Only needed when art changes. The original downloads are not in the repository; 
 
 ## State
 
-Work in progress. On an Apple M4 in a 1512×860 window the drive runs at 54 to 58 fps on High and about 50 on Ultra; the heist runs at 45 to 60 on High. Known faults are in [TASKS.md](TASKS.md).
+Work in progress. On an Apple M4 in a 1512×860 window the drive averages 60 fps or more on High and Ultra with nothing else running, and the heist holds 60 on High. Heat and other programs lower that. Known faults are in [TASKS.md](TASKS.md).
 
 ## Licences
 

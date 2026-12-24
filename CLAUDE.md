@@ -35,7 +35,8 @@ Tests and tools run the built file, so build first. They open the page with `#de
 - **Riders on vehicles.** People on the boat need the `aboard` flag, or their feet stay behind.
 - **`pack-slim.mjs` empties `packed/slim`.** Run every other packer after it, in the README's order. The original art is not in the repository.
 - **Heist map changes** need `export-scene.mjs`, then `bake-gi.mjs`, or the baked light is stale.
-- **Puddles are random on each load.** Two runs of the same camera show different water.
+- **Film sound.** `video/film.mjs` renders one sound track of `LEN` seconds for all shots. Shots past its end are saved with empty sound and break `cut.py`; raise `LEN` when adding shots.
+- **`git commit -a` picks up the 46 MB page.** Commit `night-facet.html` only at milestones.
 - **Stills.** The first picture of a `still.mjs` run catches the driver still sitting down. Put a throwaway view first.
 
 ## Measuring and checking
