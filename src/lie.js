@@ -5,7 +5,7 @@ const { smoothstep: ss } = THREE.MathUtils, { sin } = Math;
 const bend = x => (ss(x, 352, 440) * (1 - ss(x, 735, 815)) + ss(x, 1026, 1092) * (1 - ss(x, 1246, 1312))) * 13 * sin((x - 60) / 51);
 export const cz = x => 34 * sin((x - 60) / 235) + 9 * sin((x - 60) / 97) + bend(x);
 // [height, starts climbing, top, starts falling, bottom]
-const HILLS = [[8.5, 352, 472, 520, 630], [6.8, 652, 738, 748, 830], [16, 926, 1092, 1172, 1342]];
+const HILLS = [[8.5, 352, 472, 520, 630], [6.8, 652, 738, 748, 830], [21, 928, 1090, 1146, 1342]];
 export const climb = x => { let y = 0; for (const [h, a, b, c, d] of HILLS) y += h * ss(x, a, b) * (1 - ss(x, c, d)); return y; };
 export const rise = (x, z) => x < 352 || x > 1342 ? 0 : climb(x) * (1 - ss(z - cz(x), 15.7, 49));
 export const slope = x => climb(x + .5) - climb(x - .5);
