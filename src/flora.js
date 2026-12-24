@@ -117,6 +117,9 @@ export class Flora {
       #endif
       #ifdef LOW
       if(vD>mix(46.,74.,zC(vW.x))-12.*dz)discard;
+      #ifndef SHADOW
+      if(vD<2.2+2.6*dz)discard; /* nothing grows right in front of the lens */
+      #endif
       #endif
       ao=vA.x;
       if(vA.z>.5){leaf=0.;
