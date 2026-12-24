@@ -1,0 +1,10 @@
+node_modules/
+assets/
+.DS_Store
+*.log
+.env*
+.claude/settings.local.json
+# films are attached to the GitHub release: over the 100 MB file limit
+video/*.mp4
+video/*.mkv
+video/*.pcm

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- Rocketbox avatars and animation:
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Night Facet</title>
+<style>
+:root{--ink:#0b1318;--ivory:#efe6d2;--brass:#d6a550;--mint:#54e8c8;--red:#ff5563}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ivory);font:500 14px/1.45 "Avenir Next",Futura,"Segoe UI",sans-serif;user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}#hud.on{opacity:1}
+.sh{text-shadow:0 1px 2px #000e,0 0 5px #000a,0 0 18px #0009}
+#obj{position:absolute;left:28px;top:26px;max-width:330px}#obj li{list-style:none;padding:3px 0 3px 20px;position:relative;opacity:.95}#obj li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;transform:rotate(45deg);border:1.5px solid var(--brass)}#obj li.done{opacity:.45}#obj li.done:before{background:var(--brass)}#obj li.opt{font-size:13px}
+#money{position:absolute;right:28px;top:22px;text-align:right}#money b{font-size:30px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ivory)}#money div{color:#f3cf8a;font-variant-numeric:tabular-nums}
+#crew{position:absolute;right:28px;bottom:26px;display:flex;gap:12px}.cm{width:168px;padding:10px 12px;background:#0b1318b8;border:1px solid #efe6d226;border-radius:4px}.cm.act{border-color:var(--mint)}.cm b{font-weight:600}.cm span{float:right;font-variant-numeric:tabular-nums}.bar{height:4px;background:#ffffff20;margin-top:7px}.bar i{display:block;height:100%;background:var(--mint)}.bar.bag i{background:var(--brass)}
+#map{position:absolute;left:28px;bottom:26px;width:190px;height:190px;border-radius:50%;border:1px solid #efe6d240}
+#prompt{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);padding:8px 16px;background:#0b1318cc;border-radius:4px;opacity:0;white-space:nowrap}#prompt.on{opacity:1}#prompt kbd{color:var(--ink);background:var(--ivory);padding:1px 8px;border-radius:3px;font:600 13px inherit;margin-right:6px}#prompt .bar{width:100%}
+#msg{position:absolute;left:50%;top:15%;transform:translateX(-50%);font-size:19px;opacity:0;transition:opacity .3s;text-align:center;max-width:80vw}#msg.on{opacity:1}
+#sub{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font-size:17px;text-align:center;opacity:0;transition:opacity .2s;max-width:70vw}#sub.on{opacity:1}#sub b{color:var(--mint);font-weight:600}
+#heat{position:absolute;left:50%;top:26px;transform:translateX(-50%);text-align:center;color:var(--red);font-size:16px;font-variant-numeric:tabular-nums}
+#x{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;transition:opacity .12s}#x.on{opacity:1}#x:before{content:"";position:absolute;inset:5px;border:1.5px solid var(--ivory);transform:rotate(45deg)}#x.hot:before{border-color:var(--red)}#x:after{content:"";position:absolute;left:12px;top:12px;width:2px;height:2px;background:var(--ivory)}
+.aw{position:absolute;width:30px;height:30px;margin:-15px;display:none}
+#hurt{position:absolute;inset:0;box-shadow:inset 0 0 180px 40px var(--red);opacity:0}
+#mini{position:fixed;inset:0;display:none;place-items:center;background:#060b0e8c}#mini.on{display:grid}#mini div{background:#0f1b21f2;border:1px solid #d6a55066;padding:24px 28px;text-align:center;border-radius:6px}#mini canvas{display:block;margin:12px auto}#mini p{color:#efe6d2c8}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;background:linear-gradient(90deg,#071015f2 0,#071015b0 38%,#07101500 72%);transition:opacity .5s}.screen.off{opacity:0;pointer-events:none}
+.screen h1{font:300 clamp(48px,8.5vw,124px)/.95 Futura,"Avenir Next",sans-serif;letter-spacing:-.02em}.screen h2{font:400 22px/1.4 inherit;color:var(--brass);margin:12px 0 26px;max-width:32ch}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin-bottom:28px;max-width:460px;color:#efe6d2d9}.keys b{color:var(--ivory);font-weight:600}
+button{font:600 16px "Avenir Next",Futura,sans-serif;color:var(--ink);background:var(--mint);border:0;border-radius:4px;padding:13px 26px;cursor:pointer;margin-right:12px}button.alt{background:none;color:var(--ivory);border:1px solid #efe6d266}button:hover{filter:brightness(1.12)}button:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+#fade{position:fixed;inset:0;background:#05090b;opacity:0;pointer-events:none;transition:opacity .7s;display:grid;place-items:center;color:var(--ivory);font-size:18px;z-index:5}#fade.on{opacity:1}
+#dv{position:absolute;inset:0;display:none}#hud.dr #dv{display:block}#hud.dr>:is(#obj,#money,#crew,#map,#prompt,#x,#aws){display:none}
+#sp{position:absolute;right:34px;bottom:26px;text-align:right;line-height:1}#sp b{font:300 84px/1 Futura,"Avenir Next",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}#sp span{font-size:15px;margin-left:8px;opacity:.85}#sp .bar{width:230px;margin:12px 0 0 auto;height:5px}#sp small{display:block;font-size:12px;margin-top:9px;opacity:.85}
+#bz{position:absolute;left:28px;top:26px;font-size:15px}#bz b{display:block;font:400 30px/1.1 Futura,"Avenir Next",sans-serif;font-variant-numeric:tabular-nums}#rt{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:min(38vw,520px)}#rt i{position:absolute;top:-4px;width:11px;height:11px;margin-left:-5px;transform:rotate(45deg);background:var(--ivory)}#rt i.k{background:var(--red);border-radius:50%;width:8px;height:8px;top:-2px;margin-left:-4px}#rt u{position:absolute;top:-3px;width:2px;height:9px;background:var(--brass)}#rt .bar{margin:0;height:3px;background:#efe6d255}
+#dk{position:absolute;left:28px;bottom:28px;font-size:13px;line-height:1.7;opacity:.9;transition:opacity 1s}#dk b{font-weight:600}#bz,#dk,#sp{text-shadow:0 1px 5px #000c}#hud.dr #heat,#hud.dr #prompt,#hud.dr #aws{display:none}#cb{font-size:15px;min-height:22px;margin-top:8px}#cb:not(:empty){width:max-content;color:#fff;background:#b3202ee0;padding:3px 9px;border-radius:3px;text-shadow:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" class="sh"><div id="hurt"></div><ul id="obj" style="padding:0"></ul><div id="heat"></div><div id="money"><b>$0</b><div></div></div><canvas id="map" width="380" height="380"></canvas><div id="crew"></div><div id="msg"></div><div id="sub"></div><div id="x"></div><div id="prompt"></div><div id="aws"></div><div id="dv"><div id="bz"></div><div id="rt"></div><div id="sp"><b>0</b><span>km/h</span><div class="bar"><i id="bo"></i></div><small>Boost</small></div><div id="dk"><b>W S</b> go, brake &nbsp; <b>A D</b> steer<br><b>Space</b> handbrake &nbsp; <b>Shift</b> boost<br><b>V</b> camera &nbsp; <b>B</b> look back</div></div></div>
+<div id="mini"><div><h3 id="mt" style="font-weight:600"></h3><canvas id="mc" width="380" height="260"></canvas><p id="mp"></p></div></div>
+<div id="title" class="screen"><h1>Night<br>Facet</h1><h2>The storm breaks at last light. Two thieves, and the Tidal Star behind a vault door.</h2>
+<div class="keys"><b>WASD</b><span>Move. Shift runs, C crouches</span><b>Mouse</b><span>Look. Right button aims, left fires a sleep dart</span><b>E</b><span>Use, pick, cut glass quietly, loot (hold)</span><b>F</b><span>Takedown from behind, or smash a case</span><b>Q</b><span>Switch between Wren and Moth</span><b>G</b><span>Partner holds or follows</span><b>X</b><span>Drag or drop a body</span><b>M</b><span>Mute</span></div>
+<p style="font-size:12px;opacity:.65;margin-bottom:14px">Scanned props and materials: Poly Haven (CC0). People and motion: Microsoft Rocketbox (MIT)</p>
+<div><button id="go" disabled>Loading</button><button id="jd" class="alt" disabled>Skip to the drive</button></div><div style="margin-top:14px"><button id="cr" class="alt">Getaway car: Roadster</button><button id="ql" class="alt">Quality: High</button></div></div>
+<div id="end" class="screen off"><h1 id="et"></h1><h2 id="es"></h2><div class="keys" id="ek"></div><div><button id="again">Run it again</button><button id="home" class="alt" style="display:none">Back to the job</button></div></div>
+<div id="fade"></div>
+<script id="assets" type="application/json">/*ASSETS*/</script>
+<script type="module">/*BUNDLE*/</script></body></html>

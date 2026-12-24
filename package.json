@@ -1,0 +1,23 @@
+{
+  "name": "night-facet",
+  "version": "1.0.0",
+  "description": "Browser jewellery heist and getaway drive, built with three.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node runchecks.mjs"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "meshoptimizer": "^1.3.0",
+    "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  },
+  "private": true
+}

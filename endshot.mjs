@@ -1,0 +1,3 @@
+// the boat escape, second by second: node endshot.mjs <outdir> <sec,sec,...>
+import { open } from './shot.mjs'; import { mkdirSync } from 'fs'; const [, , out, ts = '1.5,3.5,5,6.5,8'] = process.argv; mkdirSync(out, { recursive: true }); const { b, g, errs } = await open(); await g.click('#go'); await g.evaluate(() => { __g.manual(); document.exitPointerLock?.(); const G = __g; for (let i = 0; i < 20; i++) { G.step(1 / 60); G.draw(); } window.tt = 0; G.finish(true); }); let i = 0;
+for (const t of ts.split(',').map(Number)) { await g.evaluate(t => { while (tt < t) { __g.step(1 / 60); tt += 1 / 60; if (t - tt < .5) __g.draw(); } }, t); await g.screenshot({ path: `${out}/e${i++}.png` }); } console.log(errs.slice(0, 3)); await b.close();

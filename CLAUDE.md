@@ -1,0 +1,53 @@
+# Working on Night Facet
+
+A single-file three.js game: a jewellery heist on foot, then a getaway drive. Start with `README.md` for layout and `TASKS.md` for open faults.
+
+## Commands
+
+- Build: `npm run build`. Output is `night-facet.html`. `OUT=<file>` writes elsewhere, `DBG=1` skips minifying. The same source gives the same bytes.
+- All checks: `npm test`, or `node runchecks.mjs 2` when the machine is busy. One check: `node checks.mjs "<part of its name>"` (heist) or `node drivechecks.mjs "<part>"` (drive).
+- Other checks: `round2.mjs [quality]`, `cullcheck.mjs <dir>`, `tabs.mjs`, `trap.mjs <runs>`, `plain.mjs <png>`.
+- Speed: `drvfps.mjs`, `heistfps.mjs`, `cputime.mjs`, `passes.mjs`, `calls.mjs`.
+- Pictures: `still.mjs` (any point of the road), `seq.mjs`, `views.mjs` (heist rooms), `closeup.mjs` (faces), `dmg.mjs`, `endshot.mjs`. Films: `video/README.md`.
+
+Tests and tools run the built file, so build first. They open the page with `#dev`, which exposes `window.__g`.
+
+## Source map
+
+| File | Role |
+| --- | --- |
+| `main.js` | Loop, heist play, input, renderer, post effects, quality levels (`QUAL`) |
+| `world.js`, `detail.js`, `dress.js` | Heist building, ornament, furniture |
+| `human.js`, `avatar.js`, `groom.js`, `wear.js` | Poses, Rocketbox bodies and ragdoll, hair and hands, scarf and hats |
+| `drive.js` | The whole drive: road, town, traffic, police, porter, damage, effects, cameras |
+| `cars.js` | Car kinds, paint, cabins. Shapes come from `tesla.mjs` |
+| `lie.js` | Line and height of the road |
+| `golden.js`, `storm.js`, `sky.js` | Light, weather and sky |
+| `flora.js`, `kit.js` | Plants, Blender street pieces |
+| `audio.js`, `assets.js` | Sound, asset loading |
+
+## Things that are easy to get wrong
+
+- **Hills.** The drive is simulated on a flat map. `lie.js` adds height in the last vertex step, the frustum test, the camera and the lamps. A new custom shader must use it, or its object sinks or floats on slopes.
+- **Undefined distances.** A comparison with an unset value gives NaN and hides objects without an error. That kept every tree within 36 m of the car from being drawn for days. Look at new things from close up as well as far away.
+- **Moving objects blur.** Temporal anti-aliasing needs to know what moves. Add new moving objects to `movers`.
+- **Mirrors.** Torn car parts are left out of the reflection pass, or they feed back into it.
+- **Riders on vehicles.** People on the boat need the `aboard` flag, or their feet stay behind.
+- **`pack-slim.mjs` empties `packed/slim`.** Run every other packer after it, in the README's order. The original art is not in the repository.
+- **Heist map changes** need `export-scene.mjs`, then `bake-gi.mjs`, or the baked light is stale.
+- **Puddles are random on each load.** Two runs of the same camera show different water.
+- **Stills.** The first picture of a `still.mjs` run catches the driver still sitting down. Put a throwaway view first.
+
+## Measuring and checking
+
+- Speed depends heavily on heat and other programs. Compare builds one after the other under the same load, at a real window size, never against an old number.
+- Do not run many browsers on a loaded machine: they fail to start and look like failed checks.
+- Checks prove behaviour, not looks. For any visual change take pictures, open them at full size, and compare normal gameplay as well as posed shots.
+- State plainly what still looks wrong, and add it to `TASKS.md`.
+
+## Rules
+
+- Keep the Rocketbox MIT notice at the top of `src/index.html`, and update `THIRD_PARTY.md` when adding assets. Use only assets whose licence allows it.
+- Names, places and story stay original. No car logos, no Cybertruck.
+- The game must stay one HTML file that makes no network requests; `plain.mjs` checks this.
+- Never commit files over 100 MB. Films go on the GitHub release.

@@ -1,0 +1,6 @@
+// second pass over packed/: sizes textures to what the camera can resolve, and drops nothing the game uses
+import sharp from 'sharp'; import { readdirSync, mkdirSync, copyFileSync, writeFileSync } from 'fs'; import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { textureCompress } from '@gltf-transform/functions';
+mkdirSync('packed/lite/p', { recursive: true }); mkdirSync('packed/lite/m', { recursive: true }); const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+for (const f of readdirSync('packed/p')) { const s = 'packed/p/' + f, d = 'packed/lite/p/' + f; if (!f.endsWith('.webp')) { copyFileSync(s, d); continue; } const crew = /^(wren|moth)_(head|body)_c/.test(f), n = crew ? 2048 : /_s\.webp|equipment|pistol|hat/.test(f) ? 512 : 1024; writeFileSync(d, await sharp(s).resize({ width: n, withoutEnlargement: true }).webp({ quality: 86 }).toBuffer()); }
+const BIG = /ArmChair|modern_arm_chair|marble_bust|grandfather|bookshelf|wooden_crate|cardboard/;
+for (const f of readdirSync('packed/m')) { const d = await io.read('packed/m/' + f), n = BIG.test(f) ? 1024 : 512; await d.transform(textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [n, n], quality: 82 })); await io.write('packed/lite/m/' + f, d); }

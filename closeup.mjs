@@ -1,0 +1,16 @@
+// close-ups of every person, for judging faces, hair and hands: node closeup.mjs <dir> [who,who] [views]
+import { open } from './shot.mjs'; import { mkdirSync } from 'fs';
+const D = process.argv[2], who = (process.argv[3] || 'wren,moth,guardA,guardB,staffA,staffB,passer,officer').split(','), views = (process.argv[4] || 'front,three,side,back,handR,handL').split(','); mkdirSync(D, { recursive: true });
+const { b, g, errs } = await open(); await g.setViewport({ width: 900, height: 900 }); await g.evaluate(q => localStorage.setItem('nf-q', q), process.env.Q || '1'); await g.reload(); await g.waitForFunction('window.__g', { timeout: 90000 }); await g.click('#go'); await new Promise(r => setTimeout(r, 400));
+await g.evaluate(() => { const G = __g; G.manual(); G.S.disarmed = true; G.S.t = 1; });
+await g.addStyleTag({ content: '#hud,#ql,#title,#mini{opacity:0!important;display:none!important}' });
+const spot = { in: [-3.4, 1.4, 0.5], out: [-6, 13, 0.6] }[process.env.AT || 'in'];
+for (const w of who) {
+  const ok = await g.evaluate((w, spot, P) => { const G = __g, all = [...G.crew, ...G.npcs], o = all.find(c => c.h.look0 === w); if (!o) return all.map(c => c.h.look0).join(); window.O = o; for (const c of all) { c.aware = 0; if (c !== o) { c.h.root.visible = false; c.far ??= 1; } } o.h.root.visible = true;
+    o.h.pos.set(spot[0], 0, spot[1]); o.h.yaw = spot[2]; o.h.vel.set(0, 0, 0); o.h.lookYawT = o.h.lookPitchT = o.h.lookYaw = 0; o.h.av.idleT = 0; o.h.av.seed = 0; o.h.setPose(P.p); o.h.aimT = P.a; if (o.h.gun) o.h.gun.visible = P.a > 0 || P.p === 'idle'; o.h.hide = false; for (let i = 0; i < 60; i++) { o.h.update(1 / 60); } o.h.blink = 3; o.h.update(1 / 60); return 1; }, w, spot, { p: process.env.POSE || 'idle', a: +(process.env.AIM || 0) });
+  if (ok !== 1) { console.log(w, ok); continue; }
+  for (const v of views) { await g.evaluate(v => { const G = __g, T = G.THREE, h = O.h, c = G.cam, B = h.av.b, P = n => new T.Vector3().setFromMatrixPosition(B[n].matrixWorld); G.step(1e-6); G.lens = [0, 1]; for (const a of [...G.crew, ...G.npcs]) a.h.root.visible = a === O; O.h.root.updateMatrixWorld(true); const hd = P('Head').add(new T.Vector3(0, .085, 0)), y = h.yaw, dir = (a, up) => new T.Vector3(Math.sin(y + a), up, Math.cos(y + a)).normalize();
+      const S = { front: [hd, dir(0, .02), .62], three: [hd, dir(.7, .06), .62], side: [hd, dir(1.57, .02), .62], back: [hd, dir(2.75, .12), .68], handR: [P('R_Finger2'), dir(-1.1, .25), .42], hands: [P('R_Hand').add(P('L_Hand')).multiplyScalar(.5), dir(-.9, .25), .75], hands2: [P('R_Hand').add(P('L_Hand')).multiplyScalar(.5), dir(.9, .2), .75], handL: [P('L_Finger2'), dir(.75, .2), .42], eyes: [hd.clone().add(new T.Vector3(0, .0, 0)), dir(.12, .02), .3], bust: [hd.clone().add(new T.Vector3(0, -.1, 0)), dir(.35, .05), 1.1], full: [P('Pelvis'), dir(.4, .1), 3.2] }[v];
+      c.position.copy(S[0]).addScaledVector(S[1], S[2]); c.fov = 32; c.near = .05; c.lookAt(S[0]); c.updateProjectionMatrix(); c.updateMatrixWorld(); G.cull(); for (const a of [...G.crew, ...G.npcs]) a.h.root.visible = a === O; for (const l of G.W.shadowLights) l.shadow.needsUpdate = true; for (let i = 0; i < 3; i++) { G.lens = [0, 1]; G.draw(); } }, v); await g.screenshot({ path: `${D}/${w}_${v}.png` }); }
+}
+console.log(errs.slice(0, 3)); await b.close();
