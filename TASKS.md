@@ -4,16 +4,14 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 
 ## Open: beside the three reference clips
 
-- [ ] Leaves still read as clumps close up; lexnlin's show single leaves
-- [ ] Forest floor has less relief than lexnlin's leaf bed
+- [ ] Leaves are finer now, but still softer than lexnlin's single, sharp leaves
+- [ ] Bystanders only shift their weight; few of them walk
+- [ ] Car and porter outlines still show small steps at speed
 - [ ] Road winds less than Adidotdev's
-- [ ] Bystanders stand still more than jessexai_'s do
 - [ ] Cockpit is dark, and the driver's hands are not visible on the wheel
-- [ ] Car, porter and trees still have slightly jagged edges in motion
 
 ## Open: drive
 
-- [ ] Leaf edges are grainy, with small bright specks against the sky
 - [ ] Passing cars have jagged edges, worst on wheels
 - [ ] Front tyre looks flat where it meets the road
 - [ ] Puddle reflections have stepped edges at large size
@@ -60,6 +58,9 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 - [x] Bends a little tighter in forest and cape
 - [x] Dark backs on road signs
 - [x] Library licences included in the built page
+- [x] Finer leaf sprays with sky between them; curled leaves piled at the verge
+- [x] Motion blur reaches past outlines, so palms and trunks have no speckled fringe
+- [x] Far hills fold softly; more people on the pavements, and they shift their weight
 
 ### Round 4
 

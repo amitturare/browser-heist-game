@@ -7,6 +7,7 @@ A single-file three.js game: a jewellery heist on foot, then a getaway drive. St
 - Build: `npm run build`. Output is `night-facet.html`. `OUT=<file>` writes elsewhere, `DBG=1` skips minifying. The same source gives the same bytes.
 - All checks: `npm test`, or `node runchecks.mjs 2` when the machine is busy. One check: `node checks.mjs "<part of its name>"` (heist) or `node drivechecks.mjs "<part>"` (drive).
 - Other checks: `round2.mjs [quality]`, `cullcheck.mjs <dir>`, `tabs.mjs`, `trap.mjs <runs>`, `plain.mjs <png>`.
+- Speed of two builds against each other: `spot.mjs <a.html> <b.html>`. It alternates them at fixed points, so heat hits both alike; whole-drive averages drift by 10% or more. The car stands still, so motion blur is not measured.
 - Speed: `drvfps.mjs`, `heistfps.mjs`, `cputime.mjs`, `passes.mjs`, `calls.mjs`.
 - Pictures: `still.mjs` (any point of the road), `seq.mjs`, `views.mjs` (heist rooms), `closeup.mjs` (faces), `dmg.mjs`, `endshot.mjs`. Films: `video/README.md`.
 
