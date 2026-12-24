@@ -129,14 +129,14 @@ export class Human {
     const span = sp > 0.05 ? sp * duty / Math.max(rate, 0.01) : 0;
     const kneel = this.pose === 'kneel' || this.pose === 'cling' ? 1 : 0;
     const bob = Math.sin(this.phase * Math.PI * 4 + (run > 0.5 ? 0.6 : 2.4)) * lerp(0.014, 0.04, run) * m, breath = Math.sin(t * 1.7);
-    const scoot = this.pose === 'scoot', seat = this.pose === 'drive' || this.pose === 'ride' || scoot ? 1 : 0; let hipY = scoot ? 0.79 / this.scale : seat ? 0.31 / this.scale + (this.seatY || 0) : kneel ? 0.5 : 0.945 - 0.02 * m - 0.03 * run - c * 0.27 + bob + (this.pose === 'cower' ? -0.42 : 0) + breath * 0.002;
+    const scoot = this.pose === 'scoot', seat = this.pose === 'drive' || this.pose === 'ride' || scoot ? 1 : 0; const hang = this.pose === 'hang' ? 1 : 0, fly = this.fly = lerp(this.fly || 0, this.flyT || 0, 1 - Math.exp(-dt * 7)); /* flat on a boot lid, holding on; fly: how weightless */ let hipY = hang ? (0.13 + 0.20 * fly) / this.scale : scoot ? 0.79 / this.scale : seat ? 0.31 / this.scale + (this.seatY || 0) : kneel ? 0.5 : 0.945 - 0.02 * m - 0.03 * run - c * 0.27 + bob + (this.pose === 'cower' ? -0.42 : 0) + breath * 0.002;
     this.hipY += (hipY - this.hipY) * (1 - Math.exp(-dt * 18));
     const sway = Math.sin(this.phase * Math.PI * 2) * 0.022 * m * (1 - run), idleShift = (1 - m) * Math.sin(t * 0.45) * 0.018;
     this.b.hips.position.set(sway + idleShift, this.hipY, -c * 0.05);
     const pelvisYaw = Math.sin(this.phase * Math.PI * 2) * lerp(0.07, 0.16, run) * m * (this.moveDir.z >= 0 ? 1 : -1);
     const cower = this.pose === 'cower' ? 1 : 0;
     const lean = lerp(0.02, 0.2, run) * m * this.moveDir.z + c * 0.3 + cower * 0.55 + this.flinch * 0.4;
-    T.hips.copy(eul(scoot ? 0.05 : seat ? -0.40 : this.pose === 'cling' ? 0.30 : lean * 0.45, pelvisYaw, -this.moveDir.x * 0.06 * m + idleShift * 1.5));
+    T.hips.copy(hang ? eul(1.34 - 0.30 * fly + Math.sin(t * 9) * 0.03, Math.sin(t * 2.6) * 0.08 + (this.g?.[1] || 0) * 3, Math.sin(t * 3.7) * 0.07) : eul(scoot ? 0.05 : seat ? -0.40 : this.pose === 'cling' ? 0.30 : lean * 0.45, pelvisYaw, -this.moveDir.x * 0.06 * m + idleShift * 1.5));
     const aimYaw = this.aim * 0.32; // bladed stance
     T.spine.copy(eul(lean * 0.3 + breath * 0.006 - this.aimPitch * this.aim * 0.25, -pelvisYaw * 0.9 + aimYaw * 0.5, -idleShift * 1.2));
     T.chest.copy(eul(lean * 0.25 + breath * 0.012 - this.aimPitch * this.aim * 0.25, -pelvisYaw * 1.1 + aimYaw * 0.5 + this.lookYaw * 0.18, 0));
@@ -151,6 +151,7 @@ export class Human {
       let pitch = toe * m, pole = V(q * (0.12 + c * 0.3), 0, 1);
       if (kneel) { ft = V(q * 0.13, 0.1, -0.4); pitch = 1.35; pole = V(q * 0.15, -0.6, 1); }
       if (seat) { ft = V(q * 0.10, (this.pose === 'drive' && q < 0 ? 0.33 : 0.32), 0.70); pitch = -0.55; pole = V(q * 0.25, 1, 0.35); if (scoot) { ft = V(q * 0.13, 0.36, 0.36); pitch = 0; pole = V(q * 0.3, 0.5, 1); } } const rel = ft.sub(this.b.hips.position).applyQuaternion(hipQi), hj = BIND['thigh' + s].clone().sub(BIND.hips);
+      if (hang) { const kick = Math.sin(t * (6 + 3 * fly) + q * 1.4), side = Math.sin(t * 2.6) * 0.10 - (this.g?.[1] || 0) * 2.5; ft = V(q * (0.13 + 0.05 * fly) + side, 0.10 + 0.07 * kick + fly * (0.42 + 0.20 * kick), -0.74 + 0.05 * Math.cos(t * 7 + q)); pitch = 1.45; pole = V(q * 0.5, -1, 0.1); rel.copy(ft.sub(this.b.hips.position).applyQuaternion(hipQi)); }
       const [a, b] = this.limb(hj, rel, pole.applyQuaternion(hipQi), TH, SH, -1);
       T['thigh' + s].copy(a); T['shin' + s].copy(a.clone().invert().multiply(b));
       T['foot' + s].copy(b.clone().invert().multiply(hipQi).multiply(eul(pitch, q * (0.13 * (1 - run)), 0)));
@@ -182,7 +183,9 @@ export class Human {
     if (seat) { const s = this.steer || 0, g = this.g || [0, 0]; const jl = Math.sin(t * 17) * Math.sin(t * 5.3) * (this.rough || 0); T.spine.copy(eul(0.10 - clamp(g[0] * 0.011, -0.2, 0.2) + jl, 0, g[1] * 2.6)); T.chest.copy(eul(0.14 - clamp(g[0] * 0.011, -0.2, 0.2) + breath * 0.012 - jl, this.lookYaw * 0.28, g[1] * 2.8)); hx = 0.12 + this.lookPitch - clamp(g[0] * 0.010, -0.16, 0.16) + jl; hz = -g[1] * 2.2;
       if (scoot) { T.spine.copy(eul(0.12, 0, 0)); T.chest.copy(eul(0.16, this.lookYaw * 0.4, 0)); this.armTo('L', 0.27, -0.17, 0.40, V(0.8, -1, -0.2)); if (this.wave) this.armTo('R', 0.24, 0.42 + Math.sin(t * 13) * 0.05, 0.20 + Math.sin(t * 13) * 0.09, V(-1, -0.4, 0)); else this.armTo('R', 0.27, -0.17, 0.40, V(-0.8, -1, -0.2)); mouth = this.wave ? 0.5 + 0.5 * Math.sin(t * 15) : mouth; brow = 1; }
       else if (P === 'drive') { const a = s * 2.2, w = (k, r) => V(k * r * Math.cos(a), -0.085 + k * r * Math.sin(a) * -1, 0.455); const l = w(0.17, 1), rr = w(0.17, -1); this.armTo('L', l.x, l.y, l.z, V(0.7, -1, -0.2)); this.armTo('R', 0.17 * Math.cos(a), rr.y, rr.z, V(-0.7, -1, -0.2)); }
-      else { this.armTo('R', 0.36, -0.02, 0.24, V(-1, -0.5, -0.4)); this.armTo('L', 0.13, -0.27, 0.26 + Math.sin(t * 0.7) * 0.02, V(0.6, -1, -0.4)); } }
+      else { this.armTo('R', 0.36, -0.02, 0.24, V(-1, -0.5, -0.4)); this.armTo('L', 0.13, -0.27, 0.26 + Math.sin(t * 0.7) * 0.02, V(0.6, -1, -0.4)); }
+      if (!scoot && fly > 0.01) { hx -= 0.16 * fly; browUp = fly; mouth = Math.max(mouth, fly * (0.75 + 0.25 * Math.sin(t * 11 + s))); T.chest.multiply(rx(-0.12 * fly)); if (P === 'ride') for (const [n, q] of [['L', 1], ['R', -1]]) { const old = ['arm', 'fore', 'hand'].map(k => T[k + n].clone()); this.armTo(n, 0.27 + 0.04 * Math.sin(t * 9 + q), 0.44 + 0.04 * Math.sin(t * 8 + q * 2), 0.12, V(q, -0.2, -0.2)); ['arm', 'fore', 'hand'].forEach((k, i) => T[k + n].copy(old[i].slerp(T[k + n], fly))); } } }
+    if (hang) { const w = this.wave ? 1 : 0; T.spine.copy(eul(-0.30 + 0.16 * fly, 0, 0)); T.chest.copy(eul(-0.34, this.lookYaw * 0.3, 0)); this.armTo('L', 0.24, 0.20 + trem, 0.45 + 0.03 * fly, V(1, -0.2, 0)); if (w) this.armTo('R', 0.30, 0.44 + Math.sin(t * 12) * 0.05, 0.10 + Math.sin(t * 12) * 0.06, V(-1, 0, -0.3)); else this.armTo('R', 0.24, 0.20 - trem, 0.45 + 0.03 * fly, V(-1, -0.2, 0)); hx = -0.62 + this.lookPitch; browUp = 1; mouth = Math.max(w ? 0.5 + 0.5 * Math.sin(t * 14) : 0.2, fly); }
     if (P === 'cling') { const g = this.g || [0, 0], w = this.wave ? 1 : 0; T.spine.copy(eul(0.34, 0, g[1] * 2.5)); T.chest.copy(eul(0.30, this.lookYaw * 0.3, g[1] * 2.5)); this.armTo('L', 0.23, -0.16 + trem, 0.44, V(1, -0.7, 0)); if (w) this.armTo('R', 0.26, 0.40 + Math.sin(t * 12) * 0.05, 0.22, V(-1, -0.4, 0)); else this.armTo('R', 0.23, -0.16 - trem, 0.44, V(-1, -0.7, 0)); hx = -0.42 + this.lookPitch; browUp = 1; mouth = w ? 0.5 + 0.5 * Math.sin(t * 14) : 0.25; }
     if (this.aim > 0.02) { // both hands on the grip, sight line follows pitch
       const p = this.aimPitch * 0.55, rc = this.recoil, saveA = ['armL', 'foreL', 'handL', 'armR', 'foreR', 'handR'].map(n => T[n].clone());
