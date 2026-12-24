@@ -8,7 +8,7 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 - [ ] Bystanders only shift their weight; few of them walk
 - [ ] Car and porter outlines still show small steps at speed
 - [ ] Road winds less than Adidotdev's
-- [ ] Cockpit is dark, and the driver's hands are not visible on the wheel
+- [ ] Cockpit is dark and plain
 
 ## Open: drive
 
@@ -37,7 +37,7 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 ### Round 5
 
 - [x] Jumps follow a real arc: 82 m instead of 123 m, nose drops, springs hang and compress, camera falls behind and catches up
-- [x] Porter lies on the boot and holds on, kicks in the air, is thrown off at the first landing, hitches a lift on a saloon roof and leaps back on
+- [x] Porter lies on the boot and holds on, kicks in the air, is thrown off at the first landing, comes back standing in a pickup and leaps on again
 - [x] Driver and passenger brace and shout in the air
 - [x] Forest: pale mist between trunks, light at the end of the road, lighter shade
 - [x] Much less side blur
@@ -58,6 +58,8 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 - [x] Bends a little tighter in forest and cape
 - [x] Dark backs on road signs
 - [x] Library licences included in the built page
+- [x] Two porter lines had been taken almost word for word from jessexai_'s clip. Replaced with our own
+- [x] Driver's hands reach the wheel; no speckle where grass crosses the car
 - [x] Finer leaf sprays with sky between them; curled leaves piled at the verge
 - [x] Motion blur reaches past outlines, so palms and trunks have no speckled fringe
 - [x] Far hills fold softly; more people on the pavements, and they shift their weight

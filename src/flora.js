@@ -70,7 +70,11 @@ export class Flora {
       #else
       vec3 pp=position;
       #ifdef LOW
-      {float hh=fract(sin(dot(o.xz,vec2(12.9898,78.233)))*43758.5453),kp=mix(1.,.30,smoothstep(9.,34.,vD));if(hh>kp){gl_Position=vec4(2.,2.,2.,1.);return;}pp*=mix(1.,1.38,smoothstep(9.,34.,vD));} /* further off, fewer and wider plants cover the same ground */
+      {float hh=fract(sin(dot(o.xz,vec2(12.9898,78.233)))*43758.5453),kp=mix(1.,.30,smoothstep(9.,34.,vD));if(hh>kp){gl_Position=vec4(2.,2.,2.,1.);return;}
+      #ifndef SHADOW
+      if(vD<3.2+2.*hh){gl_Position=vec4(2.,2.,2.,1.);return;} /* nothing grows right in front of the lens */
+      #endif
+      pp*=mix(1.,1.38,smoothstep(9.,34.,vD));} /* further off, fewer and wider plants cover the same ground */
       #endif
       vec4 w=modelMatrix*instanceMatrix*vec4(pp,1.);vN=normalize(mat3(instanceMatrix)*normal);
       #ifndef SHADOW
@@ -117,9 +121,6 @@ export class Flora {
       #endif
       #ifdef LOW
       if(vD>mix(46.,74.,zC(vW.x))-12.*dz)discard;
-      #ifndef SHADOW
-      if(vD<2.2+2.6*dz)discard; /* nothing grows right in front of the lens */
-      #endif
       #endif
       ao=vA.x;
       if(vA.z>.5){leaf=0.;

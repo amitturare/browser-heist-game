@@ -50,6 +50,6 @@ Tests and tools run the built file, so build first. They open the page with `#de
 ## Rules
 
 - Keep the Rocketbox MIT notice at the top of `src/index.html`, and update `THIRD_PARTY.md` when adding assets. Use only assets whose licence allows it.
-- Names, places and story stay original. No car logos, no Cybertruck.
+- Names, places, story and every spoken line stay original. Reference clips set the level of detail, never the script. No car logos, no Cybertruck.
 - The game must stay one HTML file that makes no network requests; `plain.mjs` checks this.
 - Never commit files over 100 MB. Films go on the GitHub release.
