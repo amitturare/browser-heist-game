@@ -2,42 +2,28 @@
 
 Last updated 25 December 2026. Tick an item only after looking at it in the running game.
 
-## Open: found in round 5, normal gameplay beside the three reference clips
+## Open: beside the three reference clips
 
-What a player sees most comes first.
-
-- [ ] Road looks straight for most of the run. The reference winds, and shows the next bend
-- [ ] Beach beside the second town is a flat empty sheet from the air
-- [ ] Cockpit is a dark block with broken, jagged screen marks
-- [ ] Heist opens on a door filling half the picture, and the shop is very dark in play
-
-## Open: bridge jump
-
-Seen in the launch film at about 77 to 83 s. Judged very bad and unrealistic. [Screenshot](docs/issues/bridge-jump.png)
-
-- [ ] Front splitter looks detached and smeared below the bumper
-- [ ] Palm passes right under the car, so scale and height look wrong
-- [ ] Edges are jagged and the image is soft around the car, porter and palm
+- [ ] Leaves still read as clumps close up; lexnlin's show single leaves
+- [ ] Forest floor has less relief than lexnlin's leaf bed
+- [ ] Far hills behind the towns have pointed peaks; Adidotdev's fold softly
+- [ ] Road winds less than Adidotdev's
+- [ ] Fewer walkers in view than jessexai_'s street
+- [ ] Cockpit is dark, and the driver's hands are not visible on the wheel
+- [ ] Car, porter and trees still have slightly jagged edges in motion
 
 ## Open: drive
 
-- [ ] Closed Teslas share much of their front
 - [ ] Leaf edges are grainy, with small bright specks against the sky
 - [ ] Passing cars have jagged edges, worst on wheels
-- [ ] Number plate smears at speed
 - [ ] Front tyre looks flat where it meets the road
 - [ ] Puddle reflections have stepped edges at large size
-- [ ] Puddle layout is random on every load. Use a fixed seed, so pictures can be repeated
-- [ ] Coral hotel: balconies cut through the "Tidewater" sign
 - [ ] Old vans look plain and toy-like close to the camera
-- [ ] Back of a road sign is bare metal and reads as a blank white board
 - [ ] Seen from the front, the passenger's scarf or hands cover the face, and the windscreen frame cuts the driver's cap
 
 ## Open: heist
 
 - [ ] Faces still read as game characters up close
-- [ ] An open door can block the camera
-- [ ] Scarf whips out on a fast turn
 - [ ] Bullet trail hangs across the right awning during the escape
 - [ ] Blurred window lights show a dotted pattern
 - [ ] Characters have hard edges against a blurred background
@@ -47,7 +33,6 @@ Seen in the launch film at about 77 to 83 s. Judged very bad and unrealistic. [S
 - [ ] Speed: Ultra runs at about 50 fps in the drive, High at 45 to 60 in the heist (Apple M4, 1512×860 window)
 - [ ] Ultra draws at 58% size and rebuilds the rest over several frames, so fast scenes look soft
 - [ ] Sound has not been compared with the reference clips
-- [ ] `build.mjs` strips library licence comments. Add the notices to the page before hosting the HTML on its own
 - [ ] `cullcheck.mjs` has a 1% limit, but the same view drawn twice can differ by 3.6%. Compare with a repeat of the same view
 
 ## Done
@@ -65,6 +50,17 @@ Seen in the launch film at about 77 to 83 s. Judged very bad and unrealistic. [S
 - [x] Speed readout about half the size
 - [x] Parts under the bonnet: strut brace, power unit, reservoirs, cables
 - [x] Heist: lighter shadows indoors, room light baked with the furniture in place
+- [x] Scarf stays close to the body: worst stand-off 0.46 m instead of 0.70 m in the run, stop and spin test
+- [x] An open door right at the lens is left out of the picture
+- [x] Splitter leaves with the bumper; bonnet needs a harder hit before it opens
+- [x] Models S, 3, X and Y each have their own front
+- [x] Number plate steady at speed
+- [x] Puddles are the same on every visit
+- [x] Shop signs clear of balconies, brighter two-tone fronts, painted end walls
+- [x] Beach filled with parasols, loungers, tracks and wet sand
+- [x] Bends a little tighter in forest and cape
+- [x] Dark backs on road signs
+- [x] Library licences included in the built page
 
 ### Round 4
 
