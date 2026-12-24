@@ -1,6 +1,23 @@
 # Tasks
 
-Last updated 24 December 2026. Tick an item only after looking at it in the running game.
+Last updated 25 December 2026. Tick an item only after looking at it in the running game.
+
+## Open: found in round 5, normal gameplay beside the three reference clips
+
+What a player sees most comes first.
+
+- [ ] Jumps last five to seven seconds with the car level and a camera bolted behind it. It hovers. Real cars fall nose first, for one or two seconds
+- [ ] Porter stands on the boot like a statue, back to the camera, for most of the drive, and hides the car
+- [ ] Forest is close to black in play. The reference has pale mist between the trunks, light at the end of the road and readable ferns and leaves
+- [ ] Side blur turns trees, shops and people into smears
+- [ ] Roadster from behind, the view on screen for the whole drive, is a plain red slab with a light bar. The reference has haunches, humps, a dark diffuser and separate lamps
+- [ ] Road looks straight for most of the run. The reference winds, and shows the next bend
+- [ ] Cape has no view: a rock wall on one side, flat sand on the other. The reference looks down over sea, headlands, rock stacks and layered hills
+- [ ] Sun side of the picture washes out to beige in town and on the cape
+- [ ] Beach beside the second town is a flat empty sheet from the air
+- [ ] Speed number covers a large part of the picture. The reference keeps it small
+- [ ] Cockpit is a dark block with broken, jagged screen marks
+- [ ] Heist opens on a door filling half the picture, and the shop is very dark in play
 
 ## Open: bridge jump
 
