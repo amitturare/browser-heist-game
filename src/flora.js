@@ -151,7 +151,7 @@ export class Flora {
       float s=sunAt(vW,n);
       #endif
       float nl=dot(n,S),wr=max(0.,(nl+.30)/1.30),bk=pow(max(dot(-V,S),0.),3.);
-      vec3 sun=vec3(${[SUNC.r, SUNC.g, SUNC.b].map(x => (x * SUNI / Math.PI).toFixed(4)).join()})*s;float open=1.-.30*zF(vW.x)*(1.-.5*smoothstep(18.,9.,abs(vW.z)));
+      vec3 sun=vec3(${[SUNC.r, SUNC.g, SUNC.b].map(x => (x * SUNI / Math.PI).toFixed(4)).join()})*s;float open=1.+.35*zF(vW.x)-.45*zF(vW.x)*(1.-.5*smoothstep(18.,9.,abs(vW.z)));
       vec3 am=mix(vec3(.30,.25,.15),vec3(.58,.64,.76),n.y*.5+.5)*ao*amb*.62*(.55+.45*open)+vec3(.30,.19,.08)*ao*max(dot(n,normalize(vec3(S.x,.05,S.z))),0.)*.5;
       vec3 c=al*(sun*mix(max(nl,0.),wr,leaf)*mix(.55,1.,ao)+am);
       c+=leaf*pow(al,vec3(.80))*vec3(.86,1.10,.42)*vec3(${[SUNC.r, SUNC.g, SUNC.b].map(x => (x * SUNI / Math.PI).toFixed(4)).join()})*mix(.16,1.,s)*(.05+1.05*bk)*mix(.3,1.,ao); /* light coming through the leaf */

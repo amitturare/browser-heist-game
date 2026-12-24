@@ -10,7 +10,7 @@ export const forest = x => ss(x, 338, 352) * (1 - ss(x, 994, 1004)), cape = x =>
 export const ZONES = `float zF(float x){return smoothstep(338.,352.,x)*(1.-smoothstep(994.,1004.,x));}float zC(float x){return smoothstep(994.,1006.,x)*(1.-smoothstep(1314.,1324.,x));}`;
 // low sun under the canopy, far beyond the shadow map: broken light rather than none
 export const FAR = `float gfH(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float gfN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gfH(i),gfH(i+vec2(1,0)),f.x),mix(gfH(i+vec2(0,1)),gfH(i+vec2(1,1)),f.x),f.y);}
-  float canopy(vec3 w){vec2 p=w.xz-${f3(SUND)}.xz/${SUND.y.toFixed(5)}*w.y;float n=gfN(p*vec2(.16,.13))*.6+gfN(p*.55)*.4;return mix(1.,smoothstep(.46,.66,n),zF(w.x)*smoothstep(26.,6.,w.y));}`;
+  float canopy(vec3 w){vec2 p=w.xz-${f3(SUND)}.xz/${SUND.y.toFixed(5)}*w.y;float n=gfN(p*vec2(.16,.13))*.6+gfN(p*.55)*.4;return mix(1.,smoothstep(.40,.56,n),zF(w.x)*smoothstep(26.,6.,w.y));}`;
 
 export function goldenSky(renderer, A) {
   const src = A.tex('sky', false); src.wrapT = THREE.ClampToEdgeWrapping; src.generateMipmaps = true; src.minFilter = THREE.LinearMipmapLinearFilter;
