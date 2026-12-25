@@ -4,7 +4,7 @@ Both recorders use one virtual clock for motion, timers and sound, so a frame ma
 
 ## Gameplay video
 
-1. Rehearse without pictures until a run ends in `drive won`: `node video/run.mjs <seed>`. A changed game often needs another seed. v1.4 used seed 4.
+1. Rehearse without pictures until a run ends in `drive won`: `node video/run.mjs <seed>`. A changed game often needs another seed. v1.4 and v1.5 used seed 4.
 2. Record: `node video/run.mjs <seed> <out>`. It stops with `RUN LOST` if the crew is caught.
 3. Join, at the loudness other clips have (-14 LUFS), `<out>.v.mkv` and `<out>.pcm` (s16le, 48 kHz, stereo):
 
