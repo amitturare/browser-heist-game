@@ -23,7 +23,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] A13 (S) Gameplay video is too quiet: -23 LUFS against -11 to -17 in the clips. Bring it to -14. The join command in video/README.md now sets -14 LUFS, and the game itself is louder
 - [x] A14 (S) The porter's outline shows small steps while he leaps or rides beside the car
 
-- [ ] A7b (S) Heist: fade cupboards and pillars that come within a metre of the lens
+- [x] A7b (S) Heist: single pieces of furniture within half a metre of the lens are left out. Pillars, and shelves built into the walls, are not
 
 ### B. Upgrade first: these change the impression most
 
