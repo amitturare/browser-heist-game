@@ -8,16 +8,13 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 - [ ] Porter's outline still shows small steps while he leaps or rides beside the car
 - [ ] Road winds more on the cape now, but still less than Adidotdev's; hairpins need a road that is not a function of x
 
-## Open: drive
-
-
 ## Open: heist
 
 - [ ] Faces still read as game characters up close (eyes are better; hairlines are straight and skin is even)
 
 ## Open: whole game
 
-- [ ] Ultra is about 5% slower per frame than before round 5 (20.4 ms against 19.4 ms, one alternating test). High is unchanged
+- [ ] Speed against v1.3, two passes each: High 3% slower (12.7 ms against 12.4 ms), Ultra 2% and 11%. Smoother puddle reflections are the likely cost
 - [ ] Ultra draws at 58% size and rebuilds the rest over several frames, so fast scenes look soft
 - [ ] Sound has not been compared with the reference clips
 
@@ -25,7 +22,7 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 
 ### Round 6
 
-- [x] Pavements full of people: 417 walkers and 188 who sit, chat or lean, in dyed clothes. They step round benches, clear the way for a car, and some stop and stare. Same frame time as before
+- [x] Pavements full of people: 417 walkers and 188 who sit, chat or lean, in dyed clothes. They step round benches, clear the way for a car, and some stop and stare. Same frame time as before when added
 - [x] Vans: signwriting, rear windows, hinges, door rail. Older cars: readable number plates, fuel flap, side repeaters
 - [x] Cockpit: live curved display (speed, power, gear, boost, map of the real road with traffic and police), new wheel, vents
 - [x] Smoothing and motion blur follow the car's tilt and bounce: sharp outlines, readable instruments
@@ -38,7 +35,8 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 - [x] Patrol cars are built while loading. Building one mid-drive had cost up to 35 ms
 - [x] `cullcheck.mjs` allows for a view's own change and runs in parts: 168 views, none wrong
 - [x] `spot.mjs` waited on the wrong buffer, so its last frames were not counted; fixed
-- [x] Passing cars' edges, puddle edges and the front tyre looked at again at full size: no fault seen on High
+- [x] Puddle reflections no longer step at building edges
+- [x] Passing cars' edges and the front tyre looked at again at full size on High: no fault seen
 
 ### Round 5
 
