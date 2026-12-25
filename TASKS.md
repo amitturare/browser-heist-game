@@ -2,72 +2,78 @@
 
 Last updated 25 December 2026. Tick an item only after looking at it in the running game.
 
-## Open: audit of 25 December against four clips
+## Open: what to fix and what to upgrade
 
-Frames of our v1.4 gameplay video next to frames of the clips by lexnlin (forest car), Adidotdev (skateboard descent), jessexai_ (tow truck) and nabendu82 (bay overlook), plus measurements in the running game. Biggest first in each group. **Top** marks the nine that would change the impression most.
+Second audit, 25 December 2026. Our v1.4 gameplay video and the running game against the clips by lexnlin (forest car), Adidotdev (skateboard descent), jessexai_ (tow truck) and nabendu82 (bay overlook), frame by frame, with brightness, sound and car physics measured. Size: S small, M medium, L large.
 
-### Gameplay
+### A. Fix: faults a player sees
 
-- [ ] **Top.** The drive is over in about 45 seconds on one road with no choices. jessexai_ has a series of jobs, nabendu82 a mission with targets
-- [ ] **Top.** Nothing rewards good driving. Adidotdev pays for close passes, slides and air on the spot, with a multiplier, a rival and a best time; we only show a list at the end
-- [ ] Flat out is always right: the car runs at 148 km/h nearly everywhere, so braking and choosing a line hardly matter
-- [ ] The police chase and ram but do not plan: no boxing in from both sides, no spike strips
-- [ ] No gamepad and no touch controls
-- [ ] The aim in the heist list is hard to see: thin text over busy walls, and the radio timer sits on top of the picture
+- [ ] A1 (S) Cockpit: strands of the driver's beard float over the steering wheel, because his head is hidden but its hair is not. Done when no hair shows in any of 200 cockpit frames
+- [ ] A2 (S) Cockpit: the display shows 0 km/h and P for the first moment after switching to it, at any speed. Update it on the switch
+- [ ] A3 (S) "1 on your tail" stays after the win. Clear it with the finish
+- [ ] A4 (S) Opening descent: a lamp post and a palm sweep right through the lens. Move the path or hide them
+- [ ] A5 (S) The porter's moped hops 1.6 m over parked cars with no ramp and seems to float. Let him weave through gaps
+- [ ] A6 (S) Big jump: the roof of the car carrier fills the bottom of the picture for a moment
+- [ ] A7 (M) Heist: the partner, an open door, a cupboard or a pillar often fills a third of the picture. Fade whatever stands within a metre of the lens; send the partner to the other side
+- [ ] A8 (S) Heist list and radio timer are hard to read over bright walls. Add a soft dark backing; show only the present aim
+- [ ] A9 (S) Side street at the start of the cape ends in a bare concrete slab
+- [ ] A10 (S) Walls at the ends of buildings fade to black at the bottom, plain to see from the helicopter
+- [ ] A11 (M) Ultra takes about 22 ms a frame in the drive, roughly 45 fps. Aim: 16 ms
+- [ ] A12 (S) Key display in the gameplay video says "Walk" and "Run" while driving
+- [ ] A13 (S) Gameplay video is too quiet: -23 LUFS against -11 to -17 in the clips. Bring it to -14
+- [ ] A14 (S) The porter's outline shows small steps while he leaps or rides beside the car
 
-### Physics
+### B. Upgrade first: these change the impression most
 
-- [ ] **Top.** The car grips like a slot car. Measured: about 3 g in a bend (a road car manages about 1), 100 km/h to standstill in 20.5 m (real: about 33 m). It needs weight, slides and a limit you can feel
-- [ ] Body roll is at most 4.4 degrees and dive under braking about 2 degrees, so hard driving does not show
-- [ ] Wheels do not follow the ground one by one; kerbs and verges are felt by the body as a whole
-- [ ] Tyres never burst or come off, glass never breaks out of a frame, and damage does not change how the car drives
-- [ ] The porter is a set of poses, not a body with weight. Adidotdev's rider leans, crouches and puts a hand down with the bend
-- [ ] Traffic lights are scenery: traffic does not stop for them, signal or change lanes
+- [ ] B1 (M) Forest light. Ours has almost no real black (1% of the picture is near black, lexnlin 8%) and a middle grey of 90 against 63. Cut the haze near the camera, let shade be dark, put sun patches on the road. Town and cape already match the clips in brightness
+- [ ] B2 (L) Trees at 20 to 80 m melt into painted blobs. Keep single leaves and twigs at that distance, lit from behind, dark inside the crown
+- [ ] B3 (L) Forest floor. Deep loose leaves with relief, earth, roots, stones, thick ferns up to the trunks; leaves whirl up behind the car
+- [ ] B4 (M) Water. Now white needles. Needs two sheets that rise from the wheels, break into drops and foam, lit by the sun, and wet the lens
+- [ ] B5 (M) Car handling. Measured: about 3 g in bends (real about 1), 100 km/h to standstill in 20.5 m (real about 33), body roll 4.4 degrees. Needs grip that runs out, a tail that slides and can be caught, weight moving forward and out
+- [ ] B6 (M) Speed. The car is above 143 km/h for 63% of the drive, so nothing changes. Slow bends, fast straights, a boost worth saving
+- [ ] B7 (M) Rewards on the spot: near miss, slide, air, takedown, with a multiplier, a best run that is kept, and a rival or a clock
+- [ ] B8 (L) More to do. The drive lasts 44 seconds. A second route, a choice at the junction, a hideout to turn into, three short jobs
+- [ ] B9 (M) People up close: uneven skin, soft hairlines, moving eyes, hands that grip what they hold
 
-### Nature
+### C. Upgrade: car and crashes
 
-- [ ] **Top.** Trees at 20 to 80 m turn into soft painted blobs. lexnlin's stay needles, twigs and single leaves at every distance
-- [ ] **Top.** Forest floor: ours is flat tarmac with a leaf strip at the side. lexnlin has deep loose leaves, earth, roots, thousands of ferns and undergrowth right up to the trunks
-- [ ] The cape's hillside is one sandy sheet with trees stuck on it. Adidotdev has layered hills, dense scrub, long grass and cracked cliffs along the road
-- [ ] Rocks on the slope look laid on, not grown out of it
-- [ ] Trees, grass and palms hardly react to wind or to a passing car
-- [ ] Sea stacks seen from the air have no wet band and little surf
+- [ ] C1 (M) Paint: reflections are lumpy and red reads as plastic. Smooth the body, crisp trees and sky in it, deeper colour, drops after rain
+- [ ] C2 (M) Body detail: door gaps, vents, a proper rear with diffuser, tyre lettering, brake discs
+- [ ] C3 (M) Damage should matter: bent wheel pulls to one side, a burst tyre throws sparks, glass breaks out of its frame
+- [ ] C4 (M) Hit cars fly too easily and too high; most should spin, slide and scrape. In the v1.4 gameplay video two cars tumble above roof height within one second
+- [ ] C5 (S) Tyre smoke is a flat white cloud. Give it light, shade and the colour of the ground
+- [ ] C6 (S) Wheels should follow bumps one by one; kerbs should be felt
+- [ ] C7 (M) The porter moves between fixed poses. Give him weight: swing out in bends, slide on braking, drag his feet
 
-### Graphics
+### D. Upgrade: nature
 
-- [ ] **Top.** The picture is milky: haze lifts the blacks in town, forest and bay. All four clips keep deep shadows next to bright sun
-- [ ] **Top.** Water thrown up by the tyres looks like white needles lying on the road. lexnlin's is a splash of drops and foam with body
-- [ ] Car paint: reflections are lumpy and the red reads as plastic. lexnlin's body is smooth, with crisp trees and sky in it, panel gaps, vents and drops of rain
-- [ ] Tyre smoke is a white cloud without light or shade in it
-- [ ] Motion blur smears near cars and trees into streaks. The clips blur the edge of the picture and keep the subject sharp
-- [ ] Cockpit is dark and its edges are rough
-- [ ] Porter's outline shows small steps while he leaps or rides beside the car
-- [ ] Ultra draws at 58% size, so fast scenes look soft
+- [ ] D1 (L) Cape hillside is one sandy sheet with trees set on it. Layered ridges, dense scrub, long lit grass at the roadside, tall cracked cliffs right beside the road
+- [ ] D2 (M) Rocks lie on the slope instead of growing out of it
+- [ ] D3 (M) Sea stacks look like flat grey cut-outs from the air. Rock texture, wet band, surf, birds
+- [ ] D4 (S) Wind: trees, palms and grass should move, and bend as the car passes
+- [ ] D5 (L) Tighter road: hairpins and real drops. Needs a road that is not a function of x
+- [ ] D6 (M) Sea from above: smaller, sharper waves, clearer shallows
 
-### Realism
+### E. Upgrade: town, people and traffic
 
-- [ ] **Top.** Faces, hands and hair still read as game characters up close: straight hairlines, even skin
-- [ ] Only three body types walk the streets, all adults in similar clothes. Nobody carries, cycles, sunbathes or sits in the shops
-- [ ] Buildings are clean and alike: little dirt, few cables, no open windows, few people on balconies. jessexai_ has overhead wires, washing, worn paint and big hand-painted signs
-- [ ] Street furniture is sparse between the towns, and side streets end in a bare concrete slab, plain to see from the helicopter
-- [ ] Island houses and trees are simpler than nabendu82's
-- [ ] Sound has not been compared with the clips; the drive's engine note and voices are made by code, and nobody speaks aloud
+- [ ] E1 (M) Only three bodies walk the streets. More builds, ages and clothes; people who carry, cycle, sunbathe, serve at tables
+- [ ] E2 (M) Buildings are clean and alike. Worn paint, cables across the street, washing, open windows, hand-painted signs, people on balconies
+- [ ] E3 (M) Traffic: stop at lights, signal, change lanes, brake and hoot when we cut in
+- [ ] E4 (M) Police: work as a team, box in from both sides, spike strips, a helicopter light
+- [ ] E5 (M) Bay islands: more kinds of house, trees between them, yards, quays with goods
+- [ ] E6 (M) Things to knock over: signs, bins, crates, hydrants with a jet of water
 
-### Aesthetics
+### F. Upgrade: picture, camera and sound
 
-- [ ] **Top.** No single look: the town is peach, the forest green-grey, the bay orange. Each clip holds one light and one palette
-- [ ] Camera sits square behind the car. The clips lean into bends, drop low and frame the view ahead
-- [ ] Too much on the picture at once: key help, distance, damage, tail count, progress line, speed and speech
-- [ ] The road winds less than Adidotdev's; hairpins need a road that is not a function of x
-
-### Errors
-
-- [ ] "1 on your tail" stays on after the win
-- [ ] During the big jump the roof of the car carrier fills the bottom of the picture for a moment
-- [ ] In the heist the partner or a cupboard often stands right in front of the lens
-- [ ] The key display in the gameplay video says "Run" while driving; it should say "Boost"
-- [ ] Ultra does not hold 60 fps in the drive: about 22 ms a frame, roughly 45 fps
-- [ ] The bay made High 0 to 15% slower (four tests: 13.2 to 14.5 ms against 12.7 to 13.3 ms); the spread is unexplained. Still inside the 16.7 ms of 60 fps
+- [ ] F1 (M) One look. Town is peach, forest green-grey, bay orange. Choose one light and one palette and carry it through
+- [ ] F2 (M) Camera sits square behind the car. Lean into bends, drop lower, look towards the exit, react to hits
+- [ ] F3 (S) Motion blur smears near cars. Blur the edges of the picture, keep the car and what matters sharp
+- [ ] F4 (S) Too many readouts at once. Key help only at the start, distance and damage only when they change
+- [ ] F5 (M) Cockpit is dark with rough edges; light it, add stitching, moving hands, mirrors that work
+- [ ] F6 (M) Sound is almost mono in the drive (width 0.01; lexnlin and Adidotdev about 0.15). Place traffic, sea, birds and sirens left and right; stronger motor and wind
+- [ ] F7 (L) Voices. Lines are only text. Record or make original voices for Wren, Moth and the porter
+- [ ] F8 (S) Heist vault: blue haze lies over everything and hides the detail
+- [ ] F9 (S) Gamepad and touch controls
 
 ## Done
 
