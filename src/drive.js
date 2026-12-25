@@ -472,7 +472,7 @@ gl_FragColor=vec4(cc*a,k>1.5?0.:min(a,1.));}` })); this.f.m = make(false); this.
   // building one takes up to 35 ms, so a whole run's worth is ready before the first frame
   patrol() { this.plates = (this.plates || 0) + 1; return this.cars.make(1, { police: true, dent: true, plate: 'P-' + (191 + this.plates * 13 % 800) }); }
   cop(x, d, v, mode = 'chase') { const c = this.spawn(1, x, d, { v, mode }); c.obj = this.garage.pop() || this.patrol(); c.cop = true; c.acc = 13.5; c.vmax = 53; c.grip = 1.05; c.off = rnd(-3, 3); c.ram = rnd(2, 5); this.scene.add(c.obj); this.police.push(c); this.stats.cops++; return c; }
-  bark(l, who) { if (this.hud?.busy?.()) return; const b = l[floor(rnd(l.length))]; this.hud?.say(who || (rnd() < .5 ? 'Moth' : 'Wren'), b); }
+  bark(l, who) { if (this.hud?.busy?.()) return; const r = () => (this.bs = (this.bs || 7) * 16807 % 2147483647) / 2147483647; /* its own dice: whether somebody is still talking must not change the traffic */ const b = l[floor(r() * l.length)]; this.hud?.say(who || (r() < .5 ? 'Moth' : 'Wren'), b); }
   once(k, f) { if (!this.said[k]) { this.said[k] = 1; f(); } }
 
   // ---------- one frame of simulation ----------
