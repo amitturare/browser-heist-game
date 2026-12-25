@@ -38,7 +38,8 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] B8 (L) More to do. The drive lasts 44 seconds. A second route, a choice at the junction, a hideout to turn into, three short jobs. Three extra jobs on the same road: Not a scratch, Rush hour, Against the tide, each with its own goal and best score. A second route and a hideout are still missing (B8b)
 - [ ] B9 (M) People up close: uneven skin, soft hairlines, moving eyes, hands that grip what they hold
 
-- [ ] B8b (L) A second route at a junction, a hideout to turn into
+- [x] B8b (L) A second route. Two gaps in the sea wall in each town lead over plank ramps to the beach: soft sand, parasols and loungers to scatter, spray at the water's edge, points for a beach run, rocks at the end for anyone who misses the way up
+- [ ] B8c (M) A hideout to turn into
 
 ### C. Upgrade: car and crashes
 
