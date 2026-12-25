@@ -70,6 +70,7 @@ const S = {
   wings: v => { for (let i = 0; i < 22; i++) noise({ f: 900 + Math.random() * 900, q: 1.4, d: 0.03, v: 0.13 * v * (1 - i / 26), when: i * 0.032 + Math.random() * 0.02 }); },
   // a car going by: a rush of air that drops in pitch, and its engine
   pass: v => { noise({ f: 1500, to: 380, q: 0.5, a: 0.07, d: 0.42, v: 0.5 * v }); noise({ f: 420, to: 140, q: 0.7, a: 0.06, d: 0.5, v: 0.5 * v }); tone({ f: 190, to: 118, type: 'sawtooth', a: 0.08, d: 0.4, v: 0.035 * v }); },
+  bang: v => { tone({ f: 190, to: 40, d: 0.2, v: 0.8 * v }); noise({ f: 1800, q: 0.4, d: 0.12, v: 0.8 * v }); for (let i = 0; i < 14; i++) noise({ f: 500, q: 2, d: 0.05, v: 0.22 * v * (1 - i / 16), when: 0.12 + i * 0.07 }); },
   hoot: v => { for (const f of [392, 494]) { tone({ f, type: 'square', a: 0.02, d: 0.34, v: 0.05 * v }); tone({ f, type: 'square', a: 0.02, d: 0.5, v: 0.05 * v, when: 0.42 }); } },
   bird: v => { const f = 2300 + Math.random() * 2400, n = 2 + Math.random() * 4 | 0; for (let i = 0; i < n; i++) tone({ f: f * (1 + Math.random() * 0.25), to: f * (0.75 + Math.random() * 0.5), a: 0.012, d: 0.07 + Math.random() * 0.06, v: 0.05 * v, when: i * (0.09 + Math.random() * 0.05) }); },
   gull: v => { for (let i = 0; i < 3; i++) tone({ f: 1250 + Math.random() * 200, to: 820, type: 'triangle', a: 0.03, d: 0.22, v: 0.06 * v, when: i * 0.3 }); },
