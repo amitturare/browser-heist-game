@@ -7,7 +7,7 @@ A playable jewellery heist and getaway drive that runs in the browser. Two thiev
 | | |
 | --- | --- |
 | ![Beachfront town](docs/img/town.jpg) | ![The porter holding on in the forest](docs/img/forest.jpg) |
-| ![Wren leaving the jeweller](docs/img/heist.jpg) | |
+| ![Wren leaving the jeweller](docs/img/heist.jpg) | ![The bay from the air](docs/img/bay.jpg) |
 
 These are staged stills from the game engine.
 
@@ -42,7 +42,7 @@ The launch film and a full gameplay video are attached to the [latest release](.
 | A, D | Steer |
 | Space | Handbrake |
 | Shift | Boost |
-| V, B | Change camera, look back |
+| V, B | Change camera (chase, cockpit, low side, helicopter), look back |
 
 ## Build
 
