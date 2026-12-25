@@ -55,7 +55,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 ### D. Upgrade: nature
 
 - [x] D1 (L) Cape hillside is one sandy sheet with trees set on it. Layered ridges, dense scrub, long lit grass at the roadside, tall cracked cliffs right beside the road. Spurs and gullies, more trees and scrub, painted scrub in the distance
-- [ ] D2 (M) Rocks lie on the slope instead of growing out of it
+- [x] D2 (M) Rocks lie on the slope instead of growing out of it. Set deeper into the slope
 - [ ] D3 (M) Sea stacks look like flat grey cut-outs from the air (they stand deeper in the water now, no longer seem to float). Rock texture, wet band, surf, birds
 - [x] D4 (S) Wind: trees, palms and grass should move, and bend as the car passes
 - [ ] D5 (L) Tighter road: hairpins and real drops. Needs a road that is not a function of x
@@ -64,14 +64,14 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 ### E. Upgrade: town, people and traffic
 
 - [x] E1 (M) Only three bodies walk the streets. More builds, ages and clothes; people who carry, cycle, sunbathe, serve at tables. Seven bodies now, four of them new. Carrying, cycling and serving are still missing (E1b)
-- [ ] E2 (M) Buildings are clean and alike. Worn paint, cables across the street, washing, open windows, hand-painted signs, people on balconies
+- [ ] E2 (M) Buildings are clean and alike. Peeling paint, rust streaks, wires, lamps and pennants across the street are in. Still missing: washing, open windows, hand-painted signs, people on balconies
 - [x] E3 (M) Traffic: stop at lights, signal, change lanes, brake and hoot when we cut in. They hoot when cut in and swerve when met head on. Lights and signals are still missing (E3b)
 - [x] E4 (M) Police: work as a team, box in from both sides, spike strips, a helicopter light. One car on each side, a third behind, a spike strip on the cape. The helicopter light is still missing (E4b)
 - [ ] E5 (M) Bay islands: more kinds of house, trees between them, yards, quays with goods
 - [x] E6 (M) Things to knock over: signs, bins, crates, hydrants with a jet of water. Hydrants snap off and spout; bins, crates, tables, chairs, parasols and news racks flew before
 
 - [ ] E1b (M) People who carry, cycle, serve at tables
-- [ ] E3b (M) Traffic stops at lights and signals
+- [x] E3b (M) Traffic stops at lights and signals. Four crossings run green, amber, red; drivers stop at the line
 - [x] E4b (S) Police helicopter with a searchlight. It keeps 30 m ahead over the sea side, leans as it flies, with rotor sound and a lamp
 
 ### F. Upgrade: picture, camera and sound
