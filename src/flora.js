@@ -49,14 +49,14 @@ export class Flora {
     this.r = renderer; this.scene = scene; this.sun = sun; const W = 4096, H = 2048, cv = new OffscreenCanvas(W, H), g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(A.img.flora_a, 0, 0); const al = g.getImageData(0, 0, W, H).data; g.drawImage(A.img.flora_c, 0, 0); const px = g.getImageData(0, 0, W, H); for (let i = 0; i < al.length; i += 4) px.data[i + 3] = al[i]; for (let c = 0; c < 32; c++) { let l = 512, r = 0, h = 0; for (let y = 0; y < 512; y += 3) for (let x = 0; x < 512; x += 3) { const Y = H - 1 - ((c >> 3) * 512 + 511 - y) , X = c % 8 * 512 + x; if (px.data[(Y * W + X) * 4 + 3] > 60) { if (x < l) l = x; if (x > r) r = x; if (y > h) h = y; } } BOX[c] = [Math.max(0, l - 6) / 512, Math.min(512, r + 7) / 512, Math.min(512, h + 7) / 512]; }
     A.img.flora_a.close(); A.img.flora_c.close();
     const t = this.map = new THREE.DataTexture(px.data, W, H); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; };
-    const S = sun.shadow; this.u = { cA: { value: t }, nA: { value: A.tex('flora_n', false) }, b1: { value: A.tex('g_bark_d', false) }, b2: { value: A.tex('g_oak_d', false) }, n1: { value: A.tex('g_bark_n', false) }, n2: { value: A.tex('g_oak_n', false) }, iC: { value: null }, iN: { value: null }, sS: { value: null }, sM: { value: S.matrix }, t: { value: 0 }, eye: { value: V() }, near: { value: 46 }, nfGr: grain, amb: { value: 1 } };
+    const S = sun.shadow; this.u = { cA: { value: t }, nA: { value: A.tex('flora_n', false) }, b1: { value: A.tex('g_bark_d', false) }, b2: { value: A.tex('g_oak_d', false) }, n1: { value: A.tex('g_bark_n', false) }, n2: { value: A.tex('g_oak_n', false) }, iC: { value: null }, iN: { value: null }, sS: { value: null }, sM: { value: S.matrix }, t: { value: 0 }, eye: { value: V() }, near: { value: 46 }, nfGr: grain, amb: { value: 1 }, car: { value: new THREE.Vector4(-999, 0, 1, 0) }, cv: { value: 0 } };
     for (const k of ['nA', 'b1', 'b2', 'n1', 'n2']) this.u[k].value.generateMipmaps = true, this.u[k].value.minFilter = THREE.LinearMipmapLinearFilter;
     this.near = []; this.cells = []; this.noMirror = noMirror; this.shots();
   }
   // mode: hi (near tree), lo (picture of a tree), low (ground plants), shot (taking the pictures)
   mat(mode, shadow = false) {
     const D = `#define ${mode.toUpperCase()}\n${shadow ? '#define SHADOW\n' : ''}`;
-    return new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: mode === 'shot' ? { ...this.u, out1: { value: 0 } } : this.u, vertexShader: `${D}${LIE}attribute vec3 aux;attribute vec4 tone;varying vec3 vW,vN;varying vec2 vU;varying vec3 vA;varying vec4 vT;varying float vD;uniform float t,near;uniform vec3 eye;
+    return new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: mode === 'shot' ? { ...this.u, out1: { value: 0 } } : this.u, vertexShader: `${D}${LIE}attribute vec3 aux;attribute vec4 tone;varying vec3 vW,vN;varying vec2 vU;varying vec3 vA;varying vec4 vT;varying float vD;uniform float t,near,cv;uniform vec3 eye;uniform vec4 car;
       #ifdef LO
       varying vec3 vR,vF;varying float vS;
       #endif
@@ -66,7 +66,7 @@ export class Flora {
       #else
       vec3 o=(modelMatrix*vec4(instanceMatrix[3].xyz,1.)).xyz;vD=distance(o.xz,eye.xz);
       #ifdef LO
-      float s=length(instanceMatrix[1].xyz);vec3 to=${shadow ? f3(SUND) : 'normalize(vec3(eye.x-o.x,0.,eye.z-o.z))'};vec3 fl=normalize(vec3(to.x,0.,to.z)),r=vec3(fl.z,0.,-fl.x);r*=tone.w>.5?-1.:1.;vec4 w=vec4(o+r*position.x*s+vec3(0.,position.y*s,0.),1.);vR=r;vF=fl;vS=s;vN=fl;{float i=floor(tone.x+.5);vU=vec2((mod(i,4.)+uv.x)*.25,(floor(i*.25)+uv.y)*.5);}
+      float s=length(instanceMatrix[1].xyz);vec3 to=${shadow ? f3(SUND) : 'normalize(vec3(eye.x-o.x,0.,eye.z-o.z))'};vec3 fl=normalize(vec3(to.x,0.,to.z)),r=vec3(fl.z,0.,-fl.x);r*=tone.w>.5?-1.:1.;vec4 w=vec4(o+r*position.x*s+vec3(0.,position.y*s,0.),1.);w.x+=position.y*position.y*s*.022*(sin(t*.9+o.x*.4+o.z*.3)+.4*sin(t*2.3+o.z));vR=r;vF=fl;vS=s;vN=fl;{float i=floor(tone.x+.5);vU=vec2((mod(i,4.)+uv.x)*.25,(floor(i*.25)+uv.y)*.5);}
       #else
       vec3 pp=position;
       #ifdef LOW
@@ -79,6 +79,9 @@ export class Flora {
       vec4 w=modelMatrix*instanceMatrix*vec4(pp,1.);vN=normalize(mat3(instanceMatrix)*normal);
       #ifndef SHADOW
       float k=aux.y*.16;w.x+=k*(sin(t*1.3+w.x*.35+w.z*.5)+.45*sin(t*3.1+position.x*3.+w.z));w.z+=k*.8*(sin(t*1.1+w.z*.4+w.x*.3+2.)+.4*sin(t*2.7+position.z*3.));w.y+=k*.25*sin(t*3.7+w.x*2.+position.y);
+      #ifdef LOW
+      {vec2 q=o.xz-car.xy;float al=dot(q,car.zw),sd=dot(q,vec2(-car.w,car.z)),g=cv*.022*aux.y*exp(-max(abs(sd)-1.,0.)*.42)*smoothstep(3.5,1.,al)*exp(-max(-al-2.,0.)*.09);/* the car's wind lays them over, and they whip back behind it */w.xz+=(vec2(-car.w,car.z)*sign(sd)*.55-car.zw*.35)*g*(1.+.5*sin(al*1.1+t*11.+o.x*3.));w.y-=g*.22;}
+      #endif
       #endif
       #endif
       #endif

@@ -6,10 +6,10 @@ Both recorders use one virtual clock for motion, timers and sound, so a frame ma
 
 1. Rehearse without pictures until a run ends in `drive won`: `node video/run.mjs <seed>`. A changed game often needs another seed. v1.4 used seed 4.
 2. Record: `node video/run.mjs <seed> <out>`. It stops with `RUN LOST` if the crew is caught.
-3. Join `<out>.v.mkv` and `<out>.pcm` (s16le, 48 kHz, stereo):
+3. Join, at the loudness other clips have (-14 LUFS), `<out>.v.mkv` and `<out>.pcm` (s16le, 48 kHz, stereo):
 
 ```sh
-ffmpeg -i out.v.mkv -f s16le -ar 48000 -ac 2 -i out.pcm -map 0:v -map 1:a -c:v libx264 -crf 19 -maxrate 15M -bufsize 24M -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart gameplay.mp4
+ffmpeg -i out.v.mkv -f s16le -ar 48000 -ac 2 -i out.pcm -map 0:v -map 1:a -c:v libx264 -crf 19 -maxrate 15M -bufsize 24M -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 256k -shortest -movflags +faststart gameplay.mp4
 ```
 
 ## Launch film
