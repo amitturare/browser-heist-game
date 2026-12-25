@@ -39,7 +39,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [ ] B9 (M) People up close: uneven skin, soft hairlines, moving eyes, hands that grip what they hold
 
 - [x] B8b (L) A second route. Two gaps in the sea wall in each town lead over plank ramps to the beach: soft sand, parasols and loungers to scatter, spray at the water's edge, points for a beach run, rocks at the end for anyone who misses the way up
-- [ ] B8c (M) A hideout to turn into
+- [x] B8c (M) A hideout. Two paint shops in the side streets of the towns: another colour, mended bodywork, nobody behind
 
 ### C. Upgrade: car and crashes
 
