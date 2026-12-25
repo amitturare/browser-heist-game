@@ -389,7 +389,7 @@ gl_FragColor=vec4(cc*a,k>1.5?0.:min(a,1.));}` })); this.f.m = make(false); this.
     if (!this.crew) this.crew = [['wren', -.37], ['moth', .37]].map(([l, z], i) => { const h = new Human(l, {}); h.root.traverse(o => { if (o.name === 'strands') o.layers.set(1); }); h.yaw = PI / 2; h.setPose(i ? 'ride' : 'drive'); h.seat = z; h.root.traverse(o => { if (o.isMesh && o.castShadow) o.layers.enable(3); }); return h; }); for (const h of this.crew) { h.root.removeFromParent(); if (!kind) { this.obj.sprung.add(h.root); h.pos.set(-.21, -.065, h.seat); } }
     this.traffic = this.parked.map(q => { const c = this.spawn(q.k, q.x, q.d, { flip: q.flip, mode: 'park' }); c.col = this.tint(q.k); return c; }); this.ways = 0; for (let i = 0; i < 13; i++) { const f = i % 2, c = this.spawn(this.mix(), 150 + i * 27 + rnd(9), f ? (rnd() < .5 ? -1.65 : -4.95) : (rnd() < .5 ? 1.65 : 4.95), { flip: f, v: rnd(11, 16) }); c.col = this.tint(c.kind); this.traffic.push(c); }
     for (const q of this.pieces) if (q.live || q.moved) { q.live = q.moved = false; q.p.set(q.home.x, q.home.y, q.home.z); q.q.setFromEuler(new THREE.Euler(0, q.home.yaw, 0)); this.setPiece(q); }
-    this.police = []; this.sk.a.fill(0); this.camP = null; for (const a of this.arms) { a.visible = true; a.rotation.x = 0; } this.blockDone = false; this.shX = -999;
+    this.garage ||= []; while (this.garage.length < 8) this.garage.push(this.patrol()); this.police = []; this.sk.a.fill(0); this.camP = null; for (const a of this.arms) { a.visible = true; a.rotation.x = 0; } this.blockDone = false; this.shX = -999;
     if (!this.peds.length) for (const [i, l] of ['passer', 'staffA', 'staffB', 'passer', 'staffB', 'staffA', 'staffA', 'passer', 'staffB', 'staffA', 'passer', 'staffB', 'staffA', 'passer'].entries()) { const h = new Human(l, {}); h.root.traverse(o => { if (o.name === 'strands') o.layers.set(1); else if (o.isMesh && o.castShadow) o.layers.enable(3); }); this.scene.add(h.root); this.peds.push({ h, i }); } if (!this.folk) this.crowd(); this.folk.reset(); this.peds.forEach((q, i) => this.putPed(q, 122 + i * 13)); this.step(1 / 60, {});
   }
   // everyone who is only passing the morning (crowd.js): on chairs and benches, chatting, leaning on the sea wall, and out for a walk
@@ -399,7 +399,9 @@ gl_FragColor=vec4(cc*a,k>1.5?0.:min(a,1.));}` })); this.f.m = make(false); this.
     for (let x = X0 + 6, a = null; x < X1 + 1; x++) { const g = gap(x) || x >= X1; if (!g && a === null) a = x; if (g && a !== null) { if (x - a > 12) spans.push([a, x - 1]); a = null; } } C.stroll(spans);
   }
   putPed(q, x) { q.d = q.i % 2 ? rnd(11.2, 13) : rnd(-14.2, -13.2); q.x = x; q.dir = rnd() < .5 ? 1 : -1; q.st = rnd() < .3 ? 'stand' : 'walk'; q.pose = ['phone', 'thumbs', 'hipsHands'][floor(rnd(3))]; q.t = 0; q.h.pos.set(x, .14, cz(x) + q.d); q.h.vel.set(0, 0, 0); q.h.setPose('idle'); q.h.mood = 'calm'; }
-  cop(x, d, v, mode = 'chase') { const c = this.spawn(1, x, d, { v, mode }); c.obj = this.cars.make(1, { police: true, dent: true, plate: 'P-' + (204 + this.stats.cops * 13) }); c.cop = true; c.acc = 13.5; c.vmax = 53; c.grip = 1.05; c.off = rnd(-3, 3); c.ram = rnd(2, 5); this.scene.add(c.obj); this.police.push(c); this.stats.cops++; return c; }
+  // building one takes up to 35 ms, so a whole run's worth is ready before the first frame
+  patrol() { this.plates = (this.plates || 0) + 1; return this.cars.make(1, { police: true, dent: true, plate: 'P-' + (191 + this.plates * 13 % 800) }); }
+  cop(x, d, v, mode = 'chase') { const c = this.spawn(1, x, d, { v, mode }); c.obj = this.garage.pop() || this.patrol(); c.cop = true; c.acc = 13.5; c.vmax = 53; c.grip = 1.05; c.off = rnd(-3, 3); c.ram = rnd(2, 5); this.scene.add(c.obj); this.police.push(c); this.stats.cops++; return c; }
   bark(l, who) { const b = l[floor(rnd(l.length))]; this.hud?.say(who || (rnd() < .5 ? 'Moth' : 'Wren'), b); }
   once(k, f) { if (!this.said[k]) { this.said[k] = 1; f(); } }
 
