@@ -5,35 +5,40 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 ## Open: beside the three reference clips
 
 - [ ] Leaves are finer now, but still softer than lexnlin's single, sharp leaves
-- [ ] Bystanders only shift their weight; few of them walk
-- [ ] Car and porter outlines still show small steps at speed
-- [ ] Road winds less than Adidotdev's
-- [ ] Cockpit is simple: no gauges, small screen
+- [ ] Porter's outline still shows small steps while he leaps or rides beside the car
+- [ ] Road winds more on the cape now, but still less than Adidotdev's; hairpins need a road that is not a function of x
 
 ## Open: drive
 
-- [ ] Passing cars have jagged edges, worst on wheels
-- [ ] Front tyre looks flat where it meets the road
-- [ ] Puddle reflections have stepped edges at large size
-- [ ] Old vans look plain and toy-like close to the camera
-- [ ] Seen from the front, the passenger's scarf or hands cover the face, and the windscreen frame cuts the driver's cap
 
 ## Open: heist
 
-- [ ] Faces still read as game characters up close
-- [ ] Bullet trail hangs across the right awning during the escape
-- [ ] Blurred window lights show a dotted pattern
-- [ ] Characters have hard edges against a blurred background
+- [ ] Faces still read as game characters up close (eyes are better; hairlines are straight and skin is even)
 
 ## Open: whole game
 
 - [ ] Ultra is about 5% slower per frame than before round 5 (20.4 ms against 19.4 ms, one alternating test). High is unchanged
-- [ ] Speed: about one frame in twenty takes over 30 ms in the drive with the frame cap off (Apple M4, 1512×860 window)
 - [ ] Ultra draws at 58% size and rebuilds the rest over several frames, so fast scenes look soft
 - [ ] Sound has not been compared with the reference clips
-- [ ] `cullcheck.mjs` has a 1% limit, but the same view drawn twice can differ by 3.6%. Compare with a repeat of the same view
 
 ## Done
+
+### Round 6
+
+- [x] Pavements full of people: 417 walkers and 188 who sit, chat or lean, in dyed clothes. They step round benches, clear the way for a car, and some stop and stare. Same frame time as before
+- [x] Vans: signwriting, rear windows, hinges, door rail. Older cars: readable number plates, fuel flap, side repeaters
+- [x] Cockpit: live curved display (speed, power, gear, boost, map of the real road with traffic and police), new wheel, vents
+- [x] Smoothing and motion blur follow the car's tilt and bounce: sharp outlines, readable instruments
+- [x] No black shards beside the bonnet after a crash
+- [x] Crew's faces clear of scarf and windscreen frame at speed, seen from the front
+- [x] Heist lens blur: no dots round lamps, soft outlines
+- [x] The "bullet trail" on the awning was its own pale trim; now a dark seam
+- [x] Eye whites were drawn at 40% brightness
+- [x] Cape road bends 60% wider; the autopilot brakes for bends
+- [x] Patrol cars are built while loading. Building one mid-drive had cost up to 35 ms
+- [x] `cullcheck.mjs` allows for a view's own change and runs in parts: 168 views, none wrong
+- [x] `spot.mjs` waited on the wrong buffer, so its last frames were not counted; fixed
+- [x] Passing cars' edges, puddle edges and the front tyre looked at again at full size: no fault seen on High
 
 ### Round 5
 

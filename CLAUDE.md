@@ -6,8 +6,9 @@ A single-file three.js game: a jewellery heist on foot, then a getaway drive. St
 
 - Build: `npm run build`. Output is `night-facet.html`. `OUT=<file>` writes elsewhere, `DBG=1` skips minifying. The same source gives the same bytes.
 - All checks: `npm test`, or `node runchecks.mjs 2` when the machine is busy. One check: `node checks.mjs "<part of its name>"` (heist) or `node drivechecks.mjs "<part>"` (drive).
-- Other checks: `round2.mjs [quality]`, `cullcheck.mjs <dir>`, `tabs.mjs`, `trap.mjs <runs>`, `plain.mjs <png>`.
+- Other checks: `round2.mjs [quality]`, `PART=0/3 cullcheck.mjs <dir>`, `tabs.mjs`, `trap.mjs <runs>`, `plain.mjs <png>`.
 - Speed of two builds against each other: `spot.mjs <a.html> <b.html>`. It alternates them at fixed points, so heat hits both alike; whole-drive averages drift by 10% or more. The car stands still, so motion blur is not measured.
+- Slow frames and their cause: `slowframes.mjs`.
 - Speed: `drvfps.mjs`, `heistfps.mjs`, `cputime.mjs`, `passes.mjs`, `calls.mjs`.
 - Pictures: `still.mjs` (any point of the road), `seq.mjs`, `views.mjs` (heist rooms), `closeup.mjs` (faces), `dmg.mjs`, `endshot.mjs`. Films: `video/README.md`.
 
@@ -22,6 +23,7 @@ Tests and tools run the built file, so build first. They open the page with `#de
 | `human.js`, `avatar.js`, `groom.js`, `wear.js` | Poses, Rocketbox bodies and ragdoll, hair and hands, scarf and hats |
 | `drive.js` | The whole drive: road, town, traffic, police, porter, damage, effects, cameras |
 | `cars.js` | Car kinds, paint, cabins. Shapes come from `tesla.mjs` |
+| `crowd.js` | Everyone on the pavements: poses and strides baked from the real skeleton |
 | `lie.js` | Line and height of the road |
 | `golden.js`, `storm.js`, `sky.js` | Light, weather and sky |
 | `flora.js`, `kit.js` | Plants, Blender street pieces |
@@ -32,6 +34,8 @@ Tests and tools run the built file, so build first. They open the page with `#de
 - **Hills.** The drive is simulated on a flat map. `lie.js` adds height in the last vertex step, the frustum test, the camera and the lamps. A new custom shader must use it, or its object sinks or floats on slopes.
 - **Undefined distances.** A comparison with an unset value gives NaN and hides objects without an error. That kept every tree within 36 m of the car from being drawn for days. Look at new things from close up as well as far away.
 - **Moving objects blur.** Temporal anti-aliasing needs to know what moves. Add new moving objects to `movers`.
+- **The player's car moves in six ways.** Smoothing and blur take its whole motion from `bM` (last frame's body matrix); other cars only carry their travel in `bV`. Anything fixed to the car must sit inside its box.
+- **Timing.** `readPixels` only waits for the graphics card when a plain 8-bit target is bound. Call `setRenderTarget(null)` first.
 - **Backfaces.** A quad built in a shader with its corners in the wrong order is silently discarded. Every spark and water drop was invisible for days that way. Test a new effect with one large, still particle in front of the lens.
 - **Short-lived things.** Temporal smoothing keeps about a tenth of anything new per frame. Sparks and drops are drawn after it and after motion blur (`late` pass in `main.js`).
 - **Mirrors.** Torn car parts are left out of the reflection pass, or they feed back into it.
