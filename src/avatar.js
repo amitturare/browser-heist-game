@@ -63,7 +63,7 @@ function material(A, k, part) {
       if(eye>.01){ // the iris sits behind a clear dome: look into it at an angle and it slides
         vec2 c=vec2(.263,.068),q=vMapUv-c;float R=.0178,r=length(q);vec3 vt=vec3(dot(Vv,normalize(tbn[0])),dot(Vv,normalize(tbn[1])),max(dot(Vv,nfG),.35));float dome=1.-smoothstep(R*.75,R*1.15,r);
         vec2 uv=vMapUv-vt.xy/vt.z*R*.42*dome;vec3 e=texture2D(map,uv).rgb;float r2=length(uv-c),ir=1.-smoothstep(R*.88,R*1.06,r2);
-        e=mix(pow(e,vec3(1.12))*vec3(.40,.365,.35),e*1.05,ir);e*=1.-.75*smoothstep(R*.70,R*1.0,r2)*(1.-smoothstep(R*1.0,R*1.3,r2)); // dark ring round the iris
+        e=mix(pow(e,vec3(1.12))*vec3(.80,.755,.73),e*1.05,ir);e*=1.-.75*smoothstep(R*.70,R*1.0,r2)*(1.-smoothstep(R*1.0,R*1.3,r2)); // dark ring round the iris
         e*=1.-.9*(1.-smoothstep(R*.30,R*.40,r2));
         vec3 up=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);float a=dot(nfG,up);lid=smoothstep(.42,.05,a)*smoothstep(-.75,-.35,a);float side=smoothstep(.050,.022,abs(q.x));e*=mix(.42,1.,lid)*mix(.6,1.,side)*1.12;
         diffuseColor.rgb=mix(diffuseColor.rgb,e,eye);normal=normalize(mix(normal,nfG,eye));nfC=normalize(nfG+(normalize(tbn[0])*q.x+normalize(tbn[1])*q.y)/R*.34*dome);roughnessFactor=mix(roughnessFactor,.42,eye);}` : `
