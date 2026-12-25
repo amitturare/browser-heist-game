@@ -27,6 +27,7 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 
 ## Open: whole game
 
+- [ ] Ultra is about 5% slower per frame than before round 5 (20.4 ms against 19.4 ms, one alternating test). High is unchanged
 - [ ] Speed: about one frame in twenty takes over 30 ms in the drive with the frame cap off (Apple M4, 1512×860 window)
 - [ ] Ultra draws at 58% size and rebuilds the rest over several frames, so fast scenes look soft
 - [ ] Sound has not been compared with the reference clips
