@@ -24,13 +24,15 @@ Tests and tools run the built file, so build first. They open the page with `#de
 | `drive.js` | The whole drive: road, town, traffic, police, porter, damage, effects, cameras |
 | `cars.js` | Car kinds, paint, cabins. Shapes come from `tesla.mjs` |
 | `crowd.js` | Everyone on the pavements: poses and strides baked from the real skeleton |
-| `lie.js` | Line and height of the road |
+| `bay.js` | Islands, bridges, boats, far traffic and back streets. Models: `blender/bay.py` |
+| `lie.js` | Line and height of the road. The only copy: shaders include `LIE` |
 | `golden.js`, `storm.js`, `sky.js` | Light, weather and sky |
 | `flora.js`, `kit.js` | Plants, Blender street pieces |
 | `audio.js`, `assets.js` | Sound, asset loading |
 
 ## Things that are easy to get wrong
 
+- **Opening descent.** For the first 2.8 s the camera flies in. Tools that measure or photograph the start must set `D.intro = 0`.
 - **Hills.** The drive is simulated on a flat map. `lie.js` adds height in the last vertex step, the frustum test, the camera and the lamps. A new custom shader must use it, or its object sinks or floats on slopes.
 - **Undefined distances.** A comparison with an unset value gives NaN and hides objects without an error. That kept every tree within 36 m of the car from being drawn for days. Look at new things from close up as well as far away.
 - **Moving objects blur.** Temporal anti-aliasing needs to know what moves. Add new moving objects to `movers`.

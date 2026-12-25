@@ -2,7 +2,7 @@
 import subprocess, sys, os
 d, out = sys.argv[1], sys.argv[2]
 B = 1.905; C = 240 / 105.6
-cut = [('open', 2*B), ('hook', 2*B), ('title', C), ('face', C), ('lock', C), ('takedown', C), ('vault', C), ('star', C), ('smash', B), ('wren', B), ('shoot', B), ('quay', B), ('boat', B), ('moth', B), ('reveal', 2*B)] + [(f'car{k}', B/2) for k in range(6)] + [('porter', 2*B), ('leap', B), ('boot', B), ('rain', 2*B), ('chase', 2*B), ('crash', B), ('ramp', 2*B), ('fall', 2*B), ('hitch', 2*B), ('bay', 2*B), ('approach', B), ('jump', 3*B), ('end', 4.6)]
+cut = [('open', 2*B), ('hook', 2*B), ('title', C), ('face', C), ('lock', C), ('takedown', C), ('vault', C), ('star', C), ('smash', B), ('wren', B), ('shoot', B), ('quay', B), ('boat', B), ('moth', B), ('reveal', 2*B)] + [(f'car{k}', B/2) for k in range(6)] + [('porter', 2*B), ('leap', B), ('boot', B), ('rain', 2*B), ('chase', 2*B), ('crash', B), ('ramp', 2*B), ('fall', 2*B), ('hitch', 2*B), ('bay', 2*B), ('isle', 2*B), ('approach', B), ('jump', 3*B), ('end', 4.6)]
 gain = {'reveal': 2.2, 'star': 2, 'vault': 2.4, 'title': 1.2, 'open': 2.2, 'coast': 2, 'porter': 1.5, 'leap': 1.4, 'boot': 1.8, 'rain': 1.4, 'wheel': 1.6, 'hook': 1.6, 'chase': 1.4, 'cockpit': 1.4}
 # whole frames only, carried forward so picture and music never drift apart
 frames, t, f0, at = [], 0, 0, {}

@@ -399,6 +399,7 @@ for i, (w, fl, r, o) in enumerate(BLD): ITEMS[f'b{i}'] = lambda i=i, w=w, fl=fl,
 for i in range(3): ITEMS[f'palm{i}'] = lambda i=i: palm(i, 0); ITEMS[f'palm{i}l'] = lambda i=i: palm(i, 1); ITEMS[f'tower{i}'] = lambda i=i: hirise(i)
 ITEMS.update(lamp=lamp, bench=bench, bin=bin_, hydrant=hydrant, meter=meter, signal=signal, table=table, chair=chair, parasolA=lambda: parasol(CORAL, WHITE), parasolB=lambda: parasol(TEAL, CREAM), parasolC=lambda: parasol(GOLD, WHITE, 1.25, 2.1), lounger=lounger, hut=tower, planter=planter, cone=cone, barrier=barrier, shelter=shelter, news=news, moped=scooter, aboard=aboard, crates=crates, postbox=postbox, phone=phone, vend=vend, bikes=bikes, wash=wash, tyres=tyres, cart=cart, boards=boards, flowers=flowers, kiosk=kiosk, rubbish=rubbish, jetty=jetty, launch=launch, tower3=lambda: hirise2(0), tower4=lambda: hirise2(1), balus=balus, transporter=transporter, bascule=leaf_, house=house, gate=gate, sail=sail, yacht=yacht, billboard=billboard, wheel=wheel)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bay.py')).read()) # the bay's far models join the list
 # ---------- Blender side ----------
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 192; sc.cycles.max_bounces = 5; sc.cycles.use_denoising = False
 try:
@@ -438,10 +439,12 @@ def bake(ob, direct_sky):
     bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'} if direct_sky else {'INDIRECT'}, target='VERTEX_COLORS'); o = np.empty(len(a.data) * 4, np.float32); me.color_attributes[n].data.foreach_get('color', o); return o.reshape(-1, 4)[:, :3]
 names = [n for n in ITEMS if not ONLY or n in ONLY]; info = {}
 for name in names:
-    p = ITEMS[name](); isb = name[0] == 'b' and name[1].isdigit(); ob = realise(name, p); env = [plane('road', -200, 200, -80, -6.5, -.12, ROAD), plane('walk', -200, 200, -6.5, 60, -.005, WALK)] if name not in ('sail', 'yacht', 'bascule', 'wheel', 'jetty', 'launch') else []
+    p = ITEMS[name](); isb = name[0] == 'b' and name[1].isdigit(); ob = realise(name, p); env = [plane('road', -200, 200, -80, -6.5, -.12, ROAD), plane('walk', -200, 200, -6.5, 60, -.005, WALK)] if name not in ('sail', 'yacht', 'bascule', 'wheel', 'jetty', 'launch', 'yferry', 'yship', 'ypylon', 'yspan', 'ypier', 'ypontoon', 'ybath') else []
     if isb: W, H = BLD[int(name[1])][0], 14; env += [block('n0', -W / 2 - 9.6, 18, H), block('n1', W / 2 + 9.6, 18, H - 3)]
     if name[:5] == 'tower': env = []
+    if name[0] == 'y': sc.cycles.samples = 64; env = [plane('walk', -300, 300, -300, 300, -.01, WALK)] if env else []
     L = bake(ob, True) + bake(ob, False); me = ob.data; nl = len(me.loops); vi = np.empty(nl, np.int32); me.loops.foreach_get('vertex_index', vi); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)[vi]; no = np.empty(nl * 3, np.float32); me.corner_normals.foreach_get('vector', no); no = no.reshape(-1, 3); col = np.empty(nl * 4, np.float32); me.color_attributes['col'].data.foreach_get('color', col); col = col.reshape(-1, 4); mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi)
     if L.mean() < .06: L = np.clip(.26 + .12 * no[:, 2:3], .1, .5) * np.array([[1.05, .82, .76]], np.float32) # rods a few millimetres thick shade themselves in the bake: give them open light
+    if name in ('ycrane', 'ybath', 'yship', 'ypylon'): L = np.maximum(L, np.array([[.27, .21, .20]], np.float32) * (1 + .25 * no[:, 2:3])) # thin steel in open air
     np.savez(os.path.join(OUT, name + '.npz'), co=co, no=no, col=col, light=L, mat=mi); print('ITEM', name, len(mi), 'tris', 'light', L.mean(0).round(3), flush=True)
     [bpy.data.objects.remove(o, do_unlink=True) for o in [ob] + env]

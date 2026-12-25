@@ -27,7 +27,8 @@ export const shots = [
   { name: 'coast', len: 2 * B, setup: go(0, 1062, { quiet: 1, noSlow: 1, js: alone + side(1) + rig([1.5, 7.6, 1.5], [1.2, 0, .8], [5.5, 6.4, .8], [0, 0, .7], 44, 4) }) },
   { name: 'fall', len: 2 * B, hud: 1, setup: go(0, 908) },
   { name: 'hitch', len: 2 * B, hud: 1, setup: go(0, 1128) },
-  { name: 'bay', len: 2 * B, setup: go(0, 1196, { quiet: 1, noSlow: 1, js: 'D.traffic.forEach(c => { if (c.mode === "lane") { c.x = -999; c.mode = "gone"; } }); ' + rig([-8.5, -1.2, 2.4], [14, 1.5, 1.2], [-6.2, 1.0, 1.9], [14, 1.0, 1.4], 50, 4) }) },
+  { name: 'bay', len: 2 * B, setup: go(0, 1120, { quiet: 1, noSlow: 1, view: 3 }) }, // the game's own helicopter view
+  { name: 'isle', len: 2 * B, setup: go(0, 1400, { quiet: 1, noSlow: 1, js: `(() => { const V = __g.V; let t = 0; D.cut = (D, dt) => { t += dt; const k = t / 4; return { pos: V(1866 + 42 * k, 58 - 8 * k, 268 + 30 * k), at: V(2080, 12, 575), fov: 46 }; }; })();` }) },
   { name: 'wheel', len: B, setup: go(0, 676, { quiet: 1, noSlow: 1, js: alone + side(1) + rig([.2, 2.5, .40], [1.6, .75, .40], [-.7, 2.6, .5], [1.5, .7, .42], 46, 2) }) },
   { name: 'sky', len: B, setup: go(0, 455, { quiet: 1, noSlow: 1, js: rig([-15, 5, 15], [12, 0, 0], [-12, 3, 11], [14, 0, 0], 50, 2) }) },
   { name: 'cop', len: B, setup: go(0, 760, { js: cop + beside }) },
@@ -36,6 +37,6 @@ export const shots = [
   { name: 'ramp', len: 2 * B, hud: 1, setup: go(0, 852) },
   { name: 'approach', len: B, hud: 1, setup: go(0, 1395) },
   { name: 'jump', len: 3 * B, setup: go(0, 1523, { view: 2 }) },
-  { name: 'end', len: 4.6, setup: go(0, 1622, { noSlow: 1 }) },
+  { name: 'end', len: 4.6, setup: go(0, 1668, { noSlow: 1 }) },
   { name: 'cockpit', len: 2 * B, hud: 1, setup: go(0, 1130, { view: 1 }) }, // last: its lens drops take a moment to dry
 ];

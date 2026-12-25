@@ -16,9 +16,22 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 
 - [ ] Speed against v1.3, two passes each: High 3% slower (12.7 ms against 12.4 ms), Ultra 2% and 11%. Smoother puddle reflections are the likely cost
 - [ ] Ultra draws at 58% size and rebuilds the rest over several frames, so fast scenes look soft
+- [ ] Far houses and trees are plain when the camera is right beside them (only possible in films, not in play)
+- [ ] Swell on the sea shows a repeating pattern from the helicopter
+- [ ] Speed with the bay: chase view 5% slower than before it (13.3 ms against 12.7 ms on High), helicopter 14.1 ms
 - [ ] Sound has not been compared with the reference clips
 
 ## Done
+
+### Round 7: the bay
+
+- [x] A living bay: four islands (town with church and marina, small town with lighthouse, wooded fort, port with cranes), cable bridges and causeways with 200 moving cars, ferries, a container ship, 19 smaller boats with wakes, two skylines in the haze
+- [x] Streets, houses, gardens and parked cars behind both towns, where there was bare ground
+- [x] Bathing pier with a domed pavilion at the first beach
+- [x] Helicopter view: fourth press of V. It follows the car over the beach and rises straight above the road in the wood
+- [x] The drive opens above the bay and drops in behind the car; after a win the lens rises until the bay is in the picture
+- [x] The sea used its own copy of the coastline and missed the wider cape bends; it now shares `lie.js`
+- [x] Gameplay films: the drive was recorded at a third of the size (see CLAUDE.md, "Film sharpness")
 
 ### Round 6
 
