@@ -11,7 +11,7 @@ function tone({ f = 440, to = null, type = 'sine', a = 0.004, d = 0.2, v = 0.15,
 export const sfx = {
   start() {
     if (started) return void ctx.resume(); started = true;
-    ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = LOUD; const c = ctx.createDynamicsCompressor(); master.connect(c).connect(ctx.destination);
+    ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = LOUD; const c = ctx.createDynamicsCompressor(), lim = ctx.createDynamicsCompressor(), out = ctx.createGain(); lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08; out.gain.value = 0.72; master.connect(c).connect(lim).connect(out).connect(ctx.destination); /* the second one only stops the peaks */
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const r = ctx.createBufferSource(), rf = ctx.createBiquadFilter(); this.rain = ctx.createGain(); r.buffer = noiseBuf; r.loop = true; rf.type = 'lowpass'; rf.frequency.value = 2600; this.rainF = rf; this.rain.gain.value = 0.05; r.connect(rf).connect(this.rain).connect(master); r.start();
     const o = ctx.createOscillator(), l = ctx.createOscillator(), lg = ctx.createGain(); sirenGain = ctx.createGain(); sirenGain.gain.value = 0; o.type = 'square'; o.frequency.value = 720; l.type = 'square'; l.frequency.value = 1.6; lg.gain.value = 130; l.connect(lg).connect(o.frequency); const sf = ctx.createBiquadFilter(); sf.type = 'lowpass'; sf.frequency.value = 1500; o.connect(sf).connect(sirenGain).connect(master); o.start(); l.start();

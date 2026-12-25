@@ -65,7 +65,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 ### E. Upgrade: town, people and traffic
 
 - [x] E1 (M) Only three bodies walk the streets. More builds, ages and clothes; people who carry, cycle, sunbathe, serve at tables. Seven bodies now, four of them new. Carrying, cycling and serving are still missing (E1b)
-- [ ] E2 (M) Buildings are clean and alike. Peeling paint, rust streaks, wires, lamps and pennants across the street are in. Still missing: washing, open windows, hand-painted signs, people on balconies
+- [x] E2 (M) Buildings are clean and alike. Peeling paint, rust streaks, wires, lamps and pennants across the street, towels on the rails, people on the balconies
 - [x] E3 (M) Traffic: stop at lights, signal, change lanes, brake and hoot when we cut in. They hoot when cut in and swerve when met head on. Lights and signals are still missing (E3b)
 - [x] E4 (M) Police: work as a team, box in from both sides, spike strips, a helicopter light. One car on each side, a third behind, a spike strip on the cape. The helicopter light is still missing (E4b)
 - [ ] E5 (M) Bay islands: more kinds of house, trees between them, yards, quays with goods
