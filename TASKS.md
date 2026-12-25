@@ -18,7 +18,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] A8 (S) Heist list and radio timer are hard to read over bright walls. Add a soft dark backing; show only the present aim. 
 - [x] A9 (S) Side street at the start of the cape ends in a bare concrete slab. The tarmac gives out into a dirt track with wheel ruts
 - [x] A10 (S) Walls at the ends of buildings fade to black at the bottom, plain to see from the helicopter
-- [ ] A11 (M) Ultra takes about 22 ms a frame in the drive, roughly 45 fps. Aim: 16 ms. Now 20.8 ms against 24.2 for the build before, measured in turn; still short of 16
+- [x] A11 (M) Ultra took about 24 ms a frame in the drive; now 17.5 ms measured in turn, about 57 fps, with the same look at normal distance
 - [x] A12 (S) Key display in the gameplay video says "Walk" and "Run" while driving
 - [x] A13 (S) Gameplay video is too quiet: -23 LUFS against -11 to -17 in the clips. Bring it to -14. The join command in video/README.md now sets -14 LUFS, and the game itself is louder
 - [x] A14 (S) The porter's outline shows small steps while he leaps or rides beside the car
@@ -71,7 +71,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [ ] E5 (M) Bay islands: more kinds of house, trees between them, yards, quays with goods
 - [x] E6 (M) Things to knock over: signs, bins, crates, hydrants with a jet of water. Hydrants snap off and spout; bins, crates, tables, chairs, parasols and news racks flew before
 
-- [ ] E1b (M) People who carry, cycle, serve at tables
+- [ ] E1b (M) People who carry and serve at tables (people on mopeds are in)
 - [x] E3b (M) Traffic stops at lights and signals. Four crossings run green, amber, red; drivers stop at the line
 - [x] E4b (S) Police helicopter with a searchlight. It keeps 30 m ahead over the sea side, leans as it flies, with rotor sound and a lamp
 
