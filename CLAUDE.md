@@ -9,8 +9,11 @@ A single-file three.js game: a jewellery heist on foot, then a getaway drive. St
 - Other checks: `round2.mjs [quality]`, `PART=0/3 cullcheck.mjs <dir>`, `tabs.mjs`, `trap.mjs <runs>`, `plain.mjs <png>`.
 - Speed of two builds against each other: `spot.mjs <a.html> <b.html>`. It alternates them at fixed points, so heat hits both alike; whole-drive averages drift by 10% or more. The car stands still, so motion blur is not measured.
 - Slow frames and their cause: `slowframes.mjs`.
-- Speed: `drvfps.mjs`, `heistfps.mjs`, `cputime.mjs`, `passes.mjs`, `calls.mjs`.
-- Pictures: `still.mjs` (any point of the road), `seq.mjs`, `views.mjs` (heist rooms), `closeup.mjs` (faces), `dmg.mjs`, `endshot.mjs`. Films: `video/README.md`.
+- Speed: `drvfps.mjs` and `heistfps.mjs` (live frame rate), `cputime.mjs`, `passes.mjs`, `drvcost.mjs`, `calls.mjs` (where the time goes).
+- Movement: `moves.mjs` and `motion.mjs` (foot slide, pose jumps, filmstrips), `play.mjs` (a bot plays the whole heist).
+- Every script says what it does and takes in its first line.
+- Pictures as the player sees them, any of the four cameras, the opening or the ending: `gameview.mjs`.
+- Other pictures: `still.mjs` (any point of the road), `seq.mjs`, `views.mjs` (heist rooms), `closeup.mjs` (faces), `dmg.mjs`, `endshot.mjs`. Films: `video/README.md`.
 
 Tests and tools run the built file, so build first. They open the page with `#dev`, which exposes `window.__g`.
 
@@ -18,11 +21,12 @@ Tests and tools run the built file, so build first. They open the page with `#de
 
 | File | Role |
 | --- | --- |
+| `index.html` | Page, title screen, readouts, licence notices |
 | `main.js` | Loop, heist play, input, renderer, post effects, quality levels (`QUAL`) |
 | `world.js`, `detail.js`, `dress.js` | Heist building, ornament, furniture |
 | `human.js`, `avatar.js`, `groom.js`, `wear.js` | Poses, Rocketbox bodies and ragdoll, hair and hands, scarf and hats |
 | `drive.js` | The whole drive: road, town, traffic, police, porter, damage, effects, cameras |
-| `cars.js` | Car kinds, paint, cabins. Shapes come from `tesla.mjs` |
+| `cars.js` | Car kinds, paint, cabins. Shapes come from `tesla.mjs`; signwriting and number plates are drawn here |
 | `crowd.js` | Everyone on the pavements: poses and strides baked from the real skeleton |
 | `bay.js` | Islands, bridges, boats, far traffic and back streets. Models: `blender/bay.py` |
 | `lie.js` | Line and height of the road. The only copy: shaders include `LIE` |

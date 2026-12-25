@@ -2,23 +2,72 @@
 
 Last updated 25 December 2026. Tick an item only after looking at it in the running game.
 
-## Open: beside the three reference clips
+## Open: audit of 25 December against four clips
 
-- [ ] Leaves are finer now, but still softer than lexnlin's single, sharp leaves
-- [ ] Porter's outline still shows small steps while he leaps or rides beside the car
-- [ ] Road winds more on the cape now, but still less than Adidotdev's; hairpins need a road that is not a function of x
+Frames of our v1.4 gameplay video next to frames of the clips by lexnlin (forest car), Adidotdev (skateboard descent), jessexai_ (tow truck) and nabendu82 (bay overlook), plus measurements in the running game. Biggest first in each group. **Top** marks the nine that would change the impression most.
 
-## Open: heist
+### Gameplay
 
-- [ ] Faces still read as game characters up close (eyes are better; hairlines are straight and skin is even)
+- [ ] **Top.** The drive is over in about 45 seconds on one road with no choices. jessexai_ has a series of jobs, nabendu82 a mission with targets
+- [ ] **Top.** Nothing rewards good driving. Adidotdev pays for close passes, slides and air on the spot, with a multiplier, a rival and a best time; we only show a list at the end
+- [ ] Flat out is always right: the car runs at 148 km/h nearly everywhere, so braking and choosing a line hardly matter
+- [ ] The police chase and ram but do not plan: no boxing in from both sides, no spike strips
+- [ ] No gamepad and no touch controls
+- [ ] The aim in the heist list is hard to see: thin text over busy walls, and the radio timer sits on top of the picture
 
-## Open: whole game
+### Physics
 
-- [ ] Speed against v1.3, two passes each: High 3% slower (12.7 ms against 12.4 ms), Ultra 2% and 11%. Smoother puddle reflections are the likely cost
-- [ ] Ultra draws at 58% size and rebuilds the rest over several frames, so fast scenes look soft
-- [ ] Far houses and trees are plain when the camera is right beside them (only possible in films, not in play)
-- [ ] Speed with the bay, High, against the build before it: 0%, 5%, 13% and 15% slower in four tests (13.2 to 14.5 ms against 12.7 to 13.3 ms). Helicopter 14.1 ms. All under the 16.7 ms of 60 fps, but the spread is unexplained
-- [ ] Sound has not been compared with the reference clips
+- [ ] **Top.** The car grips like a slot car. Measured: about 3 g in a bend (a road car manages about 1), 100 km/h to standstill in 20.5 m (real: about 33 m). It needs weight, slides and a limit you can feel
+- [ ] Body roll is at most 4.4 degrees and dive under braking about 2 degrees, so hard driving does not show
+- [ ] Wheels do not follow the ground one by one; kerbs and verges are felt by the body as a whole
+- [ ] Tyres never burst or come off, glass never breaks out of a frame, and damage does not change how the car drives
+- [ ] The porter is a set of poses, not a body with weight. Adidotdev's rider leans, crouches and puts a hand down with the bend
+- [ ] Traffic lights are scenery: traffic does not stop for them, signal or change lanes
+
+### Nature
+
+- [ ] **Top.** Trees at 20 to 80 m turn into soft painted blobs. lexnlin's stay needles, twigs and single leaves at every distance
+- [ ] **Top.** Forest floor: ours is flat tarmac with a leaf strip at the side. lexnlin has deep loose leaves, earth, roots, thousands of ferns and undergrowth right up to the trunks
+- [ ] The cape's hillside is one sandy sheet with trees stuck on it. Adidotdev has layered hills, dense scrub, long grass and cracked cliffs along the road
+- [ ] Rocks on the slope look laid on, not grown out of it
+- [ ] Trees, grass and palms hardly react to wind or to a passing car
+- [ ] Sea stacks seen from the air have no wet band and little surf
+
+### Graphics
+
+- [ ] **Top.** The picture is milky: haze lifts the blacks in town, forest and bay. All four clips keep deep shadows next to bright sun
+- [ ] **Top.** Water thrown up by the tyres looks like white needles lying on the road. lexnlin's is a splash of drops and foam with body
+- [ ] Car paint: reflections are lumpy and the red reads as plastic. lexnlin's body is smooth, with crisp trees and sky in it, panel gaps, vents and drops of rain
+- [ ] Tyre smoke is a white cloud without light or shade in it
+- [ ] Motion blur smears near cars and trees into streaks. The clips blur the edge of the picture and keep the subject sharp
+- [ ] Cockpit is dark and its edges are rough
+- [ ] Porter's outline shows small steps while he leaps or rides beside the car
+- [ ] Ultra draws at 58% size, so fast scenes look soft
+
+### Realism
+
+- [ ] **Top.** Faces, hands and hair still read as game characters up close: straight hairlines, even skin
+- [ ] Only three body types walk the streets, all adults in similar clothes. Nobody carries, cycles, sunbathes or sits in the shops
+- [ ] Buildings are clean and alike: little dirt, few cables, no open windows, few people on balconies. jessexai_ has overhead wires, washing, worn paint and big hand-painted signs
+- [ ] Street furniture is sparse between the towns, and side streets end in a bare concrete slab, plain to see from the helicopter
+- [ ] Island houses and trees are simpler than nabendu82's
+- [ ] Sound has not been compared with the clips; the drive's engine note and voices are made by code, and nobody speaks aloud
+
+### Aesthetics
+
+- [ ] **Top.** No single look: the town is peach, the forest green-grey, the bay orange. Each clip holds one light and one palette
+- [ ] Camera sits square behind the car. The clips lean into bends, drop low and frame the view ahead
+- [ ] Too much on the picture at once: key help, distance, damage, tail count, progress line, speed and speech
+- [ ] The road winds less than Adidotdev's; hairpins need a road that is not a function of x
+
+### Errors
+
+- [ ] "1 on your tail" stays on after the win
+- [ ] During the big jump the roof of the car carrier fills the bottom of the picture for a moment
+- [ ] In the heist the partner or a cupboard often stands right in front of the lens
+- [ ] The key display in the gameplay video says "Run" while driving; it should say "Boost"
+- [ ] Ultra does not hold 60 fps in the drive: about 22 ms a frame, roughly 45 fps
+- [ ] The bay made High 0 to 15% slower (four tests: 13.2 to 14.5 ms against 12.7 to 13.3 ms); the spread is unexplained. Still inside the 16.7 ms of 60 fps
 
 ## Done
 
@@ -27,7 +76,7 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 - [x] A living bay: four islands (town with church and marina, small town with lighthouse, wooded fort, port with cranes), cable bridges and causeways with 200 moving cars, ferries, a container ship, 19 smaller boats with wakes, two skylines in the haze
 - [x] Streets, houses, gardens and parked cars behind both towns, where there was bare ground
 - [x] Bathing pier with a domed pavilion at the first beach
-- [x] Helicopter view: fourth press of V. It follows the car over the beach and rises straight above the road in the wood
+- [x] Helicopter view: press V three times. It follows the car over the beach and rises straight above the road in the wood
 - [x] The drive opens above the bay and drops in behind the car; after a win the lens rises until the bay is in the picture
 - [x] The sea used its own copy of the coastline and missed the wider cape bends; it now shares `lie.js`
 - [x] Gameplay films: the drive was recorded at a third of the size (see CLAUDE.md, "Film sharpness")

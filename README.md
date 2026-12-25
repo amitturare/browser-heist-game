@@ -1,6 +1,6 @@
 # Night Facet: a browser heist game
 
-A playable jewellery heist and getaway drive that runs in the browser. Two thieves, Wren and Moth, take the Tidal Star from Maison Oriel, then drive a stolen car down a stormy coast. Built with three.js and Rapier. The whole game is one HTML file.
+A playable jewellery heist and getaway drive that runs in the browser. Two thieves, Wren and Moth, take the Tidal Star from Maison Oriel, then drive a stolen car along the coast at first light: two seaside towns, a forest, a cape and a bay with islands, cable bridges and traffic. Built with three.js and Rapier. The whole game is one HTML file.
 
 ![Road down to the bay](docs/img/cape.jpg)
 
@@ -42,7 +42,9 @@ The launch film and a full gameplay video are attached to the [latest release](.
 | A, D | Steer |
 | Space | Handbrake |
 | Shift | Boost |
-| V, B | Change camera (chase, cockpit, low side, helicopter), look back |
+| V | Change camera: chase, cockpit, low side, helicopter |
+| B | Look back |
+| M | Mute |
 
 ## Build
 
@@ -53,7 +55,7 @@ git clone https://github.com/amitturare/browser-heist-game.git
 cd browser-heist-game
 npm ci
 npm run build     # packs src/ and packed/slim/ into night-facet.html
-npm test          # 32 checks, five browsers at a time
+npm test          # 34 checks, five browsers at a time
 ```
 
 On a busy or small machine run `node runchecks.mjs 2`.
@@ -66,7 +68,7 @@ On a busy or small machine run `node runchecks.mjs 2`.
 | `src/` | Game source |
 | `packed/slim/` | Models, textures and light that go into the game |
 | `packed/m`, `p`, `t`, `lite` | In-between assets, used to make `packed/slim` |
-| `blender/`, `tesla.mjs` | Scripts that model the street, plants and cars |
+| `blender/`, `tesla.mjs` | Scripts that model the street, the bay, plants and cars |
 | `video/` | Scripts that record and cut the films |
 | `docs/`, `shots/` | Pictures |
 | `TASKS.md` | Known faults and finished work |
@@ -76,11 +78,13 @@ On a busy or small machine run `node runchecks.mjs 2`.
 
 Only needed when art changes. The original downloads are not in the repository; `fetch-assets.py`, `fetch-people.py` and `fetch-anim.py` get them again. `fetch-people.py` first needs the Rocketbox file list from GitHub's tree API saved as `assets/rb/tree.json`.
 
-`pack-slim.mjs` empties `packed/slim`, so it goes first. Then run `bake-ao.mjs`, `blender/flora.py` and `pack-flora.mjs`, `pack-rocks.mjs`, `pack-logs.mjs`, `pack-cars.sh <tmp dir>`, `blender/street.py <dir>` and `pack-kit.mjs <dir> --into`, and last `export-scene.mjs` and `bake-gi.mjs`.
+Pack the downloads with `pack.mjs`, `pack-people.mjs` and `bake-anim.mjs`, then `pack-lite.mjs`. Next comes `pack-slim.mjs`, which empties `packed/slim`, so everything below must follow it: `bake-ao.mjs`, `blender/flora.py` and `pack-flora.mjs`, `pack-rocks.mjs`, `pack-logs.mjs`, `pack-cars.sh <tmp dir>`, `blender/street.py -- <dir>` (it also reads `blender/bay.py`) and `pack-kit.mjs <dir> --into`, and last `export-scene.mjs` and `bake-gi.mjs`.
+
+To change one street or bay model, name it: `blender -b -P blender/street.py -- <dir> ychurch,yspan`, then `node pack-kit.mjs <dir> --into`. Names are the keys of `ITEMS`; the bay's start with `y`.
 
 ## State
 
-Work in progress. On an Apple M4 in a 1512×860 window the drive averages 60 fps or more on High and Ultra with nothing else running, and the heist holds 60 on High. Heat and other programs lower that. Known faults are in [TASKS.md](TASKS.md).
+Work in progress. Measured on an Apple M4 in a 1512×860 window with nothing else running: on High a frame of the drive takes 13 to 15 ms and the heist holds 60 fps. Ultra takes about 22 ms in the drive, so about 45 fps. Heat and other programs lower that. Known faults are in [TASKS.md](TASKS.md).
 
 ## Licences
 
