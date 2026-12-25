@@ -16,3 +16,7 @@ def g(j):
     d=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'asset-fetch/1.0'}),timeout=200).read();open(o+'.part','wb').write(d);os.rename(o+'.part',o)
 with ThreadPoolExecutor(8) as e:list(e.map(g,J))
 open('assets/rb/LICENSE.md','wb').write(urllib.request.urlopen('https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/LICENSE.md').read())
+# four more for the pavements, kept in their own folders for pack-crowd.mjs
+K=['Female_Adult_15','Female_Adult_09','Male_Adult_16','Gardener_Male_01']
+J={(x['path'],'assets/crowd/%s/%s'%(n,x['path'].split('/')[-1])) for n in K for x in t if f'/{n}/' in x['path'] and re.search(r'(color\.tga|'+n+r'\.fbx)$',x['path'])}
+with ThreadPoolExecutor(8) as e:list(e.map(g,J))

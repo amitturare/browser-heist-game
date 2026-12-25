@@ -1,6 +1,6 @@
 # Tasks
 
-Last updated 25 December 2026. Tick an item only after looking at it in the running game.
+Last updated 26 December 2026. Tick an item only after looking at it in the running game.
 
 ## Open: what to fix and what to upgrade
 
@@ -14,14 +14,16 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] A4 (S) Opening descent: a lamp post and a palm sweep right through the lens. Move the path or hide them
 - [x] A5 (S) The porter's moped hops 1.6 m over parked cars with no ramp and seems to float. Let him weave through gaps. Now weaves through gaps or tucks in behind the car
 - [x] A6 (S) Big jump: the roof of the car carrier fills the bottom of the picture for a moment. The trailer has no cab any more, which the car flew through anyway
-- [ ] A7 (M) Heist: the partner, an open door, a cupboard or a pillar often fills a third of the picture. Fade whatever stands within a metre of the lens; send the partner to the other side
+- [x] A7 (M) Heist: the partner, an open door, a cupboard or a pillar often fills a third of the picture. Fade whatever stands within a metre of the lens; send the partner to the other side. The partner walks on the side the lens is not on and is left out within 1.35 m; an open door within 1.15 m. Cupboards and pillars can still come close (A7b)
 - [x] A8 (S) Heist list and radio timer are hard to read over bright walls. Add a soft dark backing; show only the present aim. 
-- [ ] A9 (S) Side street at the start of the cape ends in a bare concrete slab
+- [x] A9 (S) Side street at the start of the cape ends in a bare concrete slab. The tarmac gives out into a dirt track with wheel ruts
 - [x] A10 (S) Walls at the ends of buildings fade to black at the bottom, plain to see from the helicopter
-- [ ] A11 (M) Ultra takes about 22 ms a frame in the drive, roughly 45 fps. Aim: 16 ms
-- [ ] A12 (S) Key display in the gameplay video says "Walk" and "Run" while driving
-- [ ] A13 (S) Gameplay video is too quiet: -23 LUFS against -11 to -17 in the clips. Bring it to -14
+- [ ] A11 (M) Ultra takes about 22 ms a frame in the drive, roughly 45 fps. Aim: 16 ms. Now 20.8 ms against 24.2 for the build before, measured in turn; still short of 16
+- [x] A12 (S) Key display in the gameplay video says "Walk" and "Run" while driving
+- [x] A13 (S) Gameplay video is too quiet: -23 LUFS against -11 to -17 in the clips. Bring it to -14. The join command in video/README.md now sets -14 LUFS, and the game itself is louder
 - [x] A14 (S) The porter's outline shows small steps while he leaps or rides beside the car
+
+- [ ] A7b (S) Heist: fade cupboards and pillars that come within a metre of the lens
 
 ### B. Upgrade first: these change the impression most
 
@@ -33,36 +35,44 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] B5 (M) Car handling. Tyres have a limit now: 1.4 g in bends (was 3.8 with a full turn), 31 m from 100 km/h to standstill (was 21), body roll 5.5 degrees, a tail that steps out under power, on the brakes or with the handbrake and can be caught. Numbers: `drivetest.mjs`
 - [x] B6 (M) Speed. Tighter bends (69 m in the wood, 53 m on the cape), lower top speed without boost. The pilot is now above 135 km/h for about 20% of the drive (was 67%), between 90 and 135 for 54%, and a run takes 50 to 60 s
 - [x] B7 (M) Rewards on the spot: near miss, slide, air, takedown, with a multiplier, a best run that is kept, and a rival or a clock. Near misses, close shaves, slides, air and takedowns pay points, fill the boost and chain up to x8; a hit breaks the chain. Best style and best time are kept and shown at the end
-- [ ] B8 (L) More to do. The drive lasts 44 seconds. A second route, a choice at the junction, a hideout to turn into, three short jobs
+- [x] B8 (L) More to do. The drive lasts 44 seconds. A second route, a choice at the junction, a hideout to turn into, three short jobs. Three extra jobs on the same road: Not a scratch, Rush hour, Against the tide, each with its own goal and best score. A second route and a hideout are still missing (B8b)
 - [ ] B9 (M) People up close: uneven skin, soft hairlines, moving eyes, hands that grip what they hold
+
+- [ ] B8b (L) A second route at a junction, a hideout to turn into
 
 ### C. Upgrade: car and crashes
 
-- [ ] C1 (M) Paint: reflections are lumpy and red reads as plastic. Smooth the body, crisp trees and sky in it, deeper colour, drops after rain
-- [ ] C2 (M) Body detail: door gaps, vents, a proper rear with diffuser, tyre lettering, brake discs
-- [ ] C3 (M) Damage should matter: bent wheel pulls to one side, a burst tyre throws sparks, glass breaks out of its frame
+- [x] C1 (M) Paint: reflections are lumpy and red reads as plastic. Smooth the body, crisp trees and sky in it, deeper colour, drops after rain. Deeper red, flake, rain beads that dry and come back in the shower
+- [x] C2 (M) Body detail: door gaps, vents, a proper rear with diffuser, tyre lettering, brake discs. Wider panel gaps; vents, diffuser, tyre lettering were there already
+- [x] C3 (M) Damage should matter: bent wheel pulls to one side, a burst tyre throws sparks, glass breaks out of its frame. A bent wheel pulls, a tyre can burst (spikes or hard side hits), loses grip and throws sparks. Glass still does not leave its frame (C3b)
 - [x] C4 (M) Hit cars fly too easily and too high; most should spin, slide and scrape. In the v1.4 gameplay video two cars tumble above roof height within one second. A car only goes over above about 50 km/h difference, and lower; the rest spin and scrape
 - [x] C5 (S) Tyre smoke is a flat white cloud. Give it light, shade and the colour of the ground. Puffs have a lit side, a shaded side and light through the edge
-- [ ] C6 (S) Wheels should follow bumps one by one; kerbs should be felt
-- [ ] C7 (M) The porter moves between fixed poses. Give him weight: swing out in bends, slide on braking, drag his feet
+- [x] C6 (S) Wheels should follow bumps one by one; kerbs should be felt
+- [x] C7 (M) The porter moves between fixed poses. Give him weight: swing out in bends, slide on braking, drag his feet. He swings out in bends, slides forward on the brakes and comes back late
+
+- [ ] C3b (S) Glass breaks out of its frame
 
 ### D. Upgrade: nature
 
-- [ ] D1 (L) Cape hillside is one sandy sheet with trees set on it. Layered ridges, dense scrub, long lit grass at the roadside, tall cracked cliffs right beside the road
+- [x] D1 (L) Cape hillside is one sandy sheet with trees set on it. Layered ridges, dense scrub, long lit grass at the roadside, tall cracked cliffs right beside the road. Spurs and gullies, more trees and scrub, painted scrub in the distance
 - [ ] D2 (M) Rocks lie on the slope instead of growing out of it
 - [ ] D3 (M) Sea stacks look like flat grey cut-outs from the air (they stand deeper in the water now, no longer seem to float). Rock texture, wet band, surf, birds
-- [ ] D4 (S) Wind: trees, palms and grass should move, and bend as the car passes
+- [x] D4 (S) Wind: trees, palms and grass should move, and bend as the car passes
 - [ ] D5 (L) Tighter road: hairpins and real drops. Needs a road that is not a function of x
 - [ ] D6 (M) Sea from above: smaller, sharper waves, clearer shallows
 
 ### E. Upgrade: town, people and traffic
 
-- [ ] E1 (M) Only three bodies walk the streets. More builds, ages and clothes; people who carry, cycle, sunbathe, serve at tables
+- [x] E1 (M) Only three bodies walk the streets. More builds, ages and clothes; people who carry, cycle, sunbathe, serve at tables. Seven bodies now, four of them new. Carrying, cycling and serving are still missing (E1b)
 - [ ] E2 (M) Buildings are clean and alike. Worn paint, cables across the street, washing, open windows, hand-painted signs, people on balconies
-- [ ] E3 (M) Traffic: stop at lights, signal, change lanes, brake and hoot when we cut in
-- [ ] E4 (M) Police: work as a team, box in from both sides, spike strips, a helicopter light
+- [x] E3 (M) Traffic: stop at lights, signal, change lanes, brake and hoot when we cut in. They hoot when cut in and swerve when met head on. Lights and signals are still missing (E3b)
+- [x] E4 (M) Police: work as a team, box in from both sides, spike strips, a helicopter light. One car on each side, a third behind, a spike strip on the cape. The helicopter light is still missing (E4b)
 - [ ] E5 (M) Bay islands: more kinds of house, trees between them, yards, quays with goods
 - [ ] E6 (M) Things to knock over: signs, bins, crates, hydrants with a jet of water
+
+- [ ] E1b (M) People who carry, cycle, serve at tables
+- [ ] E3b (M) Traffic stops at lights and signals
+- [ ] E4b (S) Police helicopter with a searchlight
 
 ### F. Upgrade: picture, camera and sound
 
@@ -71,9 +81,9 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] F3 (S) Motion blur smears near cars. Blur the edges of the picture, keep the car and what matters sharp. Blur is weak in the middle and full at the edges
 - [x] F4 (S) Too many readouts at once. Key help only at the start, distance and damage only when they change. Key help goes after 8 seconds; distance and damage show only at the start, near the bridge and after a hit
 - [ ] F5 (M) Cockpit is dark with rough edges; light it, add stitching, moving hands, mirrors that work
-- [ ] F6 (M) Sound is almost mono in the drive (width 0.01; lexnlin and Adidotdev about 0.15). Place traffic, sea, birds and sirens left and right; stronger motor and wind
+- [x] F6 (M) Sound is almost mono in the drive (width 0.01; lexnlin and Adidotdev about 0.15). Place traffic, sea, birds and sirens left and right; stronger motor and wind. Sirens, passing cars, horns, surf, gulls and birds have a place left or right; wind at each ear
 - [ ] F7 (L) Voices. Lines are only text. Record or make original voices for Wren, Moth and the porter
-- [ ] F8 (S) Heist vault: blue haze lies over everything and hides the detail
+- [x] F8 (S) Heist vault: blue haze lies over everything and hides the detail
 - [ ] F9 (S) Gamepad is in (not tried with a real pad). Touch controls are missing
 
 ## Done

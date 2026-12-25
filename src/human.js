@@ -71,7 +71,7 @@ function dufflebag(col) { // slumped canvas duffel: rounded-box profile, sagging
 }
 function strapLoop(a, w) { const p = [], idx = [], R = 40; for (let k = 0; k <= R; k++) { const t = k / R * Math.PI * 2, c = Math.cos(t), n = Math.sin(t), q = Math.pow(Math.pow(Math.abs(c), 3.2) + Math.pow(Math.abs(n), 3.2), -1 / 3.2), f = n > 0 ? 1 - 0.07 * n : 1; for (const x of [-w, w]) p.push(x, n * q * a * 1.04 * f, c * q * a * 0.88); if (k < R) { const o = k * 2; idx.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); } } const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); o.setIndex(idx); o.computeVertexNormals(); return o; }
 
-export const LOOKS = { wren: { bag: 0x5b2f22, scarf: [0x0f5a5c, 0xe3d3ae] }, moth: { bag: 0x39422f, hat: [0x3b4352, 0xc08a35] }, guardA: {}, guardB: {}, staffA: {}, staffB: {}, passer: {}, officer: {} };
+export const LOOKS = { wren: { bag: 0x5b2f22, scarf: [0x0f5a5c, 0xe3d3ae] }, moth: { bag: 0x39422f, hat: [0x3b4352, 0xc08a35] }, guardA: {}, guardB: {}, staffA: {}, staffB: {}, passer: {}, officer: {}, cA: {}, cB: {}, cC: {}, cD: {} };
 
 const IDQ = new THREE.Quaternion();
 // ---------- the character ----------

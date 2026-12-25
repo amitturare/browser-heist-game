@@ -5,7 +5,7 @@ import { MeshoptSimplifier } from 'meshoptimizer/simplifier';
 import { Human } from './human.js';
 export const crowdReady = MeshoptSimplifier.ready;
 const { clamp, lerp } = THREE.MathUtils, { abs, sin, cos, hypot, atan2, floor, max, min, exp, PI } = Math, V = () => new THREE.Vector3(), wrap = a => atan2(sin(a), cos(a));
-const LOOKS = ['passer', 'staffA', 'staffB'], FRAMES = 20, POSE = { sit: ['scoot', -.36], stand: ['phone', 0], talk: ['hipsHands', 0], lean: ['thumbs', 0], walk: ['idle', 0] }, NEAR = 17, SEE = 104, CAP = 36;
+const LOOKS = ['passer', 'staffA', 'staffB', 'cA', 'cB', 'cC', 'cD'], FRAMES = 20, POSE = { sit: ['scoot', -.36], stand: ['phone', 0], talk: ['hipsHands', 0], lean: ['thumbs', 0], walk: ['idle', 0] }, NEAR = 17, SEE = 104, CAP = 36;
 // linear colours of holiday clothes: tops, then trousers and skirts
 const c3 = h => new THREE.Color(h).toArray(), TOP = ['#e9e2d2', '#d8dfe4', '#c8553d', '#2f4a66', '#d9a441', '#7a9e7e', '#e3b7a0', '#8fb4c9', '#5c3b3b', '#efe9df', '#38424a', '#b86b77', '#6a7f4f', '#f0d9a8'].map(c3), LEG = ['#cdb893', '#2b3646', '#e6dfd0', '#4d6079', '#5b5147', '#23262c', '#8c7a5c', '#9aa3a8'].map(c3);
 
@@ -27,7 +27,7 @@ export class Crowd {
       if (!o.isSkinnedMesh || o.name === 'strands' || o.name === 'shade' || !o.visible) return; const g = o.geometry, I = g.index.array, ms = [].concat(o.material), si = g.attributes.skinIndex, sw = g.attributes.skinWeight, P = g.attributes.position, N = P.count, zone = new Float32Array(N * 2), B = o.skeleton.bones.map(b => /Thigh|Calf|Pelvis/.test(b.name) ? 2 : /Spine|Clavicle|UpperArm|Forearm/.test(b.name) ? 1 : 0);
       const raw = new Float32Array(N * 3); for (let i = 0; i < N; i++) { v.fromBufferAttribute(P, i); raw.set([v.x, v.y, v.z], i * 3); for (let k = 0; k < 4; k++) { const z = B[si.getComponent(i, k)]; if (z) zone[i * 2 + z - 1] += sw.getComponent(i, k); } }
       for (const G of g.groups.length ? g.groups : [{ start: 0, count: I.length, materialIndex: 0 }]) { const m = ms[G.materialIndex]; if (!m?.map || m.transparent || m.alphaTest > .3 && G.count < 3000 || G.count < 150) continue;
-        const ix = new Uint32Array(I.slice(G.start, G.start + G.count)), thin = (from, t, err) => MeshoptSimplifier.simplify(from, raw, 3, floor(t * ix.length / 3) * 3, err)[0], hi = thin(ix, .42, .006), lo = thin(hi, .10, .03);
+        const ix = new Uint32Array(I.slice(G.start, G.start + G.count)), thin = (from, t, err) => MeshoptSimplifier.simplify(from, raw, 3, floor(t * ix.length / 3) * 3, err)[0], hi = thin(ix, .55, .004), lo = thin(hi, .10, .03);
         const at = new Map(), all = [], small = f => Uint32Array.from(f, i => { let k = at.get(i); if (k === undefined) { at.set(i, k = all.length); all.push(i); } return k; }); // the lighter mesh stands on corners of the finer one
         parts.push({ o, m, all, zone, hi: small(hi), lo: small(lo) }); } });
     const shot = q => { const { o, all } = q, g = o.geometry, pos = new Float32Array(all.length * 3), nor = new Float32Array(all.length * 3); o.skeleton.update(); all.forEach((i, k) => { v.fromBufferAttribute(g.attributes.position, i); n.fromBufferAttribute(g.attributes.normal, i); const s = .01 / (n.length() || 1); e.copy(v).addScaledVector(n, s); o.applyBoneTransform(i, v); o.applyBoneTransform(i, e); v.applyMatrix4(o.matrixWorld); e.applyMatrix4(o.matrixWorld).sub(v).normalize(); pos.set([v.x - h.pos.x, v.y + sink, v.z - h.pos.z], k * 3); nor.set([e.x, e.y, e.z], k * 3); }); return [pos, nor]; };
@@ -47,7 +47,7 @@ export class Crowd {
     const w = new THREE.InstancedMesh(g, G.mat.m, CAP); w.instanceMatrix.setUsage(THREE.DynamicDrawUsage); w.count = 0; w.frustumCulled = false; w.receiveShadow = true; w.castShadow = !t; w.customDepthMaterial = G.mat.d; w.layers.set(1); w.layers.enable(3); w.name = 'crowd'; this.scene.add(w); this.meshes.push(w); return w;
   }
   cloth(q, reel, walk, pose, n, look) {
-    const un = { tS: this.u.t, sh: { value: new THREE.Vector3(this.shade(q, 0), this.shade(q, 1), look === 'staffA' ? 1 : 0) } }; // only her outfit shows skin between the seams
+    const un = { tS: this.u.t, sh: { value: new THREE.Vector3(this.shade(q, 0), this.shade(q, 1), /staffA|cA|cC/.test(look) ? 1 : 0) } }; // only these outfits show skin between the seams
     if (walk) { const p = new Uint16Array(n * FRAMES * 4), r = new Uint8Array(n * FRAMES * 4), H = THREE.DataUtils.toHalfFloat; reel.forEach(([a, b], f) => { for (let i = 0; i < n; i++) { const k = (f * n + i) * 4; for (let j = 0; j < 3; j++) { p[k + j] = H(a[i * 3 + j]); r[k + j] = b[i * 3 + j] * 127 + 128; } } }); un.vP = { value: new THREE.DataTexture(p, n, FRAMES, THREE.RGBAFormat, THREE.HalfFloatType) }; un.vN = { value: new THREE.DataTexture(r, n, FRAMES) }; for (const t of [un.vP.value, un.vN.value]) t.needsUpdate = true; }
     const head = 'attribute vec4 iT,iB;uniform float tS;' + (walk ? `uniform sampler2D vP,vN;vec4 reel(sampler2D s){float f=fract(iT.w)*${FRAMES}.;int a=int(f);return mix(texelFetch(s,ivec2(gl_VertexID,a),0),texelFetch(s,ivec2(gl_VertexID,(a+1)%${FRAMES}),0),fract(f));}` : '');
     // people who stay put still shift their weight and look about
@@ -60,9 +60,9 @@ export class Crowd {
   }
 
   // ---------- who is where ----------
-  put(pose, x, y, z, a) { this.still.push({ look: LOOKS[this.still.length % 3], pose, x, y, z, a, ph: this.rnd(), ...this.dress() }); }
+  put(pose, x, y, z, a) { this.still.push({ look: LOOKS[floor(this.rnd(LOOKS.length))], pose, x, y, z, a, ph: this.rnd(), ...this.dress() }); }
   stroll(spans) {
-    for (const [a, b] of spans) for (const side of [1, -1]) for (let x = a + this.rnd(4); x < b;) { const dir = this.rnd() < .5 ? 1 : -1, v = this.rnd(1, 1.55), d = side > 0 ? this.rnd(10.3, 13.9) : -this.rnd(10.6, 13.9), pair = this.rnd() < .38; for (let k = 0; k <= +pair; k++) { const at = d + k * .68 * (d > 12.2 || d < -12.2 ? -1 : 1) * 1; this.walkers.push({ look: LOOKS[floor(this.rnd(3))], x: x + k * .1, x0: x, d: at, d0: at, a, b, dir, v, vv: v, ph: this.rnd(), yaw: dir > 0 ? PI / 2 : -PI / 2, st: 0, nerve: this.rnd(), ...this.dress() }); } x += this.rnd(1.6, 6.2); }
+    for (const [a, b] of spans) for (const side of [1, -1]) for (let x = a + this.rnd(4); x < b;) { const dir = this.rnd() < .5 ? 1 : -1, v = this.rnd(1, 1.55), d = side > 0 ? this.rnd(10.3, 13.9) : -this.rnd(10.6, 13.9), pair = this.rnd() < .38; for (let k = 0; k <= +pair; k++) { const at = d + k * .68 * (d > 12.2 || d < -12.2 ? -1 : 1) * 1; this.walkers.push({ look: LOOKS[floor(this.rnd(LOOKS.length))], x: x + k * .1, x0: x, d: at, d0: at, a, b, dir, v, vv: v, ph: this.rnd(), yaw: dir > 0 ? PI / 2 : -PI / 2, st: 0, nerve: this.rnd(), ...this.dress() }); } x += this.rnd(1.6, 6.2); }
     for (const w of this.walkers) w.home = [w.x, w.dir];
   }
   reset() { for (const w of this.walkers) { [w.x, w.dir] = w.home; w.d = w.d0; w.st = 0; w.vv = w.v; } this.lastX = 1e9; }

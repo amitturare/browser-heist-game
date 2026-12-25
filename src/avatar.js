@@ -7,7 +7,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { refine, hands, groom, thin, STRAND, wrapLights } from './groom.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp, X = V(1, 0, 0), Y = V(0, 1, 0);
 const people = {}; let clips = null, clipBones = null;
-const FEMALE = new Set(['wren', 'guardB', 'staffA']);
+const FEMALE = new Set(['wren', 'guardB', 'staffA', 'cA', 'cB']);
 
 export const damp = {}; // how rain-soaked each person's clothes are, 0 to 1
 const GLOVED = new Set(['wren', 'moth']); // both thieves wear thin leather gloves
@@ -96,11 +96,11 @@ export { people };
 export function loadPeople(A, bytes, text) {
   const occ = {}; { const u = bytes('ao.bin'); if (u) { const n = new DataView(u.buffer).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + n))); let p = 4 + n; for (const k in h) { occ[k] = u.slice(p, p + h[k]); p += h[k]; } } } // light lost in creases, traced ahead of time by bake-ao.mjs
   const mgr = new THREE.LoadingManager(); mgr.setURLModifier(() => 'data:,'); const ld = new FBXLoader(mgr);
-  for (const k of ['wren', 'moth', 'guardA', 'guardB', 'staffA', 'staffB', 'passer', 'officer']) {
+  for (const k of ['wren', 'moth', 'guardA', 'guardB', 'staffA', 'staffB', 'passer', 'officer', 'cA', 'cB', 'cC', 'cD']) { const extra = /^c[A-D]$/.test(k); // these four are only ever drawn by crowd.js, thinned and dyed
     const o = ld.parse(bytes(k + '.fbx').buffer, ''); o.animations = []; const mats = {}; for (const l of o.getObjectsByProperty('isLight', true)) l.removeFromParent(); // FBX files carry their own ambient light
-    o.traverse(n => { if (!n.isSkinnedMesh) return; n.geometry.deleteAttribute('color'); n.geometry = mergeVertices(n.geometry, 1e-4); refine(n); hands(n); n.material = [].concat(n.material).map(m => { const p = m.name.replace(/^[a-z]\d+_/, ''); return mats[p] ||= material(A, k, p); }); n.castShadow = n.receiveShadow = true; n.frustumCulled = false; });
-    const ao = occ[k]; o.traverse(n => { if (!n.isSkinnedMesh) return; const c = n.geometry.attributes.position.count; if (ao && ao.length !== c) console.warn('stale occlusion', k); n.geometry.setAttribute('aAo', new THREE.BufferAttribute(ao?.length === c ? ao : new Uint8Array(c).fill(255), 1, true)); });
-    groom(k, o, A); people[k] = o;
+    o.traverse(n => { if (!n.isSkinnedMesh) return; n.geometry.deleteAttribute('color'); n.geometry = mergeVertices(n.geometry, 1e-4); if (!extra) { refine(n); hands(n); } n.material = [].concat(n.material).map(m => { const p = m.name.replace(/^[a-z]\d+_/, ''); return mats[p] ||= material(A, k, p); }); n.castShadow = n.receiveShadow = true; n.frustumCulled = false; });
+    const ao = occ[k]; o.traverse(n => { if (!n.isSkinnedMesh) return; const c = n.geometry.attributes.position.count; if (extra) return; if (ao && ao.length !== c) console.warn('stale occlusion', k); n.geometry.setAttribute('aAo', new THREE.BufferAttribute(ao?.length === c ? ao : new Uint8Array(c).fill(255), 1, true)); });
+    if (!extra) groom(k, o, A); people[k] = o;
   }
   const c = JSON.parse(text('clips.json')); clipBones = c.bones; clips = {}; for (const k in c.clips) { const s = c.clips[k], b = atob(s.q), u = new Uint8Array(b.length); for (let i = 0; i < u.length; i++) u[i] = b.charCodeAt(i); clips[k] = { ...s, q: new Int16Array(u.buffer) }; }
 }

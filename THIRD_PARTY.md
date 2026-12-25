@@ -2,7 +2,7 @@
 
 | What | Where | Licence |
 | --- | --- | --- |
-| Microsoft Rocketbox avatars and animation | `packed/p`, `packed/lite/p`, `packed/slim`, `night-facet.html` | MIT, [text](licenses/rocketbox.txt) |
+| Microsoft Rocketbox avatars (twelve people) and animation | `packed/p`, `packed/lite/p`, `packed/slim`, `night-facet.html` | MIT, [text](licenses/rocketbox.txt) |
 | Poly Haven models, textures and skies | `packed/m`, `packed/t`, `packed/lite/m`, `packed/slim`, `night-facet.html` | CC0 |
 | three.js | bundled in `night-facet.html` | MIT, [text](licenses/three.txt) |
 | Rapier physics (`@dimforge/rapier3d-compat`) | bundled in `night-facet.html` | Apache-2.0, [text](licenses/rapier.txt) |
