@@ -8,7 +8,7 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 - [ ] Bystanders only shift their weight; few of them walk
 - [ ] Car and porter outlines still show small steps at speed
 - [ ] Road winds less than Adidotdev's
-- [ ] Cockpit is dark and plain
+- [ ] Cockpit is simple: no gauges, small screen
 
 ## Open: drive
 
@@ -60,6 +60,9 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 - [x] Library licences included in the built page
 - [x] Two porter lines had been taken almost word for word from jessexai_'s clip. Replaced with our own
 - [x] Driver's hands reach the wheel; no speckle where grass crosses the car
+- [x] Sparks, water drops, glass and rain splashes are visible. They faced away from the camera and were never drawn in any earlier build
+- [x] A car without its front bumper drags and throws sparks
+- [x] Cockpit in brown stitched leather
 - [x] Finer leaf sprays with sky between them; curled leaves piled at the verge
 - [x] Motion blur reaches past outlines, so palms and trunks have no speckled fringe
 - [x] Far hills fold softly; more people on the pavements, and they shift their weight

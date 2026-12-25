@@ -32,6 +32,8 @@ Tests and tools run the built file, so build first. They open the page with `#de
 - **Hills.** The drive is simulated on a flat map. `lie.js` adds height in the last vertex step, the frustum test, the camera and the lamps. A new custom shader must use it, or its object sinks or floats on slopes.
 - **Undefined distances.** A comparison with an unset value gives NaN and hides objects without an error. That kept every tree within 36 m of the car from being drawn for days. Look at new things from close up as well as far away.
 - **Moving objects blur.** Temporal anti-aliasing needs to know what moves. Add new moving objects to `movers`.
+- **Backfaces.** A quad built in a shader with its corners in the wrong order is silently discarded. Every spark and water drop was invisible for days that way. Test a new effect with one large, still particle in front of the lens.
+- **Short-lived things.** Temporal smoothing keeps about a tenth of anything new per frame. Sparks and drops are drawn after it and after motion blur (`late` pass in `main.js`).
 - **Mirrors.** Torn car parts are left out of the reflection pass, or they feed back into it.
 - **Riders on vehicles.** People on the boat need the `aboard` flag, or their feet stay behind.
 - **`pack-slim.mjs` empties `packed/slim`.** Run every other packer after it, in the README's order. The original art is not in the repository.
