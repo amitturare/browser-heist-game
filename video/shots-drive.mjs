@@ -1,5 +1,5 @@
 // every drive shot starts the run afresh with one of the six cars and lets the autopilot bring it to its mark
-const B = 1.94, go = (kind, x, o = {}) => `(() => { const G = __g, D = G.D, hud = D.hud; D.pilot = Object.getPrototypeOf(D).pilot; document.getElementById('end').classList.add('off'); document.getElementById('hud').classList.add('on'); for (let tries = 0; tries < 14; tries++) { VT.q = VT.q.filter(e => e.every); D.noPorter = ${!!o.quiet}; D.start({ kind: ${kind}, take: 251000, hud }); G.S.done = false; D.auto = true; D.cut = null; D.noSlow = ${!!o.noSlow}; D.cap = ${o.cap || 0}; D.view = ${o.view || 0}; ${o.quiet ? 'D.said.c1 = 1; D.said.c2 = 1; D.police = [];' : ''} ${o.quiet ? 'if (tries > 2) D.traffic.forEach(c => { if (c.mode === "lane") { c.x = -999; c.mode = "gone"; } });' : ''} D.lodX = undefined; let n = 0; while (D.p.x < ${x} && D.state === 'run' && n++ < 9000) STEP(); if (D.state === 'run' && D.p.dmg < ${o.quiet ? .02 : .45}) break; } D.camP = null; ${o.js || ''}; D.shX = -999; for (let i = 0; i < 3; i++) STEP(); })()`;
+const B = 1.94, go = (kind, x, o = {}) => `(() => { const G = __g, D = G.D, hud = D.hud; D.pilot = Object.getPrototypeOf(D).pilot; document.getElementById('end').classList.add('off'); document.getElementById('hud').classList.add('on'); for (let tries = 0; tries < 14; tries++) { VT.q = VT.q.filter(e => e.every); D.noPorter = ${!!o.quiet}; D.start({ kind: ${kind}, take: 251000, hud }); G.S.done = false; D.auto = true; D.sandy = ${!!o.sandy}; D.cut = null; D.noSlow = ${!!o.noSlow}; D.cap = ${o.cap || 0}; D.view = ${o.view || 0}; ${o.quiet ? 'D.said.c1 = 1; D.said.c2 = 1; D.police = [];' : ''} ${o.quiet ? 'if (tries > 2) D.traffic.forEach(c => { if (c.mode === "lane") { c.x = -999; c.mode = "gone"; } });' : ''} D.lodX = undefined; let n = 0; while (D.p.x < ${x} && D.state === 'run' && n++ < 9000) STEP(); if (D.state === 'run' && D.p.dmg < ${o.quiet ? .02 : .45}) break; } D.camP = null; ${o.js || ''}; D.shX = -999; for (let i = 0; i < 3; i++) STEP(); })()`;
 // a camera bolted to the car's frame: [ahead, right, up] and what it looks at, easing from a to b over s seconds
 const rig = (a, la, b = a, lb = la, fov = 34, s = 4) => `(() => { const V = __g.V, sm = x => x * x * (3 - 2 * x); let t = 0; D.cut = (D, dt) => { t += dt; const k = sm(Math.min(1, t / ${s})), P = D.p, f = V(Math.cos(P.h), 0, Math.sin(P.h)), r = V(-f.z, 0, f.x), q = (u, w) => { const m = u.map((x, i) => x + (w[i] - x) * k); return V(P.x, Math.max(P.y, 0), P.z).addScaledVector(f, m[0]).addScaledVector(r, m[1]).add(V(0, m[2], 0)); }; return { pos: q(${JSON.stringify(a)}, ${JSON.stringify(b)}), at: q(${JSON.stringify(la)}, ${JSON.stringify(lb)}), fov: ${fov} }; }; })()`;
 const alone = `{ const p = D.p, x = p.x, h = Math.atan2(D.cz(x + 1) - D.cz(x - 1), 2), v = Math.hypot(p.vx, p.vz); Object.assign(p, { z: D.cz(x) + 1.65, h, vx: v * Math.cos(h), vz: v * Math.sin(h), w: 0 }); D.pd = 1.65; } D.traffic.forEach(c => { if (c.mode === 'lane') { c.x = -999; c.mode = 'gone'; } }); `; // beauty shots: parked cars stay, moving ones leave the frame
@@ -23,20 +23,23 @@ export const shots = [
   { name: 'porter', len: 2 * B, setup: go(0, 192, { noSlow: 1, js: side(1) + rig([8.6, -1.4, 1.2], [0, -.7, .9], [6.2, -4.6, 1.3], [.4, -1.2, .95], 40, 4) }) },
   { name: 'leap', len: B, setup: go(0, 303, { noSlow: 1, js: side(1) + rig([-7.2, 2.6, 1.9], [1, -.3, 1.0], [-6.0, 2.9, 1.7], [0, 0, 1.0], 44, 2) }) },
   { name: 'boot', len: B, setup: go(0, 418, { noSlow: 1, js: alone + side(1) + rig([1.2, 2.6, 1.75], [-1.1, 0, 1.35], [.6, 3.0, 1.6], [-1.0, 0, 1.3], 40, 2) }) },
+  { name: 'sand', len: 2 * B, setup: go(0, 206, { sandy: 1, noSlow: 1, js: rig([7.6, 3.4, .75], [0, 0, .75], [5.6, 4.6, 1.0], [-.4, 0, .75], 42, 4) }) },
+  { name: 'surf', len: 2 * B, setup: go(0, 232, { sandy: 1, quiet: 1, noSlow: 1, js: `(() => { const V = __g.V; let t = 0; D.cut = (D, dt) => { t += dt; const P = D.p, d = 50.2; P.z += (D.cz(P.x) + d - P.z) * Math.min(1, dt * 2); return { pos: V(P.x - 9.5 + t, 1.6, P.z - 5.2), at: V(P.x + 5, -.6, P.z + 1.2), fov: 46 }; }; Object.assign(D.p, { z: D.cz(D.p.x) + 49.5, y: -2 }); D.pieces.forEach(q => { if (q.p.z - D.cz(q.p.x) > 36) { q.p.x = -9999; D.setPiece(q); } }); })();` }) },
+  { name: 'spikes', len: 2 * B, hud: 1, setup: go(0, 1130, { noSlow: 1 }) },
   { name: 'rain', len: 2 * B, setup: go(0, 668, { noSlow: 1, js: alone + side(1) + rig([8.4, 2.7, .75], [0, 0, .95], [6.4, 3.6, .9], [-.3, 0, .95], 40, 4) }) },
   { name: 'coast', len: 2 * B, setup: go(0, 1062, { quiet: 1, noSlow: 1, js: alone + side(1) + rig([1.5, 7.6, 1.5], [1.2, 0, .8], [5.5, 6.4, .8], [0, 0, .7], 44, 4) }) },
-  { name: 'fall', len: 2 * B, hud: 1, setup: go(0, 908) },
+  { name: 'fall', len: 2 * B, hud: 1, setup: go(0, 922) },
   { name: 'hitch', len: 2 * B, hud: 1, setup: go(0, 1128) },
   { name: 'bay', len: 2 * B, setup: go(0, 1120, { quiet: 1, noSlow: 1, view: 3 }) }, // the game's own helicopter view
   { name: 'isle', len: 2 * B, setup: go(0, 1400, { quiet: 1, noSlow: 1, js: `(() => { const V = __g.V; let t = 0; D.cut = (D, dt) => { t += dt; const k = t / 4; return { pos: V(1866 + 42 * k, 58 - 8 * k, 268 + 30 * k), at: V(2080, 12, 575), fov: 46 }; }; })();` }) },
   { name: 'wheel', len: B, setup: go(0, 676, { quiet: 1, noSlow: 1, js: alone + side(1) + rig([.2, 2.5, .40], [1.6, .75, .40], [-.7, 2.6, .5], [1.5, .7, .42], 46, 2) }) },
   { name: 'sky', len: B, setup: go(0, 455, { quiet: 1, noSlow: 1, js: rig([-15, 5, 15], [12, 0, 0], [-12, 3, 11], [14, 0, 0], 50, 2) }) },
   { name: 'cop', len: B, setup: go(0, 760, { js: cop + beside }) },
-  { name: 'chase', len: 2 * B, hud: 1, setup: go(0, 395) },
+  { name: 'chase', len: 2 * B, hud: 1, setup: go(0, 540) },
   { name: 'crash', len: B, setup: go(0, 470, { quiet: 1, js: alone + clearSide + crash + rig([-6.4, 1.2, 1.35], [6, -.5, .6], [-6.0, 1.7, 1.45], [5, -.6, .6], 52, 2) }) },
   { name: 'ramp', len: 2 * B, hud: 1, setup: go(0, 852) },
   { name: 'approach', len: B, hud: 1, setup: go(0, 1395) },
   { name: 'jump', len: 3 * B, setup: go(0, 1523, { view: 2 }) },
-  { name: 'end', len: 4.6, setup: go(0, 1668, { noSlow: 1 }) },
+  { name: 'end', len: 4.6, setup: go(0, 1668, { noSlow: 1, js: alone }) },
   { name: 'cockpit', len: 2 * B, hud: 1, setup: go(0, 1130, { view: 1 }) }, // last: its lens drops take a moment to dry
 ];

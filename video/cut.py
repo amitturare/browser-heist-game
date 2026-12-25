@@ -2,7 +2,7 @@
 import subprocess, sys, os
 d, out = sys.argv[1], sys.argv[2]
 B = 1.905; C = 240 / 105.6
-cut = [('open', 2*B), ('hook', 2*B), ('title', C), ('face', C), ('lock', C), ('takedown', C), ('vault', C), ('star', C), ('smash', B), ('wren', B), ('shoot', B), ('quay', B), ('boat', B), ('moth', B), ('reveal', 2*B)] + [(f'car{k}', B/2) for k in range(6)] + [('porter', 2*B), ('leap', B), ('boot', B), ('rain', 2*B), ('chase', 2*B), ('crash', B), ('ramp', 2*B), ('fall', 2*B), ('hitch', 2*B), ('bay', 2*B), ('isle', 2*B), ('approach', B), ('jump', 3*B), ('end', 4.6)]
+cut = [('open', 2*B), ('hook', 2*B), ('title', C), ('face', C), ('lock', C), ('takedown', C), ('vault', C), ('star', C), ('smash', B), ('wren', B), ('shoot', B), ('quay', B), ('boat', B), ('moth', B), ('reveal', 2*B)] + [(f'car{k}', B/2) for k in range(6)] + [('sand', 2*B), ('surf', 2*B), ('porter', 2*B), ('leap', B), ('boot', B), ('rain', 2*B), ('chase', 2*B), ('crash', B), ('ramp', 2*B), ('fall', 2*B), ('hitch', 2*B), ('spikes', 2*B), ('bay', 2*B), ('isle', 2*B), ('approach', B), ('jump', 3*B), ('end', 4.6)]
 gain = {'reveal': 2.2, 'star': 2, 'vault': 2.4, 'title': 1.2, 'open': 2.2, 'coast': 2, 'porter': 1.5, 'leap': 1.4, 'boot': 1.8, 'rain': 1.4, 'wheel': 1.6, 'hook': 1.6, 'chase': 1.4, 'cockpit': 1.4}
 # whole frames only, carried forward so picture and music never drift apart
 frames, t, f0, at = [], 0, 0, {}
@@ -17,8 +17,8 @@ N = len(cut); fc += ''.join(f'[v{i}][a{i}]' for i in range(N)) + f'concat=n={N}:
 m = 2 * N; cmd += ['-i', f'{d}/music.wav']
 for c in ('title', 'cars', 'end'): cmd += ['-loop', '1', '-framerate', '60', '-t', f'{T:.4f}', '-i', f'{d}/{c}.png']
 def card(j, a, b, i, o): return f"[{m+j}:v]format=rgba,fade=t=in:st={a}:d={i}:alpha=1,fade=t=out:st={b-o}:d={o}:alpha=1[c{j}];"
-e = at['end']; fc += card(1, at['title'], at['title'] + C, .3, .25) + card(2, at['car0'], at['porter'], .25, .2) + card(3, e + 1.0, T, .7, .01)
-fc += f"[v][c1]overlay=enable='between(t,{at['title']},{at['title']+C})'[x1];[x1][c2]overlay=enable='between(t,{at['car0']},{at['porter']})'[x2];[x2][c3]overlay=enable='gte(t,{e+1.0})'[x3];[x3]fade=t=in:d=0.2,fade=t=out:st={T-.7}:d=0.7,format=yuv420p[vo];"
+e = at['end']; fc += card(1, at['title'], at['title'] + C, .3, .25) + card(2, at['car0'], at['sand'], .25, .2) + card(3, e + 1.0, T, .7, .01)
+fc += f"[v][c1]overlay=enable='between(t,{at['title']},{at['title']+C})'[x1];[x1][c2]overlay=enable='between(t,{at['car0']},{at['sand']})'[x2];[x2][c3]overlay=enable='gte(t,{e+1.0})'[x3];[x3]fade=t=in:d=0.2,fade=t=out:st={T-.7}:d=0.7,format=yuv420p[vo];"
 fc += f"[{m}:a]atrim=0:{T:.4f},volume=0.8[mu];[fx]volume=1.25[fy];[mu][fy]amix=inputs=2:normalize=0,afade=t=out:st={T-1.6}:d=1.6[mx]"
 raw = d + '/mix.wav'; vid = d + '/cut.mp4'
 subprocess.run(cmd + ['-filter_complex', fc, '-map', '[vo]', '-r', '60', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-maxrate', '15M', '-bufsize', '24M', '-profile:v', 'high', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', vid, '-map', '[mx]', '-c:a', 'pcm_f32le', raw], check=True, stdin=subprocess.DEVNULL)
