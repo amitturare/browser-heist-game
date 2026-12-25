@@ -85,7 +85,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] F6 (M) Sound is almost mono in the drive (width 0.01; lexnlin and Adidotdev about 0.15). Place traffic, sea, birds and sirens left and right; stronger motor and wind. Sirens, passing cars, horns, surf, gulls and birds have a place left or right; wind at each ear
 - [ ] F7 (L) Voices. Lines are only text. Record or make original voices for Wren, Moth and the porter
 - [x] F8 (S) Heist vault: blue haze lies over everything and hides the detail
-- [ ] F9 (S) Gamepad is in (not tried with a real pad). Touch controls are missing
+- [x] F9 (S) Gamepad and touch controls. Touch was tried in an emulated tablet, the gamepad not at all: neither on real hardware yet
 
 ## Done
 
