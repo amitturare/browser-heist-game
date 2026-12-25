@@ -117,7 +117,7 @@ export function paint(kind, env, { far = false, color = 0xffffff, police = false
         float k=0.;float inn=ed(min(.725-az,min(p.x+.695,.985-.449*az*az-p.x)))*step(p.y,1.2)*(1.-step(.80,p.y)*step(.9,p.x));k=inn;
         vec3 l=lea;float seat=step(p.x,.10)*step(.20,p.y)*step(abs(az-.37),.25);float rib=ln(fract((p.x*.0+p.y+p.x*.4)*17.)-.5,.05)*step(abs(az-.37),.13)*seat;l*=1.-.4*rib;l*=1.-.7*seat*ln(abs(az-.37)-.145,.004);l*=.93+.07*cn(p.xz*90.+p.y*70.);
         float dash=step(.40,p.x);l=mix(l,mix(vec3(.105,.045,.028)*(.80+.35*cn(p.xz*70.)+.18*cn(p.xz*190.)),lea*.62,step(p.y,.664))*(1.-.6*ln(p.y-.664,.0025))+vec3(.42,.30,.18)*up*step(.664,p.y)*ln(abs(p.x-.60),.0035)*step(.45,fract(p.z*42.)),dash);l=mix(l,vec3(.018,.018,.02),max(ed(.245-p.y),step(az,.12)*step(p.x,.55)*step(p.y,.5)*.9));l=mix(l,vec3(.095,.042,.027)*(.8+.4*cn(p.xy*80.)),step(.02,p.x)*step(.60,az)*step(.45,p.y));
-        cE+=vec3(1.,.42,.16)*.55*dash*k*ln(p.y-.700,.0035)*step(.13,az)*step(az,.66);
+        cE+=l*vec3(.115,.108,.100)*k; /* daylight bouncing about inside */cE+=vec3(1.,.42,.16)*.55*dash*k*ln(p.y-.700,.0035)*step(.13,az)*step(az,.66);
         a=mix(a,l,k);cR=mix(cR,.52,k);cM*=1.-k;cC*=1.-k*.95;}` : ''}
       ${semi || gold ? '' : `{float k=ed(az-${n3(K.hw - 0.005)})*ed(-n.x-.72)*step(${n3(kind === 0 ? 0.80 : 0.9)},p.y)*step(0.,p.x);a=mix(a,vec3(.8),k);cM=mix(cM,1.,k);cR=mix(cR,.02,k);cE*=1.-k;}`}
       // underneath: battery tray, ribs, bolts and a film of road dirt

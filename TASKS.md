@@ -31,7 +31,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] B2 (L) Trees at 20 to 80 m melt into painted blobs. Keep single leaves and twigs at that distance, lit from behind, dark inside the crown. Crowns are built from four times as many sprays of half the size, so leaves read as leaves at every distance
 - [ ] B3 (L) Forest floor (leaves now lift and swirl behind the car). Deep loose leaves with relief, earth, roots, stones, thick ferns up to the trunks; leaves whirl up behind the car
 - [x] B4 (M) Water. Each wheel of the player's car now trails a sheet that rises, tears into drops and foam and catches the sun. Still missing: drops on the lens (B4b)
-- [ ] B4b (S) Big puddles should wet the lens
+- [x] B4b (S) Big puddles should wet the lens
 - [x] B5 (M) Car handling. Tyres have a limit now: 1.4 g in bends (was 3.8 with a full turn), 31 m from 100 km/h to standstill (was 21), body roll 5.5 degrees, a tail that steps out under power, on the brakes or with the handbrake and can be caught. Numbers: `drivetest.mjs`
 - [x] B6 (M) Speed. Tighter bends (69 m in the wood, 53 m on the cape), lower top speed without boost. The pilot is now above 135 km/h for about 20% of the drive (was 67%), between 90 and 135 for 54%, and a run takes 50 to 60 s
 - [x] B7 (M) Rewards on the spot: near miss, slide, air, takedown, with a multiplier, a best run that is kept, and a rival or a clock. Near misses, close shaves, slides, air and takedowns pay points, fill the boost and chain up to x8; a hit breaks the chain. Best style and best time are kept and shown at the end
@@ -68,11 +68,11 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] E3 (M) Traffic: stop at lights, signal, change lanes, brake and hoot when we cut in. They hoot when cut in and swerve when met head on. Lights and signals are still missing (E3b)
 - [x] E4 (M) Police: work as a team, box in from both sides, spike strips, a helicopter light. One car on each side, a third behind, a spike strip on the cape. The helicopter light is still missing (E4b)
 - [ ] E5 (M) Bay islands: more kinds of house, trees between them, yards, quays with goods
-- [ ] E6 (M) Things to knock over: signs, bins, crates, hydrants with a jet of water
+- [x] E6 (M) Things to knock over: signs, bins, crates, hydrants with a jet of water. Hydrants snap off and spout; bins, crates, tables, chairs, parasols and news racks flew before
 
 - [ ] E1b (M) People who carry, cycle, serve at tables
 - [ ] E3b (M) Traffic stops at lights and signals
-- [ ] E4b (S) Police helicopter with a searchlight
+- [x] E4b (S) Police helicopter with a searchlight. It keeps 30 m ahead over the sea side, leans as it flies, with rotor sound and a lamp
 
 ### F. Upgrade: picture, camera and sound
 
@@ -80,7 +80,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] F2 (M) Camera sits square behind the car. Lean into bends, drop lower, look towards the exit, react to hits. Leans into bends and looks towards the exit
 - [x] F3 (S) Motion blur smears near cars. Blur the edges of the picture, keep the car and what matters sharp. Blur is weak in the middle and full at the edges
 - [x] F4 (S) Too many readouts at once. Key help only at the start, distance and damage only when they change. Key help goes after 8 seconds; distance and damage show only at the start, near the bridge and after a hit
-- [ ] F5 (M) Cockpit is dark with rough edges; light it, add stitching, moving hands, mirrors that work
+- [ ] F5 (M) Cockpit (lighter now, and the driver's own head no longer shows). Rough edges remain;  add stitching, moving hands, mirrors that work
 - [x] F6 (M) Sound is almost mono in the drive (width 0.01; lexnlin and Adidotdev about 0.15). Place traffic, sea, birds and sirens left and right; stronger motor and wind. Sirens, passing cars, horns, surf, gulls and birds have a place left or right; wind at each ear
 - [ ] F7 (L) Voices. Lines are only text. Record or make original voices for Wren, Moth and the porter
 - [x] F8 (S) Heist vault: blue haze lies over everything and hides the detail
