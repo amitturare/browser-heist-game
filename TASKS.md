@@ -8,29 +8,30 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 
 ### A. Fix: faults a player sees
 
-- [ ] A1 (S) Cockpit: strands of the driver's beard float over the steering wheel, because his head is hidden but its hair is not. Done when no hair shows in any of 200 cockpit frames
-- [ ] A2 (S) Cockpit: the display shows 0 km/h and P for the first moment after switching to it, at any speed. Update it on the switch
-- [ ] A3 (S) "1 on your tail" stays after the win. Clear it with the finish
-- [ ] A4 (S) Opening descent: a lamp post and a palm sweep right through the lens. Move the path or hide them
-- [ ] A5 (S) The porter's moped hops 1.6 m over parked cars with no ramp and seems to float. Let him weave through gaps
-- [ ] A6 (S) Big jump: the roof of the car carrier fills the bottom of the picture for a moment
+- [x] A1 (S) Cockpit: strands of the driver's beard float over the steering wheel, because his head is hidden but its hair is not. Done when no hair shows in any of 200 cockpit frames
+- [x] A2 (S) Cockpit: the display shows 0 km/h and P for the first moment after switching to it, at any speed. Update it on the switch
+- [x] A3 (S) "1 on your tail" stays after the win. Clear it with the finish
+- [x] A4 (S) Opening descent: a lamp post and a palm sweep right through the lens. Move the path or hide them
+- [x] A5 (S) The porter's moped hops 1.6 m over parked cars with no ramp and seems to float. Let him weave through gaps. Now weaves through gaps or tucks in behind the car
+- [x] A6 (S) Big jump: the roof of the car carrier fills the bottom of the picture for a moment. The trailer has no cab any more, which the car flew through anyway
 - [ ] A7 (M) Heist: the partner, an open door, a cupboard or a pillar often fills a third of the picture. Fade whatever stands within a metre of the lens; send the partner to the other side
 - [ ] A8 (S) Heist list and radio timer are hard to read over bright walls. Add a soft dark backing; show only the present aim
 - [ ] A9 (S) Side street at the start of the cape ends in a bare concrete slab
-- [ ] A10 (S) Walls at the ends of buildings fade to black at the bottom, plain to see from the helicopter
+- [x] A10 (S) Walls at the ends of buildings fade to black at the bottom, plain to see from the helicopter
 - [ ] A11 (M) Ultra takes about 22 ms a frame in the drive, roughly 45 fps. Aim: 16 ms
 - [ ] A12 (S) Key display in the gameplay video says "Walk" and "Run" while driving
 - [ ] A13 (S) Gameplay video is too quiet: -23 LUFS against -11 to -17 in the clips. Bring it to -14
-- [ ] A14 (S) The porter's outline shows small steps while he leaps or rides beside the car
+- [x] A14 (S) The porter's outline shows small steps while he leaps or rides beside the car
 
 ### B. Upgrade first: these change the impression most
 
 - [ ] B1 (M) Forest light. Ours has almost no real black (1% of the picture is near black, lexnlin 8%) and a middle grey of 90 against 63. Cut the haze near the camera, let shade be dark, put sun patches on the road. Town and cape already match the clips in brightness
 - [ ] B2 (L) Trees at 20 to 80 m melt into painted blobs. Keep single leaves and twigs at that distance, lit from behind, dark inside the crown
 - [ ] B3 (L) Forest floor. Deep loose leaves with relief, earth, roots, stones, thick ferns up to the trunks; leaves whirl up behind the car
-- [ ] B4 (M) Water. Now white needles. Needs two sheets that rise from the wheels, break into drops and foam, lit by the sun, and wet the lens
-- [ ] B5 (M) Car handling. Measured: about 3 g in bends (real about 1), 100 km/h to standstill in 20.5 m (real about 33), body roll 4.4 degrees. Needs grip that runs out, a tail that slides and can be caught, weight moving forward and out
-- [ ] B6 (M) Speed. The car is above 143 km/h for 63% of the drive, so nothing changes. Slow bends, fast straights, a boost worth saving
+- [x] B4 (M) Water. Each wheel of the player's car now trails a sheet that rises, tears into drops and foam and catches the sun. Still missing: drops on the lens (B4b)
+- [ ] B4b (S) Big puddles should wet the lens
+- [x] B5 (M) Car handling. Tyres have a limit now: 1.4 g in bends (was 3.8 with a full turn), 31 m from 100 km/h to standstill (was 21), body roll 5.5 degrees, a tail that steps out under power, on the brakes or with the handbrake and can be caught. Numbers: `drivetest.mjs`
+- [x] B6 (M) Speed. Tighter bends (69 m in the wood, 53 m on the cape), lower top speed without boost. The pilot is now above 135 km/h for about 20% of the drive (was 67%), between 90 and 135 for 54%, and a run takes 50 to 60 s
 - [ ] B7 (M) Rewards on the spot: near miss, slide, air, takedown, with a multiplier, a best run that is kept, and a rival or a clock
 - [ ] B8 (L) More to do. The drive lasts 44 seconds. A second route, a choice at the junction, a hideout to turn into, three short jobs
 - [ ] B9 (M) People up close: uneven skin, soft hairlines, moving eyes, hands that grip what they hold

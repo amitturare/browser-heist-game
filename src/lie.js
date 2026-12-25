@@ -2,7 +2,7 @@
 // the hills are added once, here, at the last step of every vertex shader and to the camera and the lamps. Heights are zero in both towns, on the ramp and on the bridge.
 import * as THREE from 'three';
 const { smoothstep: ss } = THREE.MathUtils, { sin } = Math;
-const bend = x => (15 * ss(x, 352, 440) * (1 - ss(x, 735, 815)) + 24 * ss(x, 1026, 1092) * (1 - ss(x, 1246, 1312))) * sin((x - 60) / 51);
+const bend = x => 18 * ss(x, 350, 450) * (1 - ss(x, 720, 820)) * sin((x - 306) / 44) + 24 * ss(x, 1010, 1105) * (1 - ss(x, 1225, 1322)) * sin((x - 944) / 44); // tightest: 69 m in the wood, 53 m on the cape
 export const cz = x => 34 * sin((x - 60) / 235) + 9 * sin((x - 60) / 97) + bend(x);
 // [height, starts climbing, top, starts falling, bottom]
 const HILLS = [[8.5, 352, 472, 520, 630], [6.8, 652, 738, 748, 830], [21, 928, 1090, 1146, 1342]];
@@ -11,7 +11,7 @@ export const rise = (x, z) => x < 352 || x > 1342 ? 0 : climb(x) * (1 - ss(z - c
 export const slope = x => climb(x + .5) - climb(x - .5);
 const f = v => v.toFixed(1);
 export const LIE = `
-float cRoad(float x){return 34.*sin((x-60.)/235.)+9.*sin((x-60.)/97.)+(15.*smoothstep(352.,440.,x)*(1.-smoothstep(735.,815.,x))+24.*smoothstep(1026.,1092.,x)*(1.-smoothstep(1246.,1312.,x)))*sin((x-60.)/51.);}
+float cRoad(float x){return 34.*sin((x-60.)/235.)+9.*sin((x-60.)/97.)+18.*smoothstep(350.,450.,x)*(1.-smoothstep(720.,820.,x))*sin((x-306.)/44.)+24.*smoothstep(1010.,1105.,x)*(1.-smoothstep(1225.,1322.,x))*sin((x-944.)/44.);}
 float hClimb(float x){return ${HILLS.map(([h, a, b, c, d]) => `${f(h)}*smoothstep(${f(a)},${f(b)},x)*(1.-smoothstep(${f(c)},${f(d)},x))`).join('+')};}
 float hE(vec2 p){if(p.x<352.||p.x>1342.)return 0.;return hClimb(p.x)*(1.-smoothstep(15.7,49.,p.y-cRoad(p.x)));}
 `;

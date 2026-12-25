@@ -54,7 +54,7 @@ export function loadKit(u8, sun) { // decoded once and shared by both places; th
         .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n#ifdef DOUBLE_SIDED\nif(int(kM+.5)==3)normal=normalize(mix(normal,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),.45));\n#endif')
         // baked light replaces every guess at ambient; reflections still come from the sky and are dimmed where the bake is dark
         .replace('#include <lights_fragment_maps>', `#if defined( RE_IndirectDiffuse )
-        irradiance=${dusk ? 'dot(kL,vec3(.34,.42,.24))*vec3(.40,.56,.70)*(.35+.65*smoothstep(0.,7.,kP.y))' : 'kL'}*3.14159*${(gi * (dusk || 1.0)).toFixed(3)}${dusk ? '+nfGiv*.8' : ''};
+        irradiance=${dusk ? 'dot(kL,vec3(.34,.42,.24))*vec3(.40,.56,.70)*(.35+.65*smoothstep(0.,7.,kP.y))' : rooms ? '/* blind end walls have few points, and the ones on the ground were baked black */max(kL,vec3(.30,.33,.38))' : 'kL'}*3.14159*${(gi * (dusk || 1.0)).toFixed(3)}${dusk ? '+nfGiv*.8' : ''};
         #endif
         #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
         radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*clamp(dot(kL,vec3(1.1))+float(int(kM+.5)==1)*.5,0.,1.);

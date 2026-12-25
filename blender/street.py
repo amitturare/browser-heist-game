@@ -245,8 +245,8 @@ def shelter(): p = Part(); [p.box(x, y, 0, .08, .08, 2.45, STEEL, METAL, .01) fo
 def news(): p = Part(); [p.box(x, 0, .12, .46, .42, .95, c, bev=.03) for x, c in ((-.5, CORAL), (0, TEAL), (.5, GOLD))]; [p.quad((x - .16, -.215, .62), (x + .16, -.215, .62), (x + .16, -.215, .95), (x - .16, -.215, .95), (.4, .42, .42, 0), GLASS) for x in (-.5, 0, .5)]; p.box(0, 0, 0, 1.4, .3, .12, DARK, bev=.01); return p
 def balus(): # 3 m of sea wall
     p = Part(); p.box(0, 0, 0, 3, .5, .42, CONC, bev=.03); p.box(0, 0, .95, 3, .34, .13, (.68, .62, .54, 0), bev=.04); p.box(-1.35, 0, .42, .3, .36, .53, (.68, .62, .54, 0), bev=.03); [p.lathe([(.09, 0), (.09, .06), (.05, .1), (.095, .24), (.05, .42), (.08, .47), (.08, .53)], (.68, .62, .54, 0), 10, (-.95 + k * .38, 0, .42)) for k in range(6)]; return p
-def transporter(): # parked car carrier, tail ramp down: a launch pad. Rear is -X
-    p = Part(); p.box(7.6, 0, .55, 2.3, 2.5, 2.3, TEAL, bev=.18); p.quad((8.76, 1.1, 1.75), (8.76, -1.1, 1.75), (8.76, -1.0, 2.6), (8.76, 1.0, 2.6), (.05, .07, .08, 0), GLASS); p.box(8.72, 0, .7, .12, 1.8, .6, DARK, bev=.02); [p.lathe([(.12, 0), (.12, .06)], (1, .85, .6, 0), 12, (8.76, y, 1.0), EMIT, 'X') for y in (-1.05, 1.05)]; [p.quad((7.0, s * 1.255, 1.75), (8.4, s * 1.255, 1.75), (8.3, s * 1.255, 2.6), (7.0, s * 1.255, 2.6)) if False else p.box(7.7, s * 1.25, 1.75, 1.2, .03, .75, (.05, .07, .08, 0), GLASS, 0) for s in (-1, 1)]
+def transporter(): # a car carrier's trailer, tail ramp down: a launch pad. No cab, which the car would fly through. Rear is -X
+    p = Part(); p.box(7.6, 0, .55, 2.3, 2.5, 1.12, TEAL, bev=.10); p.box(8.72, 0, .7, .12, 1.8, .6, DARK, bev=.02); [p.lathe([(.12, 0), (.12, .06)], (1, .85, .6, 0), 12, (8.76, y, 1.0), EMIT, 'X') for y in (-1.05, 1.05)]
     for x in (7.7, -1.2, 1.3, 2.6): [p.lathe([(.26, -.15), (.48, -.16), (.5, -.1), (.5, .1), (.48, .16), (.26, .15)], (.03, .03, .03, 0), 20, (x, y, .5), axis='Y') for y in (-1.05, 1.05)]; [p.lathe([(.27, -.1), (.27, .1)], STEEL, 14, (x, y, .5), METAL, 'Y') for y in (-1.08, 1.08)]
     p.box(1.7, 0, .75, 9.6, .9, .25, DARK, bev=.03); n = 12
     for s in (-1, 1): # two running boards, 0 to 1.75 m over 11 m
