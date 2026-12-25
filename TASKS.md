@@ -17,7 +17,7 @@ Last updated 25 December 2026. Tick an item only after looking at it in the runn
 - [ ] Speed against v1.3, two passes each: High 3% slower (12.7 ms against 12.4 ms), Ultra 2% and 11%. Smoother puddle reflections are the likely cost
 - [ ] Ultra draws at 58% size and rebuilds the rest over several frames, so fast scenes look soft
 - [ ] Far houses and trees are plain when the camera is right beside them (only possible in films, not in play)
-- [ ] Speed with the bay: chase view 5% slower than before it (13.3 ms against 12.7 ms on High), helicopter 14.1 ms
+- [ ] Speed with the bay, High, against the build before it: 0%, 5%, 13% and 15% slower in four tests (13.2 to 14.5 ms against 12.7 to 13.3 ms). Helicopter 14.1 ms. All under the 16.7 ms of 60 fps, but the spread is unexplained
 - [ ] Sound has not been compared with the reference clips
 
 ## Done
