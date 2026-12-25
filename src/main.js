@@ -21,7 +21,7 @@ import { crowdReady } from './crowd.js';
 
 const $ = id => document.getElementById(id), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), money = n => '$' + Math.round(n).toLocaleString('en-US');
-const QUAL = [{ n: 'Low', pr: 0.8, ao: 0, mir: 384, aa: 0 }, { n: 'High', pr: 1.25, up: 0.69, ao: 1, mir: 576, aa: 0, taa: 1 }, { n: 'Ultra', pr: 2, up: 0.58, ao: 1, mir: 1400, aa: 0, taa: 1 }];
+const QUAL = [{ n: 'Low', pr: 0.8, ao: 0, mir: 384, aa: 0 }, { n: 'High', pr: 1.25, up: 0.69, ao: 1, mir: 576, aa: 0, taa: 1 }, { n: 'Ultra', pr: 1.7, up: 0.60, ao: 1, mir: 1000, aa: 0, taa: 1 }];
 let qi = 1; try { qi = +(localStorage.getItem('nf-q') ?? 1); } catch {}
 
 // lights that cannot reach a pixel, or sit behind its surface, cost nothing: same image, far less GPU work

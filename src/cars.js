@@ -55,15 +55,15 @@ const n3 = x => { const s = String(+x.toFixed(4)); const q = s.includes('.') ? s
 const HEAD = { 0: [0.60, 1.16, 0.555, 0.665, 0.030, 0.25], 1: [0.58, 1.28, 0.635, 0.775, 0.048, 0.22], 2: [0.50, 1.14, 0.672, 0.716, 0.020, 0.15], 3: [0.70, 1.24, 0.740, 0.880, 0.056, 0.45], 4: [0.52, 1.20, 0.770, 0.812, 0.030, 0.12] };
 const TAIL = { 0: [0.36, 1.16, 0.722, 0.752, 0.030, 0.30], 1: [0.42, 1.24, 0.845, 0.865, 0.042, 0.35], 2: [0.44, 1.16, 0.885, 0.880, 0.050, 0.5], 3: [0.40, 1.22, 0.985, 0.985, 0.045, 0.4], 4: [0.46, 1.16, 0.965, 0.960, 0.055, 0.5] };
 // the street around the player's car, drawn a face at a time (drive.js) and mirrored in every coat of lacquer nearby
-export const street = { cube: { value: null }, amt: { value: 0 } };
+export const street = { cube: { value: null }, amt: { value: 0 }, wet: { value: 0 } };
 export function paint(kind, env, { far = false, color = 0xffffff, police = false, leather = 0xe9e4da, plate = null, occ = 0 } = {}) {
   if (KINDS[kind].old) return oldPaint(kind, env, color, far);
   const K = KINDS[kind], gold = kind === 5, semi = kind === 6, H = HEAD[kind], T = TAIL[kind];
   const m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.4, metalness: 0.4, clearcoat: 1, clearcoatRoughness: 0.03, envMap: env, envMapIntensity: kind === 0 ? 1.75 : 1.3 }), lc = new THREE.Color(leather); m.userData.u = { brake: { value: 0 }, dmg: { value: 0 }, dirt: { value: 0.3 } };
-  m.onBeforeCompile = s => { Object.assign(s.uniforms, m.userData.u); s.uniforms.stC = street.cube; s.uniforms.stA = street.amt; s.uniforms.lea = { value: lc };
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, m.userData.u); s.uniforms.stC = street.cube; s.uniforms.stA = street.amt; s.uniforms.wetC = street.wet; s.uniforms.lea = { value: lc };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 msk;attribute float pan;varying float cU,cOc;varying vec3 cP,cN,cV;varying vec2 cK;\n#ifdef USE_INSTANCING\nattribute float occ;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\ncP=position;cN=normal;cK=msk*.09;cU=pan;' + HEADCAM(occ));
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying float cU,cOc;varying vec3 cP,cN,cV;varying vec2 cK;uniform float brake,dmg,dirt,stA;uniform samplerCube stC;uniform vec3 lea;vec3 cE;float cR,cM,cC,cBr;
+      varying float cU,cOc;varying vec3 cP,cN,cV;varying vec2 cK;uniform float wetC;uniform float brake,dmg,dirt,stA;uniform samplerCube stC;uniform vec3 lea;vec3 cE;float cR,cM,cC,cBr;
       float ch(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float cn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ch(i),ch(i+vec2(1,0)),f.x),mix(ch(i+vec2(0,1)),ch(i+vec2(1,1)),f.x),f.y);}
       float ln(float d,float w){float f=max(fwidth(d),1e-4);return (1.-smoothstep(w-f*.5,w+f,abs(d)))*min(1.,w*2.5/f);}float ed(float d){float f=max(fwidth(d),1e-4);return smoothstep(-f*.6,f*.6,d);}
       float rb(vec2 p,vec2 c,vec2 h,float r){vec2 q=abs(p-c)-h+r;return -(length(max(q,0.))+min(max(q.x,q.y),0.)-r);}
@@ -78,12 +78,13 @@ export function paint(kind, env, { far = false, color = 0xffffff, police = false
       vec3 a=pc;
       ${gold ? 'cR=.46;cM=.85;cC=.25;' : ''}
       // shut lines: doors, wings, bonnet, boot
-      {float dx=9.;${K.doors.map((d, i) => `dx=min(dx,abs(p.x-(${n3(d)})${i === K.doors.length - 1 && !semi ? `+.10*smoothstep(.75,.5,p.y)` : ''}));`).join('')}
-      float g=side*ln(dx,.0036)*step(${n3(0.27)},p.y)*step(p.y,${n3(semi ? 2.6 : K.fr)});
-      ${semi ? '' : `g+=side*ln(p.y-.262,.0035)*step(${n3(K.wr + 0.45)},p.x)*step(p.x,${n3(K.wf - 0.45)});g+=up*step(${n3(K.bn)},p.x)*ln(az-${n3(K.hd)}+.10*(p.x-${n3(K.bn)}),.0036)*step(p.x,${n3(K.F - 0.16)});
-      {float q=p.x-(${n3(K.F - 0.17)}-.19*az*az-.2*az*az*az*az);g+=ln(q,.0036)*step(az,${n3(K.hd - 0.1)})*ed(n.y-.12);}`}
-      ${semi ? '' : `g+=step(p.x,${n3(-K.R + 0.75)})*(ln(p.y-${n3(kind === 0 ? 0.80 : K.fr + 0.02 - 0.24)},.0034)*ed(-n.x-.5)*step(az,.62)+ln(az-.62,.0034)*ed(-n.x-.3)*step(${n3(K.fr - 0.22)},p.y));`}
-      g=clamp(g,0.,1.);a*=1.-.96*g;cC*=1.-g;cM*=1.-g;}
+      {float gw=.0052,dx=9.;${K.doors.map((d, i) => `dx=min(dx,abs(p.x-(${n3(d)})${i === K.doors.length - 1 && !semi ? `+.10*smoothstep(.75,.5,p.y)` : ''}));`).join('')}
+      float g=side*ln(dx,gw)*step(${n3(0.27)},p.y)*step(p.y,${n3(semi ? 2.6 : K.fr)});
+      ${semi ? '' : `g+=side*ln(p.y-.262,gw)*step(${n3(K.wr + 0.45)},p.x)*step(p.x,${n3(K.wf - 0.45)});g+=up*step(${n3(K.bn)},p.x)*ln(az-${n3(K.hd)}+.10*(p.x-${n3(K.bn)}),gw)*step(p.x,${n3(K.F - 0.16)});
+      {float q=p.x-(${n3(K.F - 0.17)}-.19*az*az-.2*az*az*az*az);g+=ln(q,gw)*step(az,${n3(K.hd - 0.1)})*ed(n.y-.12);}`}
+      ${semi ? '' : `g+=step(p.x,${n3(-K.R + 0.75)})*(ln(p.y-${n3(kind === 0 ? 0.80 : K.fr + 0.02 - 0.24)},gw)*ed(-n.x-.5)*step(az,.62)+ln(az-.62,gw)*ed(-n.x-.3)*step(${n3(K.fr - 0.22)},p.y));`}
+      g=clamp(g,0.,1.);a*=1.-.97*g;cC*=1.-g;cM*=1.-g;}
+      ${police || far ? '' : '{float fl=ch(floor(p.xy*700.)+floor(p.z*700.));a*=.92+.30*step(.82,fl)*(fl-.5);a=mix(a,a*a*1.5+a*.12,.45*smoothstep(.06,.0,min(a.g,a.b)));} /* flake in the lacquer, and a deeper red */'}
       ${semi ? '' : `// woven carbon low down, a vent behind the front wheel, a splitter lip, light creases along bonnet and flank
       {vec2 w=side>.5?p.xy:p.zx;w*=95.;float tw=step(.5,fract((floor(w.x)+floor(w.y))*.5))>.5?fract(w.x):fract(w.y);float cb=ed(${n3(kind === 3 || kind === 4 ? 0.335 : 0.300)}+.035*smoothstep(${n3(K.wf - 0.5)},${n3(K.wr + 0.5)},p.x)-p.y)*step(${n3(-K.R + 0.35)},p.x);vec3 cc=vec3(.012)+vec3(.030)*tw*tw;a=mix(a,cc,cb*.96);cM*=1.-cb;cR=mix(cR,.42,cb);cC=mix(cC,1.,cb);
        float vt=side*ed(rb(vec2(p.x-(p.y-.55)*.35,p.y),vec2(${n3(K.wf - 0.60)},.57),vec2(.050,.115),.03));float sl=step(.34,fract(p.y*26.));a=mix(a,vec3(.004)+vec3(.05)*sl*step(abs(p.x-${n3(K.wf - 0.60)}),.05),vt);cC*=1.-.85*vt;cM*=1.-vt;cR=mix(cR,.45,vt);
@@ -127,6 +128,8 @@ export function paint(kind, env, { far = false, color = 0xffffff, police = false
        float q=cn(vec2(p.x*3.+p.z*2.,p.y*170.))*cn(vec2(p.x*9.+p.z*7.,p.y*55.+3.)),s=smoothstep(.62-.18*dmg,.74,q)*zn*cab*(1.-ubK),g=zn*cab*(.35+.4*cn(p.xy*26.+p.z*19.));a=mix(a,a*.35+vec3(.012),g*.75);a=mix(a,vec3(.42,.41,.39),s*.75);cC*=1.-max(g*.8,s);cR=mix(cR,.62,max(g*.7,s));}}
       diffuseColor.rgb=a;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=cR;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=cM;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=cE;')
+      .replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
+      {float k=wetC*smoothstep(10.,5.,length(vViewPosition))*smoothstep(-.1,.35,cN.y)*step(.6,cC);if(k>.01){/* rain standing on the lacquer in beads */vec2 b=vec2(0.);for(int i=0;i<2;i++){float sc=i==0?38.:74.;vec2 u=cP.xz*sc+float(i)*7.3,c=floor(u),f=fract(u)-.5;float h=ch(c);if(h>.45)continue;f-=(vec2(ch(c+3.1),ch(c+7.7))-.5)*.45;float rr=.14+.24*h,l=length(f)/rr;if(l<1.)b+=f/rr*l*1.3;}clearcoatNormal=normalize(clearcoatNormal+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz*k);}}`)
       .replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
       {vec3 R=(vec4(reflect(-geometryViewDir,geometryClearcoatNormal),0.)*viewMatrix).xyz;float dn=smoothstep(.02,-.10,R.y);vec3 q=vec3(-R.x,R.yz);q.y=max(q.y,.004);vec3 k=min(textureLod(stC,q,.25).rgb,vec3(18.));vec3 w=mix(k,k*.10+vec3(.030,.026,.024),dn);float f=stA*smoothstep(70.,20.,length(vViewPosition));clearcoatRadiance=mix(clearcoatRadiance,mix(vec3(dot(w,vec3(.3,.55,.15))),w,.62)*1.55,f);
       vec3 k2=min(textureLod(stC,q,4.2).rgb,vec3(9.));radiance=mix(radiance,mix(k2,k2*.22+vec3(.03),dn),f*.75);}`)

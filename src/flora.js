@@ -189,7 +189,7 @@ export class Flora {
   }
   // which trees stand as geometry, which cells are worth drawing
   update(cam, t, q) {
-    const c = cam.position; this.u.t.value = t; this.u.eye.value.copy(c); this.u.near.value = this.R0 = q === 2 ? 39 : q ? 26 : 21; this.u.sS.value = this.sun.shadow.map ? this.sun.shadow.map.depthTexture : null; const R = this.u.near.value + 4;
+    const c = cam.position; this.u.t.value = t; this.u.eye.value.copy(c); this.u.near.value = this.R0 = q === 2 ? 34 : q ? 26 : 21; this.u.sS.value = this.sun.shadow.map ? this.sun.shadow.map.depthTexture : null; const R = this.u.near.value + 4;
     if (Math.hypot(c.x - (this.lx ?? 1e9), c.z - (this.lz ?? 1e9)) > 2.5) { this.lx = c.x; this.lz = c.z; for (const N of this.near) { let n = 0; const T = N.o.geometry.attributes.tone; for (const e of N.of) { const dx = e.x - c.x, dz = e.z - c.z; if (dx * dx + dz * dz > (R + 3) ** 2 || n >= N.cap) continue; N.o.setMatrixAt(n, e.m); T.array.set(e.tone, n * 4); n++; } N.o.count = n; N.o.visible = n > 0; N.o.instanceMatrix.needsUpdate = T.needsUpdate = true; } for (const N of this.near) N.o.renderOrder = 1; for (const k of this.cells) { const d = Math.abs(k.x - c.x); k.o.visible = d < k.far * (k.low && !q ? .6 : 1) + 24; k.o.renderOrder = Math.min(40, (k.low ? 2 : 4) + Math.floor(d / 14)); } } /* nearest first: what stands in front saves the work of drawing what is behind it */
   }
 }
