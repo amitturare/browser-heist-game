@@ -104,5 +104,5 @@ export function awning(put, M, A, cx, y0, z0, w, r) {
   for (const s of [-1, 1]) { const p = [cx + s * w / 2, y0, z0], u = [0.1, 0.5], ix = []; for (let k = 0; k <= K; k++) { const a = PI / 2 * k / K; p.push(cx + s * w / 2, y0 + Math.sin(a) * r, z0 + Math.cos(a) * r); u.push(0.05 + k / K * 0.15, 0.5 + 0.4 * k / K); if (k) s > 0 ? ix.push(0, k + 1, k) : ix.push(0, k, k + 1); } put(M.awn, geo(p, u, ix)); }
   const bar = (len, x, y, z, ax) => { const g = new THREE.CylinderGeometry(0.014, 0.014, len, 8); if (ax === 'x') g.rotateZ(PI / 2); if (ax === 'z') g.rotateX(PI / 2); put(M.iron, g.translate(x, y, z)); };
   bar(w, cx, y0, z0 + r - 0.02, 'x'); for (const s of [-1, -0.5, 0, 0.5, 1]) { const x = cx + s * (w / 2 - 0.02); bar(r, x, y0, z0 + r / 2, 'z'); put(M.iron, new THREE.TorusGeometry(r - 0.02, 0.011, 6, 16, PI / 2).rotateY(-PI / 2).translate(x, y0, z0)); }
-  put(M.brass, new THREE.BoxGeometry(w, 0.018, 0.012).translate(cx, y0 - 0.062, z0 + r + 0.004));
+  put(M.iron, new THREE.BoxGeometry(w, 0.010, 0.008).translate(cx, y0 - 0.062, z0 + r + 0.002)); // a dark seam: in brass it read as a stray line
 }
