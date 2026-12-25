@@ -1,6 +1,6 @@
 # Night Facet: a browser heist game
 
-A playable jewellery heist and getaway drive that runs in the browser. Two thieves, Wren and Moth, take the Tidal Star from Maison Oriel, then drive a stolen car along the coast at first light: two seaside towns, a forest, a cape and a bay with islands, cable bridges and traffic. Built with three.js and Rapier. The whole game is one HTML file.
+A playable jewellery heist and getaway drive that runs in the browser. Two thieves, Wren and Moth, take the Tidal Star from Maison Oriel, then drive a stolen car along the coast at first light: two seaside towns, a forest, a cape and a bay with islands, cable bridges and traffic. Leave the road for the beach, hide in a paint shop, or try one of three other jobs on the same coast. Built with three.js and Rapier. The whole game is one HTML file.
 
 ![Road down to the bay](docs/img/cape.jpg)
 
@@ -13,10 +13,25 @@ These are staged stills from the game engine.
 
 ## Play
 
-1. Download [`night-facet.html`](night-facet.html) (46 MB).
+1. Download [`night-facet.html`](night-facet.html) (50 MB).
 2. Open it in Chrome or Edge on a computer. It needs no server and no internet.
 
-"Skip to the drive" on the title screen goes straight to the car. Choose Low, High or Ultra quality there too.
+"Skip to the drive" on the title screen goes straight to the car. Choose the job, the car and Low, High or Ultra quality there too.
+
+| Job | Goal |
+| --- | --- |
+| The getaway | Over the lifting bridge with the police behind you |
+| Not a scratch | To the marina in 80 seconds with a tenth of the bodywork spoilt at most |
+| Rush hour | Twice the traffic; score 5000 for style |
+| Against the tide | Over the bridge within 62 seconds |
+
+Worth knowing on the road:
+
+- Near misses, slides, jumps and takedowns score points and fill the boost. They chain up to eight times; a crash breaks the chain.
+- Tyres have a limit. Brake before the bends in the wood and on the cape.
+- Gaps in the sea wall lead down to the beach and up again, one pair in each town.
+- The side street at the lights in each town ends in a paint shop. Drive in to lose the police and mend the car.
+- The strip across the right half of the cape road bursts tyres.
 
 ## Films
 
@@ -46,6 +61,8 @@ The launch film and a full gameplay video are attached to the [latest release](.
 | B | Look back |
 | M | Mute |
 
+A gamepad works in both parts: sticks to move and look, triggers for go and brake or aim and fire. It has not been tried with a real pad yet.
+
 ## Build
 
 You need Node 24. The tests and capture tools also need macOS with Microsoft Edge, because the browser path is fixed in the scripts.
@@ -55,7 +72,7 @@ git clone https://github.com/amitturare/browser-heist-game.git
 cd browser-heist-game
 npm ci
 npm run build     # packs src/ and packed/slim/ into night-facet.html
-npm test          # 34 checks, five browsers at a time
+npm test          # 36 checks, five browsers at a time
 ```
 
 On a busy or small machine run `node runchecks.mjs 2`.
@@ -78,13 +95,13 @@ On a busy or small machine run `node runchecks.mjs 2`.
 
 Only needed when art changes. The original downloads are not in the repository; `fetch-assets.py`, `fetch-people.py` and `fetch-anim.py` get them again. `fetch-people.py` first needs the Rocketbox file list from GitHub's tree API saved as `assets/rb/tree.json`.
 
-Pack the downloads with `pack.mjs`, `pack-people.mjs` and `bake-anim.mjs`, then `pack-lite.mjs`. Next comes `pack-slim.mjs`, which empties `packed/slim`, so everything below must follow it: `bake-ao.mjs`, `blender/flora.py` and `pack-flora.mjs`, `pack-rocks.mjs`, `pack-logs.mjs`, `pack-cars.sh <tmp dir>`, `blender/street.py -- <dir>` (it also reads `blender/bay.py`) and `pack-kit.mjs <dir> --into`, and last `export-scene.mjs` and `bake-gi.mjs`.
+Pack the downloads with `pack.mjs`, `pack-people.mjs` and `bake-anim.mjs`, then `pack-lite.mjs`. Next comes `pack-slim.mjs`, which empties `packed/slim`, so everything below must follow it: `bake-ao.mjs`, `blender/flora.py` and `pack-flora.mjs`, `pack-rocks.mjs`, `pack-logs.mjs`, `pack-cars.sh <tmp dir>`, `pack-crowd.mjs assets/crowd`, `blender/street.py -- <dir>` (it also reads `blender/bay.py`) and `pack-kit.mjs <dir> --into`, and last `export-scene.mjs` and `bake-gi.mjs`.
 
 To change one street or bay model, name it: `blender -b -P blender/street.py -- <dir> ychurch,yspan`, then `node pack-kit.mjs <dir> --into`. Names are the keys of `ITEMS`; the bay's start with `y`.
 
 ## State
 
-Work in progress. Measured on an Apple M4 in a 1512×860 window with nothing else running: on High a frame of the drive takes 13 to 15 ms and the heist holds 60 fps. Ultra takes about 22 ms in the drive, so about 45 fps. Heat and other programs lower that. Known faults are in [TASKS.md](TASKS.md).
+Work in progress. Measured on an Apple M4 in a 1512×860 window with nothing else running: on High a frame of the drive takes 13 to 16 ms and the heist holds 60 fps. Ultra takes about 21 ms in the drive, so about 48 fps. Heat and other programs lower that. Known faults are in [TASKS.md](TASKS.md).
 
 ## Licences
 

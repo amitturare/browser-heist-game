@@ -27,7 +27,7 @@ Tests and tools run the built file, so build first. They open the page with `#de
 | `main.js` | Loop, heist play, input, renderer, post effects, quality levels (`QUAL`) |
 | `world.js`, `detail.js`, `dress.js` | Heist building, ornament, furniture |
 | `human.js`, `avatar.js`, `groom.js`, `wear.js` | Poses, Rocketbox bodies and ragdoll, hair and hands, scarf and hats |
-| `drive.js` | The whole drive: road, town, traffic, police, porter, damage, effects, cameras |
+| `drive.js` | The whole drive: road, town, beach, traffic, police, porter, damage, effects, cameras, the jobs (`JOBS`) and rewards |
 | `cars.js` | Car kinds, paint, cabins. Shapes come from `tesla.mjs`; signwriting and number plates are drawn here |
 | `crowd.js` | Everyone on the pavements: poses and strides baked from the real skeleton |
 | `bay.js` | Islands, bridges, boats, far traffic and back streets. Models: `blender/bay.py` |
@@ -38,6 +38,9 @@ Tests and tools run the built file, so build first. They open the page with `#de
 
 ## Things that are easy to get wrong
 
+- **The pilot** (`pilot()` in `drive.js`) plays every test and film. A change to grip, bends or traffic can make it crash; run `drivetest.mjs` for cars 0 to 4 before blaming the game. `D.sandy = true` sends it along the beach.
+- **Beach.** Past the sea wall the ground is `sand(d)`, below zero. Effects must use the height of the ground there, not 0.
+- **Things placed at the sea wall** are dropped by `place()` and `prop()` where `GAPS` open it. Anything added another way must check `inGap()`.
 - **Opening descent.** For the first 2.8 s the camera flies in. Tools that measure or photograph the start must set `D.intro = 0`.
 - **Hills.** The drive is simulated on a flat map. `lie.js` adds height in the last vertex step, the frustum test, the camera and the lamps. A new custom shader must use it, or its object sinks or floats on slopes.
 - **Undefined distances.** A comparison with an unset value gives NaN and hides objects without an error. That kept every tree within 36 m of the car from being drawn for days. Look at new things from close up as well as far away.
