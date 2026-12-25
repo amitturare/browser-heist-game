@@ -45,7 +45,7 @@ export function goldAir(tD, nz, sun) {
   float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture(nz,(i+f+.5)/32.).r;}
   void main(){vec4 q=pi*vec4(vec3(v,texture2D(tD,v).r)*2.-1.,1.);vec3 e=(cw*vec4(q.xyz/q.w,1.)).xyz,d=e-eye;float L=length(d);d/=L;float far=min(L,78.),j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));vec3 c=vec3(0.);
     float g=dot(d,${f3(SUND)}),ph=.050+.42*pow(max(g,0.),7.)+.17*pow(max(g,0.),2.),s=0.,ds=far/16.;
-    for(int i=0;i<16;i++){vec3 p=eye+d*(float(i)+j)*ds;if(p.y>26.+gy)break;vec4 m=sM*vec4(p,1.);float in0=step(abs(m.x-.5),.5)*step(abs(m.y-.5),.5),l=in0>.5?texture(sS,vec3(m.xy,m.z-.001)):1.;float fo=zF(p.x);s+=l*(mix(.35,1.5,fo)*(.55+.9*n(p*.23+vec3(t*.25,0.,t*.18)))*exp(-max(p.y-gy,0.)*.055))*ds;}
+    for(int i=0;i<16;i++){vec3 p=eye+d*(float(i)+j)*ds;if(p.y>26.+gy)break;vec4 m=sM*vec4(p,1.);float in0=step(abs(m.x-.5),.5)*step(abs(m.y-.5),.5),l=in0>.5?texture(sS,vec3(m.xy,m.z-.001)):1.;float fo=zF(p.x);s+=l*mix(1.,smoothstep(3.,24.,length(p-eye)),fo)/* clear air near the lens under the trees */*(mix(.35,1.6,fo)*(.55+.9*n(p*.23+vec3(t*.25,0.,t*.18)))*exp(-max(p.y-gy,0.)*.055))*ds;}
     c+=vec3(1.,.66,.36)*s*ph*.028*mix(.52,1.,zF(eye.x));
     for(int i=0;i<3;i++)if(pc[i].x+pc[i].y+pc[i].z>0.){vec3 o=eye-pp[i];float b=dot(d,o),hh=sqrt(max(dot(o,o)-b*b,.05));c+=pc[i]*(atan((min(far,90.)+b)/hh)-atan(b/hh))/hh;}
     gl_FragColor=vec4(c,L);}` });

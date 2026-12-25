@@ -25,7 +25,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 
 ### B. Upgrade first: these change the impression most
 
-- [ ] B1 (M) Forest light. Ours has almost no real black (1% of the picture is near black, lexnlin 8%) and a middle grey of 90 against 63. Cut the haze near the camera, let shade be dark, put sun patches on the road. Town and cape already match the clips in brightness
+- [x] B1 (M) Forest light. Clear air near the lens, darker shade, brighter patches where the sun comes through. Near black 5.2% of the picture (was 1.0%, lexnlin 8%), median 61 (was 86, lexnlin 63). Measured with `tone.mjs`
 - [ ] B2 (L) Trees at 20 to 80 m melt into painted blobs. Keep single leaves and twigs at that distance, lit from behind, dark inside the crown
 - [ ] B3 (L) Forest floor. Deep loose leaves with relief, earth, roots, stones, thick ferns up to the trunks; leaves whirl up behind the car
 - [x] B4 (M) Water. Each wheel of the player's car now trails a sheet that rises, tears into drops and foam and catches the sun. Still missing: drops on the lens (B4b)

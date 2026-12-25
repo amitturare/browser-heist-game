@@ -9,6 +9,7 @@ A single-file three.js game: a jewellery heist on foot, then a getaway drive. St
 - Other checks: `round2.mjs [quality]`, `PART=0/3 cullcheck.mjs <dir>`, `tabs.mjs`, `trap.mjs <runs>`, `plain.mjs <png>`.
 - Speed of two builds against each other: `spot.mjs <a.html> <b.html>`. It alternates them at fixed points, so heat hits both alike; whole-drive averages drift by 10% or more. The car stands still, so motion blur is not measured.
 - Slow frames and their cause: `slowframes.mjs`.
+- Brightness of pictures (near black, median): `tone.mjs`.
 - How the car drives, in numbers: `drivetest.mjs` (pace, braking, grip, slides, five runs by the pilot).
 - Speed: `drvfps.mjs` and `heistfps.mjs` (live frame rate), `cputime.mjs`, `passes.mjs`, `drvcost.mjs`, `calls.mjs` (where the time goes).
 - Movement: `moves.mjs` and `motion.mjs` (foot slide, pose jumps, filmstrips), `play.mjs` (a bot plays the whole heist).
