@@ -15,7 +15,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] A5 (S) The porter's moped hops 1.6 m over parked cars with no ramp and seems to float. Let him weave through gaps. Now weaves through gaps or tucks in behind the car
 - [x] A6 (S) Big jump: the roof of the car carrier fills the bottom of the picture for a moment. The trailer has no cab any more, which the car flew through anyway
 - [ ] A7 (M) Heist: the partner, an open door, a cupboard or a pillar often fills a third of the picture. Fade whatever stands within a metre of the lens; send the partner to the other side
-- [ ] A8 (S) Heist list and radio timer are hard to read over bright walls. Add a soft dark backing; show only the present aim
+- [x] A8 (S) Heist list and radio timer are hard to read over bright walls. Add a soft dark backing; show only the present aim. 
 - [ ] A9 (S) Side street at the start of the cape ends in a bare concrete slab
 - [x] A10 (S) Walls at the ends of buildings fade to black at the bottom, plain to see from the helicopter
 - [ ] A11 (M) Ultra takes about 22 ms a frame in the drive, roughly 45 fps. Aim: 16 ms
@@ -26,13 +26,13 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 ### B. Upgrade first: these change the impression most
 
 - [x] B1 (M) Forest light. Clear air near the lens, darker shade, brighter patches where the sun comes through. Near black 5.2% of the picture (was 1.0%, lexnlin 8%), median 61 (was 86, lexnlin 63). Measured with `tone.mjs`
-- [ ] B2 (L) Trees at 20 to 80 m melt into painted blobs. Keep single leaves and twigs at that distance, lit from behind, dark inside the crown
-- [ ] B3 (L) Forest floor. Deep loose leaves with relief, earth, roots, stones, thick ferns up to the trunks; leaves whirl up behind the car
+- [x] B2 (L) Trees at 20 to 80 m melt into painted blobs. Keep single leaves and twigs at that distance, lit from behind, dark inside the crown. Crowns are built from four times as many sprays of half the size, so leaves read as leaves at every distance
+- [ ] B3 (L) Forest floor (leaves now lift and swirl behind the car). Deep loose leaves with relief, earth, roots, stones, thick ferns up to the trunks; leaves whirl up behind the car
 - [x] B4 (M) Water. Each wheel of the player's car now trails a sheet that rises, tears into drops and foam and catches the sun. Still missing: drops on the lens (B4b)
 - [ ] B4b (S) Big puddles should wet the lens
 - [x] B5 (M) Car handling. Tyres have a limit now: 1.4 g in bends (was 3.8 with a full turn), 31 m from 100 km/h to standstill (was 21), body roll 5.5 degrees, a tail that steps out under power, on the brakes or with the handbrake and can be caught. Numbers: `drivetest.mjs`
 - [x] B6 (M) Speed. Tighter bends (69 m in the wood, 53 m on the cape), lower top speed without boost. The pilot is now above 135 km/h for about 20% of the drive (was 67%), between 90 and 135 for 54%, and a run takes 50 to 60 s
-- [ ] B7 (M) Rewards on the spot: near miss, slide, air, takedown, with a multiplier, a best run that is kept, and a rival or a clock
+- [x] B7 (M) Rewards on the spot: near miss, slide, air, takedown, with a multiplier, a best run that is kept, and a rival or a clock. Near misses, close shaves, slides, air and takedowns pay points, fill the boost and chain up to x8; a hit breaks the chain. Best style and best time are kept and shown at the end
 - [ ] B8 (L) More to do. The drive lasts 44 seconds. A second route, a choice at the junction, a hideout to turn into, three short jobs
 - [ ] B9 (M) People up close: uneven skin, soft hairlines, moving eyes, hands that grip what they hold
 
@@ -41,8 +41,8 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [ ] C1 (M) Paint: reflections are lumpy and red reads as plastic. Smooth the body, crisp trees and sky in it, deeper colour, drops after rain
 - [ ] C2 (M) Body detail: door gaps, vents, a proper rear with diffuser, tyre lettering, brake discs
 - [ ] C3 (M) Damage should matter: bent wheel pulls to one side, a burst tyre throws sparks, glass breaks out of its frame
-- [ ] C4 (M) Hit cars fly too easily and too high; most should spin, slide and scrape. In the v1.4 gameplay video two cars tumble above roof height within one second
-- [ ] C5 (S) Tyre smoke is a flat white cloud. Give it light, shade and the colour of the ground
+- [x] C4 (M) Hit cars fly too easily and too high; most should spin, slide and scrape. In the v1.4 gameplay video two cars tumble above roof height within one second. A car only goes over above about 50 km/h difference, and lower; the rest spin and scrape
+- [x] C5 (S) Tyre smoke is a flat white cloud. Give it light, shade and the colour of the ground. Puffs have a lit side, a shaded side and light through the edge
 - [ ] C6 (S) Wheels should follow bumps one by one; kerbs should be felt
 - [ ] C7 (M) The porter moves between fixed poses. Give him weight: swing out in bends, slide on braking, drag his feet
 
@@ -50,7 +50,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 
 - [ ] D1 (L) Cape hillside is one sandy sheet with trees set on it. Layered ridges, dense scrub, long lit grass at the roadside, tall cracked cliffs right beside the road
 - [ ] D2 (M) Rocks lie on the slope instead of growing out of it
-- [ ] D3 (M) Sea stacks look like flat grey cut-outs from the air. Rock texture, wet band, surf, birds
+- [ ] D3 (M) Sea stacks look like flat grey cut-outs from the air (they stand deeper in the water now, no longer seem to float). Rock texture, wet band, surf, birds
 - [ ] D4 (S) Wind: trees, palms and grass should move, and bend as the car passes
 - [ ] D5 (L) Tighter road: hairpins and real drops. Needs a road that is not a function of x
 - [ ] D6 (M) Sea from above: smaller, sharper waves, clearer shallows
@@ -67,14 +67,14 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 ### F. Upgrade: picture, camera and sound
 
 - [ ] F1 (M) One look. Town is peach, forest green-grey, bay orange. Choose one light and one palette and carry it through
-- [ ] F2 (M) Camera sits square behind the car. Lean into bends, drop lower, look towards the exit, react to hits
-- [ ] F3 (S) Motion blur smears near cars. Blur the edges of the picture, keep the car and what matters sharp
-- [ ] F4 (S) Too many readouts at once. Key help only at the start, distance and damage only when they change
+- [x] F2 (M) Camera sits square behind the car. Lean into bends, drop lower, look towards the exit, react to hits. Leans into bends and looks towards the exit
+- [x] F3 (S) Motion blur smears near cars. Blur the edges of the picture, keep the car and what matters sharp. Blur is weak in the middle and full at the edges
+- [x] F4 (S) Too many readouts at once. Key help only at the start, distance and damage only when they change. Key help goes after 8 seconds; distance and damage show only at the start, near the bridge and after a hit
 - [ ] F5 (M) Cockpit is dark with rough edges; light it, add stitching, moving hands, mirrors that work
 - [ ] F6 (M) Sound is almost mono in the drive (width 0.01; lexnlin and Adidotdev about 0.15). Place traffic, sea, birds and sirens left and right; stronger motor and wind
 - [ ] F7 (L) Voices. Lines are only text. Record or make original voices for Wren, Moth and the porter
 - [ ] F8 (S) Heist vault: blue haze lies over everything and hides the detail
-- [ ] F9 (S) Gamepad and touch controls
+- [ ] F9 (S) Gamepad is in (not tried with a real pad). Touch controls are missing
 
 ## Done
 
