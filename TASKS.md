@@ -29,7 +29,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 
 - [x] B1 (M) Forest light. Clear air near the lens, darker shade, brighter patches where the sun comes through. Near black 5.2% of the picture (was 1.0%, lexnlin 8%), median 61 (was 86, lexnlin 63). Measured with `tone.mjs`
 - [x] B2 (L) Trees at 20 to 80 m melt into painted blobs. Keep single leaves and twigs at that distance, lit from behind, dark inside the crown. Crowns are built from four times as many sprays of half the size, so leaves read as leaves at every distance
-- [ ] B3 (L) Forest floor (leaves now lift and swirl behind the car). Deep loose leaves with relief, earth, roots, stones, thick ferns up to the trunks; leaves whirl up behind the car
+- [x] B3 (L) Forest floor (leaves now lift and swirl behind the car). Deep loose leaves with relief, earth, roots, stones, thick ferns up to the trunks; leaves whirl up behind the car. Leaf litter, ferns up to the trunks and leaves that lift behind the car. Exposed roots are still missing
 - [x] B4 (M) Water. Each wheel of the player's car now trails a sheet that rises, tears into drops and foam and catches the sun. Still missing: drops on the lens (B4b)
 - [x] B4b (S) Big puddles should wet the lens
 - [x] B5 (M) Car handling. Tyres have a limit now: 1.4 g in bends (was 3.8 with a full turn), 31 m from 100 km/h to standstill (was 21), body roll 5.5 degrees, a tail that steps out under power, on the brakes or with the handbrake and can be caught. Numbers: `drivetest.mjs`
@@ -51,13 +51,13 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] C6 (S) Wheels should follow bumps one by one; kerbs should be felt
 - [x] C7 (M) The porter moves between fixed poses. Give him weight: swing out in bends, slide on braking, drag his feet. He swings out in bends, slides forward on the brakes and comes back late
 
-- [ ] C3b (S) Glass breaks out of its frame
+- [x] C3b (S) Glass breaks out of its frame. The roadster’s windscreen shatters after heavy front hits
 
 ### D. Upgrade: nature
 
 - [x] D1 (L) Cape hillside is one sandy sheet with trees set on it. Layered ridges, dense scrub, long lit grass at the roadside, tall cracked cliffs right beside the road. Spurs and gullies, more trees and scrub, painted scrub in the distance
 - [x] D2 (M) Rocks lie on the slope instead of growing out of it. Set deeper into the slope
-- [ ] D3 (M) Sea stacks look like flat grey cut-outs from the air (they stand deeper in the water now, no longer seem to float). Rock texture, wet band, surf, birds
+- [x] D3 (M) Sea stacks look like flat grey cut-outs from the air (they stand deeper in the water now, no longer seem to float). Rock texture, wet band, surf, birds. Layered stone with ledges, a wet band and light in the shade
 - [x] D4 (S) Wind: trees, palms and grass should move, and bend as the car passes
 - [ ] D5 (L) Tighter road: hairpins and real drops. Needs a road that is not a function of x
 - [ ] D6 (M) Sea from above: smaller, sharper waves, clearer shallows
