@@ -18,7 +18,7 @@ export async function loadAssets(renderer) {
   // one GPU upload per image however many materials use it; the decoded bitmap is freed once uploaded
   const base = {}; A.tex = (k, srgb, rep = 1) => { let t = base[k]; if (t) t = t.clone(); else { t = base[k] = new THREE.Texture(A.img[k]); t.flipY = false; t.onUpdate = () => A.img[k].close(); } t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.setScalar(rep); t.anisotropy = 12; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
   A.mat = (n, o = {}) => { const { rep = 1, ns = 1, ...r } = o; return new THREE.MeshStandardMaterial({ map: A.tex(n + '_diff', true, rep), normalMap: A.tex(n + '_nor', false, rep), roughnessMap: A.tex(n + '_arm', false, rep), normalScale: new THREE.Vector2(ns, ns), roughness: 1, ...r }); };
-  A.gi = bytes('gi.bin'); A.cars = bytes('cars.bin'); A.street = bytes('street.bin');
+  A.gi = bytes('gi.bin'); A.cars = bytes('cars.bin'); A.street = bytes('street.bin'); A.voice = bytes('voice.bin');
   loadPeople(A, bytes, k => new TextDecoder().decode(bytes(k)));
   return A;
 }

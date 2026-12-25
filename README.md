@@ -86,6 +86,7 @@ On a busy or small machine run `node runchecks.mjs 2`.
 | `packed/slim/` | Models, textures and light that go into the game |
 | `packed/m`, `p`, `t`, `lite` | In-between assets, used to make `packed/slim` |
 | `blender/`, `tesla.mjs` | Scripts that model the street, the bay, plants and cars |
+| `voices/` | Every spoken line, and the script that gives it a voice |
 | `video/` | Scripts that record and cut the films |
 | `docs/`, `shots/` | Pictures |
 | `TASKS.md` | Known faults and finished work |
@@ -98,6 +99,10 @@ Only needed when art changes. The original downloads are not in the repository; 
 Pack the downloads with `pack.mjs`, `pack-people.mjs` and `bake-anim.mjs`, then `pack-lite.mjs`. Next comes `pack-slim.mjs`, which empties `packed/slim`, so everything below must follow it: `bake-ao.mjs`, `blender/flora.py` and `pack-flora.mjs`, `pack-rocks.mjs`, `pack-logs.mjs`, `pack-cars.sh <tmp dir>`, `pack-crowd.mjs assets/crowd`, `blender/street.py -- <dir>` (it also reads `blender/bay.py`) and `pack-kit.mjs <dir> --into`, and last `export-scene.mjs` and `bake-gi.mjs`.
 
 To change one street or bay model, name it: `blender -b -P blender/street.py -- <dir> ychurch,yspan`, then `node pack-kit.mjs <dir> --into`. Names are the keys of `ITEMS`; the bay's start with `y`.
+
+### Voices
+
+Edit `voices/lines.json`, then run `python voices/make.py <folder>`. The folder needs `k.onnx` and `voices.bin` from the [kokoro-onnx model files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0), and Python needs `kokoro-onnx` and `soundfile`. `node voicecheck.mjs` checks that every clip plays.
 
 ## State
 

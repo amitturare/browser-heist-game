@@ -52,7 +52,16 @@ export const sfx = {
   },
   chop(v, side = 0) { if (!started) return; if (!this.ch) { if (v < .01) return; const p = ctx.createStereoPanner(), g = ctx.createGain(), a = ctx.createGain(), n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), l = ctx.createOscillator(), lg = ctx.createGain(); n.buffer = noiseBuf; n.loop = true; f.type = 'lowpass'; f.frequency.value = 340; g.gain.value = 0; a.gain.value = 0.5; l.type = 'sawtooth'; l.frequency.value = 12.5; lg.gain.value = 0.5; l.connect(lg).connect(a.gain); n.connect(f).connect(a).connect(g).connect(p).connect(master); n.start(); l.start(); this.ch = { g, p }; } this.ch.g.gain.setTargetAtTime(0.34 * v, now(), 0.2); this.ch.p.pan.setTargetAtTime(side, now(), 0.2); },
   alarm(on) { if (started) sirenGain.gain.setTargetAtTime(on ? 0.045 : 0, now(), 0.1); },
-  music(v) { musicBus.gain.value = v; }, rush(v) { tension = v; },
+  music(v) { this.mus = v; musicBus.gain.value = v; }, rush(v) { tension = v; },
+  // spoken lines, made by voices/make.py: a table of names and offsets, then one small Opus file after another
+  voices(u8) { if (!u8) return; const n = new DataView(u8.buffer, u8.byteOffset).getUint32(0, true); this.vt = JSON.parse(new TextDecoder().decode(u8.subarray(4, 4 + n))); this.vb = u8.subarray(4 + n); this.vc = {}; },
+  left() { return started && this.till ? Math.max(0, this.till - now()) : 0; }, // seconds until the present line is out
+  // speaks a line; `began` is told how long it lasts. A new line cuts the last one off, like its subtitle
+  async speak(who, text, began) {
+    const k = who + '|' + (/^Vault code/.test(text) ? 'Vault code' : text), e = this.vt?.[k]; if (!e) (this.miss ||= new Set()).add(k); if (!e || !started) return; this.till = now() + 1.2; const my = this.vn = (this.vn || 0) + 1; let b = this.vc[k]; if (!b) { try { b = this.vc[k] = await ctx.decodeAudioData(this.vb.slice(e[0], e[0] + e[1]).buffer); } catch { return; } } if (my !== this.vn) return;
+    const t = now(); if (this.vs) { const o = this.vs; o.g.gain.setTargetAtTime(0, t, 0.02); o.s.stop(t + 0.12); } const s = ctx.createBufferSource(), g = ctx.createGain(), room = ctx.createGain(); s.buffer = b; g.gain.value = 1.25; s.connect(g).connect(master); room.gain.value = 0.10; g.connect(room).connect(fxBus); s.start(t); this.till = t + b.duration; this.vs = { s, g }; s.onended = () => { if (this.vs?.s === s) this.vs = null; };
+    this.mus ??= musicBus.gain.value; musicBus.gain.setTargetAtTime(this.mus * 0.42, t, 0.06); musicBus.gain.setTargetAtTime(this.mus, t + b.duration, 0.35); began?.(b.duration);
+  },
   mute(m) { if (started) master.gain.setTargetAtTime(m ? 0 : LOUD, now(), 0.05); },
 };
 const S = {

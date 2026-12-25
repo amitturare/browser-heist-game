@@ -198,7 +198,7 @@ export class Human {
     }
     T.head.copy(eul(hx - lean * 0.75, hy, hz));
     for (const n of NAMES) this.b[n].quaternion.slerp(T[n], n.startsWith('thigh') || n.startsWith('shin') || n.startsWith('foot') ? kl : P === 'smash' || P === 'takedown' ? 1 - Math.exp(-dt * 24) : k);
-    if (this.mood === 'angry') { brow = 1; mouth = Math.max(mouth, 0.25); } if (this.mood === 'afraid') browUp = 1;
+    if (this.talk > 0) { this.talk -= dt; mouth = Math.max(mouth, 0.18 + 0.62 * Math.abs(Math.sin(t * 10.7) * Math.sin(t * 4.3 + 1))); } if (this.mood === 'angry') { brow = 1; mouth = Math.max(mouth, 0.25); } if (this.mood === 'afraid') browUp = 1;
     // face
     this.blink -= dt; if (this.blink < -0.16) this.blink = 1.4 + Math.random() * 4; const E = this.expr, kf = 1 - Math.exp(-dt * 10); E.blink = this.blink < 0 ? Math.sin(clamp(-this.blink / 0.16, 0, 1) * Math.PI) : 0; E.fear += (browUp - E.fear) * kf; E.anger += (brow - E.anger) * kf; E.mouth += (mouth - E.mouth) * kf; E.dart += ((Math.sin(t * 0.9) + Math.sin(t * 2.3 + 1) > 1.1 ? 0.14 : 0) - E.dart) * (1 - Math.exp(-dt * 25));
     if (!this.hide) this.av.sync(dt); this.scarf?.update(dt);

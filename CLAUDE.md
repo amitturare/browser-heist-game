@@ -12,6 +12,7 @@ A single-file three.js game: a jewellery heist on foot, then a getaway drive. St
 - Brightness of pictures (near black, median): `tone.mjs`.
 - How the car drives, in numbers: `drivetest.mjs` (pace, braking, grip, slides, five runs by the pilot).
 - Speed: `drvfps.mjs` and `heistfps.mjs` (live frame rate), `cputime.mjs`, `passes.mjs`, `drvcost.mjs`, `calls.mjs` (where the time goes).
+- Voices: `voicecheck.mjs` plays every clip. `video/run.mjs <seed>` ends with the lines that had no voice.
 - Movement: `moves.mjs` and `motion.mjs` (foot slide, pose jumps, filmstrips), `play.mjs` (a bot plays the whole heist).
 - Every script says what it does and takes in its first line.
 - Pictures as the player sees them, any of the four cameras, the opening or the ending: `gameview.mjs`.
@@ -41,6 +42,7 @@ Tests and tools run the built file, so build first. They open the page with `#de
 - **The pilot** (`pilot()` in `drive.js`) plays every test and film. A change to grip, bends or traffic can make it crash; run `drivetest.mjs` for cars 0 to 4 before blaming the game. `D.sandy = true` sends it along the beach.
 - **Beach.** Past the sea wall the ground is `sand(d)`, below zero. Effects must use the height of the ground there, not 0.
 - **Things placed at the sea wall** are dropped by `place()` and `prop()` where `GAPS` open it. Anything added another way must check `inGap()`.
+- **Spoken lines.** The voice is found by speaker and exact text. Change a line and its voice is silent until `voices/lines.json` holds the new text and `voices/make.py` has run.
 - **Opening descent.** For the first 2.8 s the camera flies in. Tools that measure or photograph the start must set `D.intro = 0`.
 - **Hills.** The drive is simulated on a flat map. `lie.js` adds height in the last vertex step, the frustum test, the camera and the lamps. A new custom shader must use it, or its object sinks or floats on slopes.
 - **Undefined distances.** A comparison with an unset value gives NaN and hides objects without an error. That kept every tree within 36 m of the car from being drawn for days. Look at new things from close up as well as far away.

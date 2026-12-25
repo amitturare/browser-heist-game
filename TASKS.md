@@ -83,7 +83,7 @@ Second audit, 25 December 2026. Our v1.4 gameplay video and the running game aga
 - [x] F4 (S) Too many readouts at once. Key help only at the start, distance and damage only when they change. Key help goes after 8 seconds; distance and damage show only at the start, near the bridge and after a hit
 - [ ] F5 (M) Cockpit (lighter now, and the driver's own head no longer shows). Rough edges remain;  add stitching, moving hands, mirrors that work
 - [x] F6 (M) Sound is almost mono in the drive (width 0.01; lexnlin and Adidotdev about 0.15). Place traffic, sea, birds and sirens left and right; stronger motor and wind. Sirens, passing cars, horns, surf, gulls and birds have a place left or right; wind at each ear
-- [ ] F7 (L) Voices. Lines are only text. Record or make original voices for Wren, Moth and the porter
+- [x] F7 (L) Voices. 151 lines for eleven speakers, made from our own text with an open speech model; checked with a speech recogniser, not yet by ear. Mouths move, music ducks, nobody is cut off
 - [x] F8 (S) Heist vault: blue haze lies over everything and hides the detail
 - [x] F9 (S) Gamepad and touch controls. Touch was tried in an emulated tablet, the gamepad not at all: neither on real hardware yet
 
