@@ -43,6 +43,7 @@ Tests and tools run the built file, so build first. They open the page with `#de
 - **Undefined distances.** A comparison with an unset value gives NaN and hides objects without an error. That kept every tree within 36 m of the car from being drawn for days. Look at new things from close up as well as far away.
 - **Moving objects blur.** Temporal anti-aliasing needs to know what moves. Add new moving objects to `movers`.
 - **The player's car moves in six ways.** Smoothing and blur take its whole motion from `bM` (last frame's body matrix); other cars only carry their travel in `bV`. Anything fixed to the car must sit inside its box.
+- **Leaving the ground.** A wheel that floats a millimetre is not "in the air". Anything that divides a height step by `dt` must use the time since the last contact (`c.gs`), or a ramp becomes a catapult.
 - **Timing.** `readPixels` only waits for the graphics card when a plain 8-bit target is bound. Call `setRenderTarget(null)` first.
 - **Backfaces.** A quad built in a shader with its corners in the wrong order is silently discarded. Every spark and water drop was invisible for days that way. Test a new effect with one large, still particle in front of the lens.
 - **Short-lived things.** Temporal smoothing keeps about a tenth of anything new per frame. Sparks and drops are drawn after it and after motion blur (`late` pass in `main.js`).
