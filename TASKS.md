@@ -20,7 +20,6 @@ The first audit list (51 items) is worked through except for B9, D5, D6, E1b, E5
 - [ ] G3 (S) Try a real gamepad and a real tablet
 - [ ] G4 (S) Tree trunks meet the ground without roots
 - [ ] G5 (S) The pilot loses about one run in ten when the police push it off the road in the first bend
-- [ ] G6 (S) Release 1.4 still carries the films; the version 1.5 films are recorded but not published
 
 ## Done
 
@@ -72,6 +71,7 @@ Sound
 Page
 
 - [x] All 36 checks passed twice on the published build; one page at a time and no network requests confirmed
+- [x] Release 1.5 with a new launch film and gameplay video
 
 ### Round 7: the bay
 

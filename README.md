@@ -36,7 +36,7 @@ Worth knowing on the road:
 
 ## Films
 
-The launch film and a full gameplay video are attached to the [latest release](../../releases/latest). Both show version 1.4; the page here is newer. The launch film is staged in the engine. The gameplay video is a real run with the keys pressed by a script.
+The launch film and a full gameplay video are attached to the [latest release](../../releases/latest). The launch film is staged in the engine. The gameplay video is a real run with the keys pressed by a script.
 
 ## Controls
 
