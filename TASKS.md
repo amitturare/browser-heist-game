@@ -6,11 +6,11 @@ Last updated 26 December 2026. Tick an item only after looking at it in the runn
 
 Second audit, 25 December 2026. Our v1.4 gameplay video and the running game against the clips by lexnlin (forest car), Adidotdev (skateboard descent), jessexai_ (tow truck) and nabendu82 (bay overlook), frame by frame, with brightness, sound and car physics measured. Size: S small, M medium, L large.
 
-The first audit list (51 items) is worked through except for the seven below. New faults go here too.
+The first audit list (51 items) is worked through except for B9, D5, D6, E1b, E5, F1 and F5 below. New faults go here too.
 
 - [ ] B9 (M) People up close: soft hairlines, hands that grip what they hold
 - [ ] D5 (L) Tighter road: hairpins and real drops. Needs a road that is not a function of x
-- [ ] D6 (M) Sea from above: smaller, sharper waves, clearer shallows
+- [ ] D6 (M) Sea from above: smaller, sharper waves, clearer shallows. A draft looked right in four views; its speed was not measured, so it is not in the game
 - [ ] E1b (M) People who carry and serve at tables
 - [ ] E5 (M) Bay islands: more kinds of house, trees between them, yards, quays with goods
 - [ ] F1 (M) One look. Town is peach, forest dark green and gold, bay orange. Decide whether to bring them closer
@@ -20,6 +20,7 @@ The first audit list (51 items) is worked through except for the seven below. Ne
 - [ ] G3 (S) Try a real gamepad and a real tablet
 - [ ] G4 (S) Tree trunks meet the ground without roots
 - [ ] G5 (S) The pilot loses about one run in ten when the police push it off the road in the first bend
+- [ ] G6 (S) Release 1.4 still carries the films; the version 1.5 films are recorded but not published
 
 ## Done
 
@@ -67,6 +68,10 @@ Sound
 
 - [x] 151 spoken lines for eleven speakers; people let each other finish; music ducks; mouths move
 - [x] Sirens, passing cars, horns, surf, gulls and birds left and right: width 0.19 in the drive (was 0.01). Limiter; films at -14 LUFS
+
+Page
+
+- [x] All 36 checks passed twice on the published build; one page at a time and no network requests confirmed
 
 ### Round 7: the bay
 

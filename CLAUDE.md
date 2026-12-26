@@ -16,7 +16,7 @@ A single-file three.js game: a jewellery heist on foot, then a getaway drive. St
 - Movement: `moves.mjs` and `motion.mjs` (foot slide, pose jumps, filmstrips), `play.mjs` (a bot plays the whole heist).
 - Every script says what it does and takes in its first line.
 - Pictures as the player sees them, any of the four cameras, the opening or the ending: `gameview.mjs`.
-- Other pictures: `still.mjs` (any point of the road), `seq.mjs`, `views.mjs` (heist rooms), `closeup.mjs` (faces), `dmg.mjs`, `endshot.mjs`. Films: `video/README.md`.
+- Other pictures: `still.mjs` (any point of the road), `strip.mjs` (frames in a row, to judge motion), `seq.mjs`, `views.mjs` (heist rooms), `closeup.mjs` (faces), `dmg.mjs`, `endshot.mjs`. Films: `video/README.md`.
 
 Tests and tools run the built file, so build first. They open the page with `#dev`, which exposes `window.__g`.
 
@@ -58,7 +58,7 @@ Tests and tools run the built file, so build first. They open the page with `#de
 - **Heist map changes** need `export-scene.mjs`, then `bake-gi.mjs`, or the baked light is stale.
 - **Film sound.** `video/film.mjs` renders one sound track of `LEN` seconds for all shots. Shots past its end are saved with empty sound and break `cut.py`; raise `LEN` when adding shots.
 - **Film sharpness.** `Page.captureScreenshot` resets the browser's `devicePixelRatio` to 1. Both recorders pin it; without that, the drive in the gameplay videos up to v1.3 was drawn at about 740 pixels wide.
-- **`git commit -a` picks up the 46 MB page.** Commit `night-facet.html` only at milestones.
+- **`git commit -a` picks up the 51 MB page.** Commit `night-facet.html` only at milestones.
 - **Stills.** The first picture of a `still.mjs` run catches the driver still sitting down. Put a throwaway view first.
 
 ## Measuring and checking

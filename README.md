@@ -2,18 +2,19 @@
 
 A playable jewellery heist and getaway drive that runs in the browser. Two thieves, Wren and Moth, take the Tidal Star from Maison Oriel, then drive a stolen car along the coast at first light: two seaside towns, a forest, a cape and a bay with islands, cable bridges and traffic. Leave the road for the beach, hide in a paint shop, or try one of three other jobs on the same coast. Built with three.js and Rapier. The whole game is one HTML file.
 
-![Road down to the bay](docs/img/cape.jpg)
+![The cape road from the helicopter camera](docs/img/cape.jpg)
 
 | | |
 | --- | --- |
-| ![Beachfront town](docs/img/town.jpg) | ![The porter holding on in the forest](docs/img/forest.jpg) |
-| ![Wren leaving the jeweller](docs/img/heist.jpg) | ![The bay from the air](docs/img/bay.jpg) |
+| ![Two of the cars in the beachfront town](docs/img/town.jpg) | ![Along the beach](docs/img/beach.jpg) |
+| ![Over a roadblock with the porter on the boot](docs/img/forest.jpg) | ![Rain in the forest](docs/img/rain.jpg) |
+| ![Wren and Moth leaving the jeweller](docs/img/heist.jpg) | ![An island in the bay](docs/img/bay.jpg) |
 
-These are staged stills from the game engine.
+These are staged stills, rendered by the game engine.
 
 ## Play
 
-1. Download [`night-facet.html`](night-facet.html) (50 MB).
+1. Download [`night-facet.html`](night-facet.html) (51 MB).
 2. Open it in Chrome or Edge on a computer. It needs no server and no internet.
 
 "Skip to the drive" on the title screen goes straight to the car. Choose the job, the car and Low, High or Ultra quality there too.
@@ -35,7 +36,7 @@ Worth knowing on the road:
 
 ## Films
 
-The launch film and a full gameplay video are attached to the [latest release](../../releases/latest). The launch film is staged in the engine. The gameplay video is a real run with the keys pressed by a script.
+The launch film and a full gameplay video are attached to the [latest release](../../releases/latest). Both show version 1.4; the page here is newer. The launch film is staged in the engine. The gameplay video is a real run with the keys pressed by a script.
 
 ## Controls
 
@@ -61,7 +62,7 @@ The launch film and a full gameplay video are attached to the [latest release](.
 | B | Look back |
 | M | Mute |
 
-A gamepad works in both parts: sticks to move and look, triggers for go and brake or aim and fire. It has not been tried with a real pad yet.
+A gamepad works in both parts: sticks to move and look, triggers for go and brake or aim and fire. On a touch screen the left thumb moves or steers, the right thumb looks, and buttons do the rest. Neither has been tried on a real device yet.
 
 ## Build
 
@@ -88,7 +89,7 @@ On a busy or small machine run `node runchecks.mjs 2`.
 | `blender/`, `tesla.mjs` | Scripts that model the street, the bay, plants and cars |
 | `voices/` | Every spoken line, and the script that gives it a voice |
 | `video/` | Scripts that record and cut the films |
-| `docs/`, `shots/` | Pictures |
+| `docs/`, `shots/` | Pictures; those in `shots/` show older versions |
 | `TASKS.md` | Known faults and finished work |
 | `CLAUDE.md` | Working notes for the next person or agent |
 
@@ -106,7 +107,7 @@ Edit `voices/lines.json`, then run `python voices/make.py <folder>`. The folder 
 
 ## State
 
-Work in progress. Measured on an Apple M4 in a 1512×860 window with nothing else running: on High a frame of the drive takes 13 to 16 ms and the heist holds 60 fps. Ultra takes about 21 ms in the drive, so about 48 fps. Heat and other programs lower that. Known faults are in [TASKS.md](TASKS.md).
+Work in progress. Measured on an Apple M4 in a 1512×860 window with nothing else running: on High a frame of the drive takes 13 to 16 ms and the heist holds 60 fps. Ultra takes about 17.5 ms in the drive, so about 57 fps. Heat and other programs lower that. Known faults are in [TASKS.md](TASKS.md).
 
 ## Licences
 
